@@ -1,0 +1,25 @@
+name: Daifugo CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check startup requirements
+        run: npm run preflight
+      - name: Run unit and security tests
+        run: npm test
+      - name: Run real WebSocket integration test
+        run: npm run test:integration

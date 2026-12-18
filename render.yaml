@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: daifugo-online
+    runtime: docker
+    numInstances: 1
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: daifugo-data
+      mountPath: /var/data
+      sizeGB: 1

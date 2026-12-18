@@ -1,0 +1,196 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
+test('オンライン対局画面に参考画像どおりの4つの実ボタンがある',()=>{
+ for(const id of ['onlineGameStartBtn','onlineGameLobbyBtn','onlineGameInviteBtn','onlineGameAvatarBtn'])
+  assert.ok(html.includes('id="'+id+'"'),id+' が見つからない');
+ for(const label of ['ゲーム開始','ロビーに戻る','招待する','アバター設定'])
+  assert.ok(html.includes(label),label+' が見つからない');
+});
+test('オンライン画面の上部バーは4列の金色ボタン構成を持つ',()=>{
+ assert.ok(html.includes('grid-template-columns:repeat(4,minmax(0,1fr))'));
+ assert.ok(html.includes('background:linear-gradient(#fff4d9,#c1a16a)'));
+});
+test('基準画像の4席アバター割当が維持されている',()=>{
+ for(const file of ['masukazu.jpeg','kiba.jpeg','beat.jpeg','yuumi.jpeg']) assert.ok(html.includes(file));
+});
+
+test('席位置に応じて基準画像の固定アバターを割り当てる',()=>{
+ assert.match(html,/const portraits=\{bottom:'\/assets\/masukazu\.jpeg',left:'\/assets\/kiba\.jpeg',top:'\/assets\/beat\.jpeg',right:'\/assets\/yuumi\.jpeg'\}/);
+ assert.ok(html.includes('src="${portraits[place]}"'));
+ assert.ok(html.includes('src="${portraits.bottom}"'));
+});
+test('1170x825基準の画面を上下バー・テーブル・手札に分割する',()=>{
+ assert.match(html,/\.online-footer\{flex:0 0 16\.2%/);
+ assert.match(html,/\.handarea\{flex:0 0 17%/);
+ assert.match(html,/grid-template-areas:"\. top \." "left center right" "\. bottom \.\"/);
+});
+
+test('楕円操作盤はカードを出す・残り秒・自動パス・パスに絞る',()=>{
+ assert.ok(html.includes('className=\'hand-utilities\''));
+ assert.ok(html.includes('utilities.append(sortControl)'));
+ assert.ok(html.includes('utilities.append(soundControl)'));
+ assert.match(html,/\.actions #onlinePlayBtn\{order:1/);
+ assert.match(html,/\.actions #onlineAutoBtn\{order:3/);
+ assert.match(html,/\.actions #onlinePassBtn\{order:4/);
+});
+
+test('手札カードに読み上げラベルと選択状態が付与される',()=>{
+ assert.ok(html.includes("b.setAttribute('aria-label'"));
+ assert.ok(html.includes("b.setAttribute('aria-pressed'"));
+ assert.ok(html.includes("b.title=`${rank(c.value)} ${suit[c.suit]}`"));
+});
+test('手札の並べ替えは数字とマークの両方で安定する',()=>{
+ assert.ok(html.includes('suitOrder={S:0,H:1,D:2,C:3,J:4}'));
+ assert.ok(html.includes('手札を数字・マーク順に並べ替えました。'));
+});
+
+test('参考画像の公開・音あり・設定確認ボタンを表示する',()=>{
+ for(const id of ['onlineVisibilityBtn','onlineSoundStatusBtn','onlineSettingsCheckBtn']) assert.ok(html.includes('id="'+id+'"'));
+ assert.ok(html.includes('公開 ▼'));
+ assert.ok(html.includes('設定を確認'));
+});
+test('音ありボタンは効果音設定と同期する',()=>{
+ assert.ok(html.includes('syncSoundStatus'));
+ assert.ok(html.includes("localStorage.setItem('daifugoOnlineSound'"));
+});
+test('設定確認は現在の部屋・接続・効果音・自動パスを表示する',()=>{
+ for(const label of ['部屋番号：','接続状態：','効果音：','自動パス：']) assert.ok(html.includes(label));
+});
+
+test('相手の残り枚数に応じてカード裏面の束を描画する',()=>{
+ assert.ok(html.includes('class="opponent-cardbacks"'));
+ assert.ok(html.includes('Math.min(7,Math.max(0,p.cardCount||0))'));
+ assert.ok(html.includes('opponent-cardbacks i:after'));
+});
+test('中央の場札は重なりのある実カードとして表示する',()=>{
+ assert.match(html,/\.fieldcard:first-child\{margin-left:0/);
+ assert.match(html,/\.fieldcard \.card-face\{width:100%;height:100%;display:block\}/);
+});
+
+test('ランキングはプレイヤー・順位・残り枚数を実データで表示する',()=>{
+ assert.ok(html.includes('class="rankbox-head"'));
+ assert.ok(html.includes('class="rankbox-rows"'));
+ assert.ok(html.includes("${p.score||0}"));
+ assert.ok(html.includes("p.rank?p.rank+'位':'対局中'"));
+});
+test('チャット欄にロビー番号・テーブル番号・人数を表示する',()=>{
+ assert.ok(html.includes('ロビーNo.'));
+ assert.ok(html.includes('テーブルNo.'));
+ assert.ok(html.includes('class="chat-heading"'));
+});
+
+test('プレイヤーパネルとランキングに今回ポイント・累計ポイントを表示する',()=>{
+ assert.ok(html.includes('合計${p.score||0}'));
+ assert.ok(html.includes('合計${me?.score||0}'));
+ assert.ok(html.includes('p.score>0?'));
+});
+
+test('最終参考画像の非対称4席配置と手札のフェルト上配置を維持する',()=>{
+ assert.match(html,/\.seat\.left\{left:2\.1%/);
+ assert.match(html,/\.seat\.top\{left:55\.8%/);
+ assert.match(html,/\.seat\.right\{right:2\.1%/);
+ assert.match(html,/\.seat\.bottom\{left:9\.2%/);
+ assert.match(html,/\.handarea\{position:absolute!important;left:26\.5%/);
+});
+test('最終参考画像の中央プレイ場と下部固定チャット領域を維持する',()=>{
+ assert.match(html,/\.centerfelt\{position:absolute!important;left:33\.5%/);
+ assert.match(html,/\.online-footer\{position:absolute!important;left:0/);
+});
+
+test('手札はカードごとの扇状角度を持ち、選択時も角度を保つ',()=>{
+ assert.ok(html.includes("b.style.setProperty('--fan-angle'"));
+ assert.match(html,/rotate\(var\(--fan-angle,0deg\)\)/);
+ assert.match(html,/translateY\(-16px\) rotate\(var\(--fan-angle,0deg\)\)/);
+});
+test('金色の楕円操作盤とカード裏面の装飾レイヤーを維持する',()=>{
+ assert.match(html,/border-radius:48% \/ 42%/);
+ assert.ok(html.includes('opponent-cardbacks i:before'));
+ assert.ok(html.includes('rank-ribbon'));
+});
+
+test('参考画面の上部メニューは4つの実ボタンだけで構成し疑似文字を重ねない',()=>{
+ assert.ok(html.includes('#onlineGamePanel .topline:before{content:none!important'));
+ assert.ok(html.includes('#onlineGamePanel .topline button{flex:1 1 0!important'));
+});
+test('4席のアバター・カード束・中央フェルトの個別寸法を維持する',()=>{
+ assert.ok(html.includes('.seat.top img{height:clamp(62px,10vh,82px)!important}'));
+ assert.ok(html.includes('.seat.right .opponent-cardbacks{width:78px!important;height:184px!important'));
+ assert.ok(html.includes('.centerfelt{left:33.35%!important;top:32.5%!important'));
+});
+test('右下の操作盤はプレイ・秒数・自動パス・パスの順に表示する',()=>{
+ assert.ok(html.includes('.actions #onlinePlayBtn{order:1!important'));
+ assert.ok(html.includes('.actions .online-countdown{position:relative!important;top:auto!important'));
+ assert.ok(html.includes('.actions #onlineAutoBtn{order:3!important'));
+ assert.ok(html.includes('.actions #onlinePassBtn{order:4!important'));
+});
+
+test('上部設定ボタンと中央の場札を金縁の参考デザインで表示する',()=>{
+ assert.ok(html.includes('.table-statusbar button{min-height:34px!important'));
+ assert.ok(html.includes('.centerfelt .fieldcard{flex:0 0 clamp(48px,6.2vw,72px)!important'));
+});
+test('プレイヤーパネルの順位リボンと手番ハイライトを装飾する',()=>{
+ assert.ok(html.includes('.seat .rank-ribbon:before'));
+ assert.ok(html.includes('.seat.active:after'));
+});
+test('手札・チャット・ランキングに操作性と視認性の調整を適用する',()=>{
+ assert.ok(html.includes('#onlineOwnHand .playingcard:focus-visible'));
+ assert.ok(html.includes('.online-footer .chatlog{scrollbar-color'));
+ assert.ok(html.includes('.rankline.self{font-weight:900'));
+});
+
+test('順位交換UIは必要枚数の選択と送信済み状態を表示する',()=>{
+ assert.ok(html.includes('順位交換：${task.count}枚を選択'));
+ assert.ok(html.includes('交換カードを送信'));
+ assert.ok(html.includes('順位交換はすでに提出済みです') || html.includes('task.submitted'));
+});
+test('次ラウンド開始ボタンはホストかつラウンド終了時だけ表示する',()=>{
+ assert.ok(html.includes('if(g.roundOver&&isHost)'));
+ assert.ok(html.includes("next.textContent='次の対局へ'"));
+});
+
+test('累計ポイントと今回ポイントを別々に表示するUIデータを公開する',()=>{
+ const engine=require('../game-engine');
+ const room={players:new Map(['a','b','c','d'].map((id,i)=>[id,{id,name:id,seat:i,connected:true}]))};
+ const g=engine.start(room);g.roundOver=true;g.previousRanking=['a','b','c','d'];
+ const next=engine.beginNextRound(g,room);
+ const state=engine.publicState(next,room);
+ assert.ok(state.players.every(p=>typeof p.score==='number'));
+ assert.ok(state.players.every(p=>typeof p.roundPoints==='number'));
+});
+
+
+test('オンライン通信はpong監視で半開き接続を検知して再接続へ移す',()=>{
+ const client=fs.readFileSync(path.join(__dirname,'../public/online-client.js'),'utf8');
+ assert.ok(client.includes('lastPongAt=Date.now()'));
+ assert.ok(client.includes("Date.now()-lastPongAt>45000"));
+ assert.ok(client.includes("current.close(4000,'heartbeat timeout')"));
+ assert.ok(client.includes("if(m.type==='pong'){lastPongAt=Date.now();return;}"));
+});
+
+
+test('2026-12-18完成目標スクリーンショットの1170x825構図を固定する',()=>{
+ assert.match(html,/aspect-ratio:\s*1170\s*\/\s*825/);
+ assert.match(html,/\.online-footer\{flex:0 0 16\.2%/);
+ assert.match(html,/\.centerfelt\{left:33\.35%!important;top:32\.5%!important/);
+ assert.match(html,/\.seat\.left\{left:2\.1%/);
+ assert.match(html,/\.seat\.top\{left:55\.8%/);
+ assert.match(html,/\.seat\.right\{right:2\.1%/);
+ assert.match(html,/\.seat\.bottom\{left:9\.2%/);
+ assert.ok(html.includes('border-radius:48% / 42%'));
+ for(const label of ['ゲーム開始','ロビーに戻る','招待する','アバター設定','カードを出す','自動パス','パス']) assert.ok(html.includes(label));
+});
+
+
+test('iPhone Safari向けタッチ操作・セーフエリア・横向き低画面対応を備える',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
+ assert.match(html,/touch-action:manipulation/);
+ assert.match(html,/env\(safe-area-inset-bottom\)/);
+ assert.match(html,/orientation:landscape/);
+ assert.match(html,/max-height:500px/);
+ assert.match(html,/font-size:16px!important/);
+});

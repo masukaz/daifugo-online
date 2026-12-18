@@ -1,0 +1,21 @@
+{
+  "name": "classic-daifugo-online",
+  "version": "1.14.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/game-engine.test.js test/room-lifecycle.test.js test/session-auth.test.js test/snapshot-store.test.js test/visual-reference.test.js test/rate-limiter.test.js test/message-validation.test.js test/http-handler.test.js test/room-snapshot.test.js test/reconnect-client.test.js test/game-engine-security.test.js test/game-engine-stress.test.js test/connection-url.test.js test/deployment-config.test.js test/preflight.test.js test/integration-preflight.test.js test/websocket-native.test.js test/release-check.test.js",
+    "test:integration": "node --test test/server.integration.test.js",
+    "preflight": "node scripts/preflight.js",
+    "test:all": "npm run preflight && npm test && npm run test:integration",
+    "smoke": "node scripts/production-smoke.js",
+    "release-check": "node scripts/release-check.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
