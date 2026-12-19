@@ -891,45 +891,22 @@ render();
 })();
 
 const ROOM_KEY='classic_daifugo_rooms_v1';
-function readRooms(){
- try{
-  const saved=JSON.parse(localStorage.getItem(ROOM_KEY));
-  if(Array.isArray(saved)&&saved.length)return saved;
- }catch(e){}
- return [
-  {id:'1004',name:'気軽に大富豪',privacy:'公開',players:3,max:4,rule:'クラシック（試作ルール）',host:'青い森'},
-  {id:'1008',name:'初心者歓迎',privacy:'公開',players:2,max:4,rule:'クラシック（試作ルール）',host:'たっち'},
-  {id:'1012',name:'静かに対戦',privacy:'公開',players:4,max:4,rule:'クラシック（試作ルール）',host:'吉作'}
- ];
-}
-function storeRooms(a){localStorage.setItem(ROOM_KEY,JSON.stringify(a))}
 function renderRooms(){
- const rooms=readRooms(),list=$('roomList');list.innerHTML='';
- $('roomCount').textContent='（'+rooms.filter(r=>r.privacy==='公開').length+'件）';
- rooms.filter(r=>r.privacy==='公開').forEach(r=>{
-  const card=document.createElement('div');card.className='roomCard';
-  const title=document.createElement('h3');title.textContent='♜ '+r.name;
-  const meta=document.createElement('div');meta.className='roomMeta';
-  meta.textContent='部屋番号：'+r.id+' ／ '+r.privacy+' ／ '+r.players+'/'+r.max+'人';
-  const rule=document.createElement('div');rule.className='roomMeta';rule.textContent='ルール：'+r.rule;
-  const host=document.createElement('div');host.className='roomMeta';host.textContent='ホスト：'+r.host;
-  const btn=document.createElement('button');btn.className='lobbyBtn';btn.textContent=r.players>=r.max?'満員':'入室する';btn.disabled=r.players>=r.max;
-  btn.onclick=()=>{ $('lobbyNotice').textContent='ルーム「'+r.name+'」を選択しました。オンライン接続機能は次段階で実装します。'; };
-  card.append(title,meta,rule,host,btn);list.appendChild(card);
- });
+ const list=$('roomList');
+ if(list)list.innerHTML='';
+ if(!connected){
+  $('roomCount').textContent='（未接続）';
+  $('lobbyNotice').textContent='オンラインサーバーに接続してください。接続後「一覧更新」を押すと、実際の公開ルームが表示されます。';
+  return;
+ }
+ $('roomCount').textContent='（サーバーから取得中…）';
+ $('lobbyNotice').textContent='オンラインルーム一覧を取得しています…';
+ try{send('list')}catch(e){$('lobbyNotice').textContent='一覧を取得できません：'+e.message}
 }
 $('openLobby').onclick=()=>{$('lobbyOverlay').style.display='block';renderRooms()};
 $('closeLobby').onclick=()=>{$('lobbyOverlay').style.display='none'};
 $('newRoom').onclick=()=>{$('roomForm').style.display='block';$('roomName').focus()};
 $('cancelRoom').onclick=()=>{$('roomForm').style.display='none'};
-$('createRoom').onclick=()=>{
- const name=$('roomName').value.trim()||'新しい大富豪ルーム';
- const rooms=readRooms(),id=String(Math.floor(1000+Math.random()*9000));
- const max=$('roomPlayers').value==='3人'?3:4;
- rooms.unshift({id,name,privacy:$('roomPrivacy').value,players:1,max,rule:$('roomRule').value,host:'あなた'});
- storeRooms(rooms.slice(0,30));$('roomForm').style.display='none';
- renderRooms();$('lobbyNotice').textContent='「'+name+'」を作成しました。部屋番号は '+id+' です（この端末内の試作データ）。';
-};
 $('inviteBtn').onclick=()=>{
  const text='クラシック大富豪のテーブルに参加しよう！ テーブルNo.1004';
  if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -1707,13 +1684,13 @@ $('inviteBtn').onclick=()=>{
  const send=(t,d={})=>{try{DaifugoOnline.send(t,d);return true}catch(e){say(e.message);return false}};
  function buttons(inRoom){['onlineReadyBtn','onlineStartBtn','onlineLeaveBtn','onlineCopyInviteBtn'].forEach(id=>{const b=$(id);if(b)b.disabled=!inRoom});if($('onlineStartBtn'))$('onlineStartBtn').disabled=!inRoom||!isHost}
  function renderRoom(r){roomCode=r.code;isHost=r.players.some(p=>p.id===playerId&&p.host);const players=r.players.map(p=>`${p.seat+1}. ${p.name}${p.host?'（主催）':''} ${p.ready?'✓':'準備中'}${p.connected?'':'（切断）'}`).join(' ／ ');say(`部屋 ${r.code}：${r.name}　${r.players.length}/${r.maxPlayers}人\n${players}`);buttons(true)}
- function roomList(rs){const box=$('roomList');if(!box)return;box.innerHTML='';$('roomCount').textContent=`（オンライン ${rs.length}件）`;rs.forEach(r=>{const d=document.createElement('div');d.className='roomCard';const t=document.createElement('b');t.textContent=`${r.name}　${r.players.length}/${r.maxPlayers}人`;const b=document.createElement('button');b.textContent='参加';b.className='lobbyBtn';b.onclick=()=>send('join',{code:r.code,playerName:name(),playerId});d.append(t,b);box.append(d)})}
- DaifugoOnline.on('connected',()=>{connected=true;say('サーバー接続済み。ルーム一覧または再接続情報を取得中。');if(inviteJoinPending&&!inviteJoinSent){inviteJoinSent=true;send('join',{code:inviteRoomCode,playerName:name(),playerId})}});
+ function roomList(rs){const box=$('roomList');if(!box)return;box.innerHTML='';$('roomCount').textContent=`（オンライン ${rs.length}件）`;$('lobbyNotice').textContent=rs.length?'サーバー上の公開ルームです。参加する部屋を選んでください。':'現在、公開中のオンラインルームはありません。「ルームを作成」から作れます。';rs.forEach(r=>{const d=document.createElement('div');d.className='roomCard';const t=document.createElement('h3');t.textContent='♜ '+r.name;const meta=document.createElement('div');meta.className='roomMeta';meta.textContent=`部屋番号：${r.code} ／ ${r.players.length}/${r.maxPlayers}人`;const b=document.createElement('button');b.textContent=r.players.length>=r.maxPlayers?'満員':'入室する';b.className='lobbyBtn';b.disabled=r.players.length>=r.maxPlayers;b.onclick=()=>{ $('lobbyNotice').textContent='部屋 '+r.code+' に参加しています…';send('join',{code:r.code,playerName:name(),playerId})};d.append(t,meta,b);box.append(d)})}
+ DaifugoOnline.on('connected',()=>{connected=true;say('サーバー接続済み。オンラインルーム一覧を取得しています。');if(inviteJoinPending&&!inviteJoinSent){inviteJoinSent=true;send('join',{code:inviteRoomCode,playerName:name(),playerId})}else{send('list')}});
  DaifugoOnline.on('hello',()=>{connected=true});
  DaifugoOnline.on('disconnected',()=>{connected=false;buttons(false);say('接続が切れました。再接続を試みています。')});
  DaifugoOnline.on('connectionState',m=>{const el=$('onlineStatus');if(!el)return;const labels={connecting:'接続中…',connected:'接続済み',retrying:`再接続中（${Math.ceil((m.delay||0)/1000)}秒後）`,offline:'オフライン',disconnected:'切断・再接続待ち',closed:'切断済み'};el.textContent=labels[m.state]||m.state});
  DaifugoOnline.on('rooms',m=>roomList(m.rooms||[]));
- DaifugoOnline.on('joined',m=>{playerId=m.playerId;ready=!!m.room.players.find(p=>p.id===playerId)?.ready;renderRoom(m.room);$('onlineReadyBtn').textContent=ready?'準備取消':'準備完了';$('onlineJoinCode').value=m.room.code});
+ DaifugoOnline.on('joined',m=>{playerId=m.playerId;ready=!!m.room.players.find(p=>p.id===playerId)?.ready;renderRoom(m.room);$('onlineReadyBtn').textContent=ready?'準備取消':'準備完了';$('onlineJoinCode').value=m.room.code;$('lobbyNotice').textContent='オンラインルーム '+m.room.code+' に参加しました。全員が「準備完了」になったら主催者が対局開始できます。';$('roomForm').style.display='none'});
  DaifugoOnline.on('presence',m=>{if(m.room){renderRoom(m.room);const self=m.room.players.find(p=>p.id===playerId);if(self){ready=!!self.ready;$('onlineReadyBtn').textContent=ready?'準備取消':'準備完了'}}if(m.message){const d=document.createElement('div');d.textContent='・'+m.message;chat?.append(d)}});
  DaifugoOnline.on('chat',m=>{if(m.item){onlineChatHistory.push({name:m.item.name,text:m.item.text});if(onlineChatHistory.length>100)onlineChatHistory.shift();const d=document.createElement('div');d.textContent=m.item.name+'：'+m.item.text;chat?.append(d);chat.scrollTop=chat.scrollHeight;const box=gamePanel.querySelector('#matchChatLog');if(box){const line=document.createElement('div');line.textContent=m.item.name+'：'+m.item.text;box.append(line);box.scrollTop=box.scrollHeight}}});
  DaifugoOnline.on('gameStart',m=>{dealAnimationPending=true;previousHistoryEvent='';previousFieldSignature='';say('対局開始！ダイヤの3を持つ人からです。');if(m.state)renderGame(m.state)});
@@ -1729,14 +1706,20 @@ $('inviteBtn').onclick=()=>{
  $('onlineJoinCodeBtn').onclick=()=>send('join',{code:$('onlineJoinCode').value.trim(),playerName:name(),playerId});
  $('onlineRefreshRooms').onclick=()=>send('list');
  $('onlineReadyBtn').onclick=()=>{ready=!ready;send('ready',{ready});$('onlineReadyBtn').textContent=ready?'準備取消':'準備完了'};
- // The legacy table button used to always start the local CPU prototype, even
- // while the player was connected to an online room. Route it to the server
- // whenever the player has joined an online room; keep the local fallback.
+ // Route the visible legacy start button to the online server when in a room.
  $('start').onclick=()=>{
-  if(connected&&roomCode){
-   if(!isHost){say('オンライン対局は主催者が開始します。主催者に開始をお願いしてください。');return}
-   if(!ready){say('先に「準備完了」を押してください。全員の準備ができると対局を開始できます。');return}
-   send('start');return;
+  if(connected){
+   if(roomCode){
+    if(!isHost){say('オンライン対局は主催者が開始します。主催者に開始をお願いしてください。');return}
+    if(!ready){say('先にロビーで「準備完了」を押してください。全員の準備ができると対局を開始できます。');$('lobbyOverlay').style.display='block';return}
+    send('start');return;
+   }
+   // A server connection alone is not a room. Route the main button to the
+   // real online lobby instead of silently starting the local CPU prototype.
+   $('lobbyOverlay').style.display='block';
+   renderRooms();
+   $('lobbyNotice').textContent='サーバーに接続済みです。公開ルームに入るか「ルームを作成」して、準備完了後に対局を始めてください。';
+   return;
   }
   start();
  };
@@ -1744,7 +1727,11 @@ $('inviteBtn').onclick=()=>{
  $('onlineCopyInviteBtn').onclick=async()=>{if(!roomCode)return;const t='大富豪に参加しよう！\n'+roomInviteUrl(roomCode);try{await navigator.clipboard.writeText(t);say('招待URLをコピーしました。友人に送ってね。')}catch{say(t)}};
  $('onlineChatSend').onclick=()=>{const t=$('onlineChatInput').value.trim();if(t&&send('chat',{text:t}))$('onlineChatInput').value=''};
  $('onlineChatInput').onkeydown=e=>{if(e.key==='Enter')$('onlineChatSend').click()};
- $('openLobby').addEventListener('click',()=>{if(connected)send('list')});
+ $('openLobby').onclick=()=>{
+  const overlay=$('lobbyOverlay');
+  if(overlay){overlay.style.display='block';renderRooms();}
+  if(connected)send('list');
+ };
  const saved=DaifugoOnline.session;if(saved?.code)$('onlineJoinCode').value=saved.code;
  if(inviteJoinPending){$('onlineJoinCode').value=inviteRoomCode;$('lobbyNotice').textContent='招待された部屋 '+inviteRoomCode+' に接続しています…';}
  buttons(false);
