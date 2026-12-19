@@ -1729,6 +1729,17 @@ $('inviteBtn').onclick=()=>{
  $('onlineJoinCodeBtn').onclick=()=>send('join',{code:$('onlineJoinCode').value.trim(),playerName:name(),playerId});
  $('onlineRefreshRooms').onclick=()=>send('list');
  $('onlineReadyBtn').onclick=()=>{ready=!ready;send('ready',{ready});$('onlineReadyBtn').textContent=ready?'準備取消':'準備完了'};
+ // The legacy table button used to always start the local CPU prototype, even
+ // while the player was connected to an online room. Route it to the server
+ // whenever the player has joined an online room; keep the local fallback.
+ $('start').onclick=()=>{
+  if(connected&&roomCode){
+   if(!isHost){say('オンライン対局は主催者が開始します。主催者に開始をお願いしてください。');return}
+   if(!ready){say('先に「準備完了」を押してください。全員の準備ができると対局を開始できます。');return}
+   send('start');return;
+  }
+  start();
+ };
  $('onlineStartBtn').onclick=()=>send('start');$('onlineLeaveBtn').onclick=()=>send('leave');
  $('onlineCopyInviteBtn').onclick=async()=>{if(!roomCode)return;const t='大富豪に参加しよう！\n'+roomInviteUrl(roomCode);try{await navigator.clipboard.writeText(t);say('招待URLをコピーしました。友人に送ってね。')}catch{say(t)}};
  $('onlineChatSend').onclick=()=>{const t=$('onlineChatInput').value.trim();if(t&&send('chat',{text:t}))$('onlineChatInput').value=''};
