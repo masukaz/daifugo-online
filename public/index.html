@@ -890,18 +890,23 @@ render();
  apply();
 })();
 
-const ROOM_KEY='classic_daifugo_rooms_v1';
+// Public lobby list must use the shared WebSocket client. The old version
+// referenced `connected` and `send` from a different closure, so opening the
+// lobby raised a ReferenceError and the server list was never requested.
 function renderRooms(){
- const list=$('roomList');
+ const list=document.getElementById('roomList');
  if(list)list.innerHTML='';
- if(!connected){
-  $('roomCount').textContent='（未接続）';
-  $('lobbyNotice').textContent='オンラインサーバーに接続してください。接続後「一覧更新」を押すと、実際の公開ルームが表示されます。';
+ const api=window.DaifugoOnline;
+ const count=document.getElementById('roomCount');
+ const notice=document.getElementById('lobbyNotice');
+ if(!api || !api.connected){
+  if(count)count.textContent='（未接続）';
+  if(notice)notice.textContent='オンラインサーバーに接続してください。接続後「一覧更新」を押すと、実際の公開ルームが表示されます。';
   return;
  }
- $('roomCount').textContent='（サーバーから取得中…）';
- $('lobbyNotice').textContent='オンラインルーム一覧を取得しています…';
- try{send('list')}catch(e){$('lobbyNotice').textContent='一覧を取得できません：'+e.message}
+ if(count)count.textContent='（サーバーから取得中…）';
+ if(notice)notice.textContent='オンラインルーム一覧を取得しています…';
+ try{api.send('list')}catch(e){if(notice)notice.textContent='一覧を取得できません：'+e.message}
 }
 $('openLobby').onclick=()=>{$('lobbyOverlay').style.display='block';renderRooms()};
 $('closeLobby').onclick=()=>{$('lobbyOverlay').style.display='none'};
@@ -1736,6 +1741,50 @@ $('inviteBtn').onclick=()=>{
  if(inviteJoinPending){$('onlineJoinCode').value=inviteRoomCode;$('lobbyNotice').textContent='招待された部屋 '+inviteRoomCode+' に接続しています…';}
  buttons(false);
  if(inviteJoinPending&&endpoint?.value){DaifugoOnline.connect(endpoint.value.trim()).catch(()=>{inviteJoinSent=false;$('lobbyNotice').textContent='サーバーに接続できません。時間をおいて再試行してください。'})}
+})();
+
+// Online lobby routing hardening: keep the visible controls connected to the
+// server-backed lobby and never fall through to the local CPU prototype.
+(function installOnlineLobbyRouting(){
+ const $id=id=>document.getElementById(id);
+ const overlay=$id('lobbyOverlay');
+ const form=$id('roomForm');
+ const notice=$id('lobbyNotice');
+ const open=()=>{
+  if(!overlay)return;
+  overlay.style.display='block';
+  if(typeof renderRooms==='function')renderRooms();
+  if(window.DaifugoOnline?.connected)window.DaifugoOnline.send('list');
+ };
+ const newRoom=$id('newRoom');
+ if(newRoom)newRoom.onclick=()=>{
+  if(!form)return;
+  form.style.display='block';
+  $id('roomName')?.focus();
+  if(notice)notice.textContent='ルーム名・公開設定・人数を選び、「作成する」を押してください。';
+ };
+ const cancel=$id('cancelRoom');
+ if(cancel)cancel.onclick=()=>{if(form)form.style.display='none'};
+ const openLobby=$id('openLobby');
+ if(openLobby)openLobby.onclick=open;
+ const start=$id('start');
+ if(start)start.onclick=()=>{
+  if(window.DaifugoOnline?.connected){open();if(notice)notice.textContent='オンラインルームを作成するか、公開ルームに参加してください。';return;}
+  if(notice)notice.textContent='先にオンラインサーバーへ接続してください。';
+  open();
+ };
+ const onlineGameLobby=$id('onlineGameLobbyBtn');
+ if(onlineGameLobby)onlineGameLobby.onclick=()=>{
+  const panel=$id('onlineGamePanel');if(panel)panel.style.display='none';open();
+ };
+ const create=$id('onlineCreateRoom');
+ if(create)create.onclick=()=>{
+  if(!window.DaifugoOnline?.connected){if(notice)notice.textContent='サーバー未接続です。先に接続してください。';return;}
+  const playerName=($id('onlinePlayerName')?.value||'プレイヤー').trim().slice(0,16)||'プレイヤー';
+  const payload={name:($id('roomName')?.value||'大富豪ルーム').trim()||'大富豪ルーム',privacy:($id('roomPrivacy')?.value||'公開').includes('非公開')?'private':'public',maxPlayers:$id('roomPlayers')?.value==='3人'?3:4,playerName};
+  window.DaifugoOnline.send('create',payload);
+  if(notice)notice.textContent='ルームを作成しています…';
+ };
 })();
 
 </script></body></html>
