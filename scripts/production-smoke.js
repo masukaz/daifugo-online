@@ -5,16 +5,21 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
 (async()=>{
  const failures=[];
  async function check(label,path,validate){
-  try{
-   const response=await fetch(base+path,{redirect:'manual',signal:AbortSignal.timeout(8000)});
-   const body=await response.text();
-   const ok=validate(response,body);
-   console.log(`${ok?'PASS':'FAIL'} ${label} (${response.status})`);
-   if(!ok)failures.push(label);
-  }catch(error){console.log(`FAIL ${label} (${error.message})`);failures.push(label)}
+  let lastError='unknown';
+  for(let attempt=1;attempt<=3;attempt++){
+   try{
+    const response=await fetch(base+path,{redirect:'manual',signal:AbortSignal.timeout(12000)});
+    const body=await response.text();
+    const ok=validate(response,body);
+    if(ok){console.log(`PASS ${label} (${response.status})`);return}
+    lastError=`HTTP ${response.status} / validation failed`;
+   }catch(error){lastError=error.message}
+   if(attempt<3)await new Promise(resolve=>setTimeout(resolve,1500*attempt));
+  }
+  console.log(`FAIL ${label} (${lastError})`);failures.push(label);
  }
- await check('health endpoint','/health',(r,b)=>r.ok&&JSON.parse(b).ok===true);
- await check('game page','/',(r,b)=>r.ok&&r.headers.get('content-type')?.includes('text/html')&&b.includes('online-client.js'));
+ await check('health endpoint','/health',(r,b)=>{try{return r.ok&&JSON.parse(b).ok===true}catch{return false}});
+ await check('game page','/',(r,b)=>r.ok&&r.headers.get('content-type')?.includes('text/html')&&b.includes('online-client.js')&&b.includes('Ver.75: lock the match layout'));
  await check('client script','/online-client.js',(r,b)=>r.ok&&r.headers.get('content-type')?.includes('javascript')&&b.length>100);
  await check('player portrait beat.jpeg','/assets/beat.jpeg',(r,b)=>r.ok&&r.headers.get('content-type')==='image/jpeg'&&b.length>1000);
  for(const file of ['masukazu.jpeg','kiba.jpeg','yuumi.jpeg']){
