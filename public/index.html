@@ -1061,7 +1061,7 @@ $('inviteBtn').onclick=()=>{
   const me=g.players.find(p=>p.id===g.selfId),others=g.players.filter(p=>p.id!==g.selfId);
   const positions={0:'bottom',1:'right',2:'top',3:'left'};
   const portraits={bottom:'/assets/masukazu.jpeg',left:'/assets/kiba.jpeg',top:'/assets/beat.jpeg',right:'/assets/yuumi.jpeg'};const avatarSrc=id=>`/assets/avatars/avatar-${Number.isInteger(id)&&id>=0&&id<=4?id:0}.jpg`;const ownAvatar=Number.isInteger(savedProfile().selected)?savedProfile().selected:0;
-  const seatHtml=others.map(p=>{const rel=(p.seat-me.seat+4)%4,place=positions[rel]||'top';return `<div class="seat ${place} ${p.id===g.turnPlayerId?'active':''}" style="grid-area:${place}"><div class="rank-ribbon">${p.rank?({1:'大富豪',2:'富豪',3:'貧民',4:'大貧民'}[p.rank]||'順位確定'):(['大富豪','富豪','貧民','大貧民'][(p.seat+4)%4])}</div><div class="seat-rank">${p.rank?p.rank+'位':p.id===g.turnPlayerId?'手番中':'対局中'}（${p.roundPoints>0?'+':''}${p.roundPoints||0}）合計${p.score||0}</div><img src="${avatarSrc(p.avatarId)}" alt="${escapeText(p.name)}のアバター"><b>${escapeText(p.name)}${p.cpu?' <small style=\"display:inline-block;margin-left:4px;padding:1px 4px;border-radius:4px;background:#d8bd83;color:#2b1d11;font-size:9px;vertical-align:middle\">CPU</small>':''}</b><span>残り ${p.cardCount} 枚</span><div class="opponent-cardbacks" aria-hidden="true">${Array.from({length:Math.min(7,Math.max(0,p.cardCount||0))},(_,i)=>`<i style="--card-index:${i}"></i>`).join('')}</div></div>`}).join('')+`<div class="seat bottom ${g.selfId===g.turnPlayerId?'active':''}" style="grid-area:bottom"><div class="rank-ribbon">${me?.rank?({1:"大富豪",2:"富豪",3:"貧民",4:"大貧民"}[me.rank]||"順位確定"):"あなた"}</div><div class="seat-rank">${me?.rank?me.rank+'位':g.isMyTurn?'あなたの番':'参加中'}（${me?.roundPoints>0?'+':''}${me?.roundPoints||0}）合計${me?.score||0}</div><img src="${avatarSrc(ownAvatar)}" alt="あなたのアバター"><b>${escapeText(me?.name||'あなた')}</b><span>残り ${g.hand.length} 枚</span></div>`;
+  const seatHtml=others.map(p=>{const rel=(p.seat-me.seat+4)%4,place=positions[rel]||'top';return `<div class="seat ${place} ${p.id===g.turnPlayerId?'active':''}" style="grid-area:${place}"><div class="rank-ribbon">${p.rank?({1:'大富豪',2:'富豪',3:'貧民',4:'大貧民'}[p.rank]||'順位確定'):(['大富豪','富豪','貧民','大貧民'][(p.seat+4)%4])}</div><div class="seat-rank">${p.rank?p.rank+'位':p.id===g.turnPlayerId?'手番中':'対局中'}（${p.roundPoints>0?'+':''}${p.roundPoints||0}）合計${p.score||0}</div><img src="${portraits[place]||avatarSrc(p.avatarId)}" onerror="this.onerror=null;this.src='${avatarSrc(p.avatarId)}'" alt="${escapeText(p.name)}のアバター"><b>${escapeText(p.name)}${p.cpu?' <small style=\"display:inline-block;margin-left:4px;padding:1px 4px;border-radius:4px;background:#d8bd83;color:#2b1d11;font-size:9px;vertical-align:middle\">CPU</small>':''}</b><span>残り ${p.cardCount} 枚</span><div class="opponent-cardbacks" aria-hidden="true">${Array.from({length:Math.min(7,Math.max(0,p.cardCount||0))},(_,i)=>`<i style="--card-index:${i}"></i>`).join('')}</div></div>`}).join('')+`<div class="seat bottom ${g.selfId===g.turnPlayerId?'active':''}" style="grid-area:bottom"><div class="rank-ribbon">${me?.rank?({1:"大富豪",2:"富豪",3:"貧民",4:"大貧民"}[me.rank]||"順位確定"):"あなた"}</div><div class="seat-rank">${me?.rank?me.rank+'位':g.isMyTurn?'あなたの番':'参加中'}（${me?.roundPoints>0?'+':''}${me?.roundPoints||0}）合計${me?.score||0}</div><img src="${portraits.bottom||avatarSrc(ownAvatar)}" onerror="this.onerror=null;this.src='${avatarSrc(ownAvatar)}'" alt="あなたのアバター"><b>${escapeText(me?.name||'あなた')}</b><span>残り ${g.hand.length} 枚</span></div>`;
   const field=g.field?g.field.cards.map(c=>`<span class="fieldcard">${cardFace(c)}</span>`).join(''):'<span class="emptyfield">場は空です</span>';
   const latestEvent=(g.history||[]).slice(-1)[0]||'';
   const tableEvent=/革命|8切り|8切|流し|大富豪|ゲーム終了/.test(latestEvent)?latestEvent:'';
@@ -1641,6 +1641,35 @@ $('inviteBtn').onclick=()=>{
     #onlineGamePanel .actions{width:clamp(132px,20vw,178px)!important;height:clamp(104px,27vh,132px)!important;padding:22px 10px 8px!important}
     #onlineGamePanel .online-footer{min-height:72px!important}
     #onlineGamePanel .online-footer .chatlog{height:42px!important}
+  }
+
+  /* Ver.72: readable chat, named player portraits, premium card finish. */
+  #onlineGamePanel .online-footer{flex:0 0 23%!important;height:23%!important;min-height:150px!important;max-height:none!important;grid-template-columns:minmax(0,1fr) minmax(180px,24%)!important;gap:10px!important;padding:8px 10px!important;overflow:visible!important}
+  #onlineGamePanel .online-footer .chat-column{min-height:0!important;gap:6px!important}
+  #onlineGamePanel .online-footer .chat-heading{min-height:24px!important;font-size:clamp(11px,1.2vw,14px)!important}
+  #onlineGamePanel .online-footer .chatlog{flex:1 1 auto!important;height:auto!important;min-height:76px!important;max-height:none!important;padding:8px 10px!important;font-size:clamp(12px,1.25vw,15px)!important;line-height:1.55!important}
+  #onlineGamePanel .online-footer .match-chat-compose{height:34px!important;gap:7px!important;margin-top:2px!important}
+  #onlineGamePanel .online-footer .match-chat-compose input{font-size:14px!important;padding:5px 9px!important}
+  #onlineGamePanel .online-footer .match-chat-compose button{font-size:13px!important;padding:4px 14px!important}
+  #onlineGamePanel .online-footer .rankbox{font-size:12px!important}
+  #onlineGamePanel .seat img{width:clamp(58px,7vw,88px)!important;height:clamp(58px,7vw,88px)!important;object-fit:cover!important;object-position:center 35%!important;border-radius:50%!important;border:3px solid #e6c77f!important;box-shadow:0 2px 9px #000b,inset 0 0 0 2px #fff8!important;margin:5px auto!important;background:#eee!important}
+  #onlineGamePanel #onlineOwnHand .playingcard{min-width:clamp(48px,5.2vw,66px)!important;flex-basis:clamp(48px,5.2vw,66px)!important;height:clamp(82px,14vh,112px)!important;padding:4px!important;border:2px solid #f7edda!important;border-radius:8px!important;background:linear-gradient(145deg,#fffefb 0%,#f5f0e5 58%,#ddd2bd 100%)!important;box-shadow:0 5px 10px #001b1077,inset 0 0 0 1px #c9bda7!important;color:#17130f!important}
+  #onlineGamePanel #onlineOwnHand .playingcard.red{color:#c51f32!important}
+  #onlineGamePanel .playingcard .card-face{position:relative!important;display:block!important;width:100%!important;height:100%!important}
+  #onlineGamePanel .playingcard .corner{font-size:clamp(11px,1.25vw,15px)!important;line-height:1.02!important}
+  #onlineGamePanel .playingcard .pip{font-size:clamp(30px,3.5vw,44px)!important;line-height:1!important}
+  #onlineGamePanel .fieldcard{width:clamp(54px,6.6vw,78px)!important;height:clamp(80px,13vh,112px)!important;padding:4px!important;border:2px solid #f7edda!important;border-radius:7px!important;background:linear-gradient(145deg,#fffefb,#e6ddcd)!important;box-shadow:0 6px 12px #001b1088,inset 0 0 0 1px #c9bda7!important}
+  #onlineGamePanel .fieldcard .corner{font-size:clamp(10px,1.15vw,14px)!important}
+  #onlineGamePanel .fieldcard .pip{font-size:clamp(28px,3.3vw,42px)!important}
+  @media(max-width:700px){
+    #onlineGamePanel .online-footer{flex-basis:26%!important;height:26%!important;min-height:142px!important;grid-template-columns:minmax(0,1fr) minmax(112px,29%)!important;gap:6px!important;padding:6px!important}
+    #onlineGamePanel .online-footer .chatlog{min-height:64px!important;font-size:12px!important}
+    #onlineGamePanel .online-footer .match-chat-compose{height:32px!important}
+    #onlineGamePanel .online-footer .match-chat-compose input{font-size:13px!important}
+    #onlineGamePanel .online-footer .rankbox{font-size:10px!important;padding:3px!important}
+    #onlineGamePanel .seat img{width:clamp(42px,10vw,64px)!important;height:clamp(42px,10vw,64px)!important}
+    #onlineGamePanel #onlineOwnHand .playingcard{height:clamp(68px,12vh,88px)!important;min-width:42px!important;flex-basis:42px!important}
+    #onlineGamePanel .fieldcard{width:clamp(38px,9vw,54px)!important;height:clamp(56px,10vh,76px)!important}
   }
 </style><div class="board"><div class="topline" aria-label="ゲームメニュー">
   <button id="onlineGameStartBtn" type="button" disabled aria-label="ゲーム開始・対局中">ゲーム開始</button>
