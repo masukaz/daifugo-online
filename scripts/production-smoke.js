@@ -118,6 +118,39 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
   }
  }
 
+ await checkCpuMatch();
+
+ async function checkCpuMatch(){
+  const label='本番CPUローカル対戦・自動手番';
+  const peers=[];
+  const endpoint=new URL(base);endpoint.protocol=endpoint.protocol==='https:'?'wss:':'ws:';endpoint.pathname='/';endpoint.search='';endpoint.hash='';
+  try{
+   const ws=new WebSocket(endpoint),messages=[],waiters=[];
+   const ready=new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
+   ws.addEventListener('message',event=>{let m;try{m=JSON.parse(String(event.data))}catch{return}messages.push(m);for(const w of [...waiters])if(w.test(m)){waiters.splice(waiters.indexOf(w),1);clearTimeout(w.timer);w.resolve(m)}});
+   const next=(type,test=()=>true,timeout=8000)=>{const found=messages.find(m=>m.type===type&&test(m));if(found)return Promise.resolve(found);return new Promise((resolve,reject)=>{const w={test:m=>m.type===type&&test(m),resolve,timer:setTimeout(()=>{waiters.splice(waiters.indexOf(w),1);reject(new Error('timeout '+type))},timeout)};waiters.push(w)})};
+   const send=async(type,data={})=>{await ready;ws.send(JSON.stringify({type,...data}))};
+   await ready;await next('hello');
+   await send('create',{name:'CPU smoke',maxPlayers:4,privacy:'private',playerName:'SmokeHuman',avatarId:0});
+   const joined=await next('joined');
+   await send('setCpuPlayers',{count:3});
+   await next('presence',m=>m.room?.players?.filter(p=>p.cpu).length===3);
+   await send('ready',{ready:true});
+   await next('presence',m=>m.room?.players?.length===4&&m.room.players.every(p=>p.ready));
+   await send('start');
+   await next('gameStart');
+   const initial=await next('gameState');
+   if(initial.state.isMyTurn){
+    const card=initial.state.hand.find(x=>x.id==='D3');
+    if(!card)throw new Error('人間プレイヤーの先手カードが見つかりません');
+    await send('gameAction',{action:'play',cards:['D3']});
+   }
+   await next('gameState',m=>m.state?.history?.length>0,12000);
+   console.log('PASS '+label);
+   ws.close();
+  }catch(error){console.log('FAIL '+label+' ('+error.message+')');failures.push(label);for(const p of peers)try{p.close()}catch{}}
+ }
+
  if(failures.length){console.error(`\n${failures.length}項目が失敗：${failures.join('、')}`);process.exitCode=1}
  else console.log('\n公開HTTP・全アバター画像・WebSocketスモークテスト完了。4人の実機UIテストは別途必要です。');
 
