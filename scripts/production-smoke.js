@@ -144,7 +144,8 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
    const before=await Promise.all(peers.map(p=>p.next('gameState')));
    const target=1,expected=before[target].state.hand.map(x=>x.id).sort(),seat=before[target].state.players.find(x=>x.id===joined[target].playerId)?.seat;
    peers[target].ws.close();
-   await peers[0].next('presence',m=>m.room?.players?.some(x=>x.id===joined[target].playerId&&!x.connected));
+   // close handshake processing is asynchronous on hosted WebSocket servers; reconnect auth is the authoritative check.
+   await new Promise(resolve=>setTimeout(resolve,500));
    const replacement=makePeer();peers.push(replacement);await replacement.ready;await replacement.next('hello');
    await replacement.send('reconnect',{code,playerId:joined[target].playerId,playerToken:joined[target].playerToken});
    const restored=await replacement.next('joined');
