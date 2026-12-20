@@ -1793,7 +1793,7 @@ $('inviteBtn').onclick=()=>{
   say('前回の席を自動で復旧できませんでした。部屋番号を確認して「参加」を押してください。');
   $('onlineJoinCode')?.focus();
  });
- $('onlineConnect').onclick=async()=>{try{await DaifugoOnline.connect($('onlineUrl').value.trim());$('onlineStatus').textContent='接続中'}catch{$('onlineStatus').textContent='接続失敗'}};
+ $('onlineConnect').onclick=async()=>{try{await DaifugoOnline.connect($('onlineUrl').value.trim());/* 接続状態表示はconnectionStateイベントに一本化 */}catch{$('onlineStatus').textContent='接続失敗'}};
  $('onlineCreateRoom').onclick=()=>{send('create',{name:$('roomName').value.trim()||'大富豪ルーム',privacy:$('roomPrivacy').value.includes('非公開')?'private':'public',maxPlayers:$('roomPlayers').value==='3人'?3:4,playerName:name(),playerId,avatarId:Number.isInteger(savedProfile().selected)?savedProfile().selected:0});$('roomForm').style.display='none'};
  $('onlineJoinCodeBtn').onclick=()=>send('join',{code:$('onlineJoinCode').value.trim(),playerName:name(),playerId,avatarId:Number.isInteger(savedProfile().selected)?savedProfile().selected:0});
  $('onlineRefreshRooms').onclick=()=>send('list');
