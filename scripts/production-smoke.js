@@ -49,8 +49,8 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
   try{
    for(let i=0;i<4;i++){const p=peer();sockets.push(p);await p.ready;await p.next('hello')}
    await sockets[0].send('create',{name:'Production smoke',maxPlayers:4,privacy:'private',playerName:'Smoke1',avatarId:0});
-   const created=await sockets[0].next('joined');const code=created.room.code;
-   for(let i=1;i<4;i++){await sockets[i].send('join',{code,playerName:'Smoke'+(i+1),avatarId:i});await sockets[i].next('joined')}
+   const created=await sockets[0].next('joined');const code=created.room.code;const playerIds=[created.playerId];
+   for(let i=1;i<4;i++){await sockets[i].send('join',{code,playerName:'Smoke'+(i+1),avatarId:i});const joined=await sockets[i].next('joined');playerIds.push(joined.playerId)}
    const presence=await sockets[0].next('presence',m=>m.room?.players?.length===4);
    if(presence.room.players.length!==4)throw new Error('4席が揃いません');
    const chatStart=sockets.map(p=>p.messages.length);
@@ -101,7 +101,7 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
    const pending=latest[0].state.pendingExchange;
    if(!Array.isArray(pending)||pending.length!==2)throw new Error('次ラウンドの順位交換が開始されません');
    for(const exchange of pending){
-    const playerIndex=created.room.players.findIndex(p=>p.id===exchange.from);
+    const playerIndex=playerIds.indexOf(exchange.from);
     const ids=latest[playerIndex].state.hand.slice(0,exchange.count).map(card=>card.id);
     const starts=sockets.map(p=>p.messages.length);
     await sockets[playerIndex].send('exchangeCards',{cardIds:ids});
