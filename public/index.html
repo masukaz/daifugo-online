@@ -1695,6 +1695,25 @@ $('inviteBtn').onclick=()=>{
     #onlineGamePanel #onlineOwnHand .playingcard{height:clamp(68px,12vh,88px)!important;min-width:42px!important;flex-basis:42px!important}
     #onlineGamePanel .fieldcard{width:clamp(38px,9vw,54px)!important;height:clamp(56px,10vh,76px)!important}
   }
+  /* Ver.77: iPhone portrait layout keeps the full hand and all game actions reachable. */
+  @media(max-width:700px){
+   #onlineGamePanel .board{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column!important}
+   #onlineGamePanel .tablegrid{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;height:350px!important;min-height:350px!important;max-height:none!important;flex:0 0 350px!important;padding:4px 2%!important;overflow:visible!important}
+   #onlineGamePanel .seat{position:absolute!important}
+   #onlineGamePanel .handarea{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;padding:8px 5px 10px!important;overflow:visible!important}
+   #onlineGamePanel #onlineOwnHand{height:auto!important;min-height:92px!important;max-height:126px!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;align-items:flex-end!important;padding:12px 8px 10px!important}
+   #onlineGamePanel #onlineOwnHand .playingcard{height:86px!important;flex:0 0 39px!important;width:39px!important;margin-left:-10px!important}
+   #onlineGamePanel #onlineOwnHand .playingcard:first-child{margin-left:0!important}
+   #onlineGamePanel .actions{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:5px 0 0!important;padding:30px 8px 8px!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto!important;gap:6px!important;border-radius:22px!important}
+   #onlineGamePanel .actions .online-countdown{position:absolute!important;top:5px!important;left:8px!important;right:8px!important;order:0!important}
+   #onlineGamePanel .actions #onlinePlayBtn,#onlineGamePanel .actions #onlinePassBtn,#onlineGamePanel .actions #onlineAutoBtn{height:34px!important;min-height:34px!important;font-size:11px!important;white-space:normal!important}
+   #onlineGamePanel .actions #onlinePlayBtn{grid-column:1!important;grid-row:1!important}
+   #onlineGamePanel .actions #onlineAutoBtn{grid-column:2!important;grid-row:1!important}
+   #onlineGamePanel .actions #onlinePassBtn{grid-column:1 / span 2!important;grid-row:2!important}
+   #onlineGamePanel .hand-utilities{display:flex!important;gap:4px!important;flex-wrap:wrap!important}
+   #onlineGamePanel .hand-utilities button{font-size:9px!important;padding:3px 6px!important}
+   #onlineGamePanel .online-footer{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:112px!important;max-height:none!important;flex:none!important;grid-template-columns:minmax(0,1fr) minmax(88px,29%)!important}
+  }
   /* Ver.76: engraved walnut surround and felt-table detailing, tuned to the supplied reference. */
   #onlineGamePanel{background:linear-gradient(135deg,#261409 0%,#81552c 8%,#3a2112 13%,#9b6c39 17%,#2b170c 22%,#1c1009 100%)!important}
   #onlineGamePanel .board{background:radial-gradient(ellipse at 50% 46%,#16834a 0%,#08703d 62%,#064a2b 100%)!important}
