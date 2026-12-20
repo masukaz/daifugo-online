@@ -402,6 +402,30 @@
   #stage .controls{border-width:4px !important}
 }
 
+
+  /* Ver.75: lock the match layout to the supplied Mobage reference. */
+  #onlineGamePanel .online-footer{max-height:none!important;min-height:156px!important;flex:0 0 23%!important;height:23%!important;overflow:hidden!important}
+  #onlineGamePanel .seat img{display:block!important;width:calc(100% - 10px)!important;height:clamp(66px,10vh,92px)!important;object-fit:cover!important;object-position:center 30%!important;border-radius:2px!important;border:3px ridge #c9a66c!important;margin:4px auto!important;background:#173d2a!important}
+  #onlineGamePanel .seat.top img{height:clamp(58px,8.5vh,78px)!important}
+  #onlineGamePanel .seat.left img,#onlineGamePanel .seat.right img{height:clamp(70px,10vh,94px)!important}
+  #onlineGamePanel .seat.bottom img{height:clamp(66px,9vh,86px)!important}
+  #onlineGamePanel .seat{border-radius:3px!important}
+  #onlineGamePanel .seat .rank-ribbon{border-radius:2px!important}
+  #onlineGamePanel .centerfelt{border-radius:20px!important}
+  #onlineGamePanel .fieldcard{box-shadow:0 5px 11px #00180f99,inset 0 0 0 1px #c9bda7!important}
+  #onlineGamePanel #onlineOwnHand .playingcard{box-shadow:0 5px 11px #001b1077,inset 0 0 0 1px #c9bda7!important}
+  @media(max-width:700px){
+    #onlineGamePanel .online-footer{max-height:none!important;min-height:142px!important;flex-basis:27%!important;height:27%!important;grid-template-columns:minmax(0,1fr) minmax(112px,29%)!important;overflow:hidden!important}
+    #onlineGamePanel .online-footer .chatlog{min-height:65px!important;height:auto!important;font-size:12px!important;line-height:1.45!important}
+    #onlineGamePanel .online-footer .match-chat-compose{height:34px!important;min-height:34px!important}
+    #onlineGamePanel .online-footer .match-chat-compose input{font-size:16px!important}
+    #onlineGamePanel .seat img{width:calc(100% - 4px)!important;height:clamp(42px,8vh,58px)!important;border-radius:2px!important}
+    #onlineGamePanel .seat.top img{height:40px!important}
+    #onlineGamePanel .seat.left img,#onlineGamePanel .seat.right img{height:clamp(42px,8vh,58px)!important}
+    #onlineGamePanel .seat.bottom img{height:clamp(42px,8vh,56px)!important}
+    #onlineGamePanel .handarea{bottom:27%!important;height:15%!important}
+    #onlineGamePanel .actions{bottom:27%!important}
+  }
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
