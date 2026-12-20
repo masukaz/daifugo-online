@@ -221,3 +221,20 @@ test('オンライン対局のカード提出とパスは応答まで二重送�
  assert.match(html,/DaifugoOnline\.on\('error',m=>\{\s*onlineActionPending=false/);
  assert.match(html,/onlineGame=g;onlineActionPending=false/);
 });
+
+
+test('Ver.75はチャット欄を確保しスマホでも入力欄を押せる',()=>{
+ assert.ok(html.includes('Ver.75: lock the match layout'));
+ assert.ok(html.includes('.online-footer{max-height:none!important;min-height:156px!important;flex:0 0 23%!important'));
+ assert.ok(html.includes('.online-footer{max-height:none!important;min-height:142px!important;flex-basis:27%!important'));
+ assert.ok(html.includes('.online-footer .match-chat-compose input{font-size:16px!important'));
+});
+test('Ver.75は4席の肖像を木枠パネル内で大きく表示する',()=>{
+ assert.ok(html.includes('.seat img{display:block!important;width:calc(100% - 10px)!important'));
+ assert.ok(html.includes('.seat.top img{height:clamp(58px,8.5vh,78px)!important'));
+ assert.ok(html.includes('.seat.bottom img{height:clamp(66px,9vh,86px)!important'));
+});
+test('Ver.75はスマホで手札と操作盤をチャット領域より上に配置する',()=>{
+ assert.ok(html.includes('.handarea{bottom:27%!important;height:15%!important'));
+ assert.ok(html.includes('.actions{bottom:27%!important'));
+});
