@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const Game=require('../game-engine');
 const base=(process.argv[2]||process.env.SMOKE_URL||'').replace(/\/+$/,'');
 if(!base){console.error('使い方: node scripts/production-smoke.js https://公開URL');process.exit(2)}
 (async()=>{
@@ -68,9 +69,46 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
    if(!firstCard)throw new Error('先手の手札にダイヤ3がありません');
    const before=sockets.map(p=>p.messages.length);
    await sockets[turnIndex].send('gameAction',{action:'play',cards:['D3']});
-   const after=await Promise.all(sockets.map((p,i)=>p.next('gameState',m=>m.state?.history?.length>0,10000)));
-   if(!after.every(m=>m.state?.history?.length>0))throw new Error('カード提出が全員に配信されません');
-   console.log('PASS '+label+'・実対局開始・カード提出');
+   let latest=await Promise.all(sockets.map((p,i)=>p.next('gameState',m=>m.state?.history?.length>0,10000)));
+   if(!latest.every(m=>m.state?.history?.length>0))throw new Error('カード提出が全員に配信されません');
+   let turns=0;
+   while(!latest[0].state.roundOver&&turns<1200){
+    const current=latest.findIndex(m=>m.state?.isMyTurn);
+    if(current<0)throw new Error('手番プレイヤーが見つかりません');
+    const state=latest[current].state;
+    const reverse=state.revolution!==state.elevenBack;
+    let action;
+    const candidates=state.hand.filter(card=>!state.field||Game.beats([card],state.field,reverse,state.suitLock));
+    if(!candidates.length&&state.field)action={action:'pass'};
+    else{
+     const chosen=candidates.find(card=>card.value!==7&&card.value!==10)||candidates[0];
+     const remaining=state.hand.filter(card=>card.id!==chosen.id);
+     action={action:'play',cards:[chosen.id]};
+     if(chosen.value===7&&remaining.length)action.transferCardId=remaining[0].id;
+     if(chosen.value===10&&remaining.length)action.discardCardIds=[remaining[0].id];
+    }
+    const starts=sockets.map(p=>p.messages.length);
+    await sockets[current].send('gameAction',action);
+    latest=await Promise.all(sockets.map((p,i)=>p.nextAfter('gameState',starts[i],()=>true,10000)));
+    turns++;
+   }
+   if(!latest[0].state.roundOver)throw new Error('1200手以内にラウンドが終了しません');
+   const ranking=latest[0].state.ranking;
+   if(!Array.isArray(ranking)||ranking.length!==4||new Set(ranking).size!==4)throw new Error('4人分の順位が確定しません');
+   const nextStarts=sockets.map(p=>p.messages.length);
+   await sockets[0].send('nextRound');
+   latest=await Promise.all(sockets.map((p,i)=>p.nextAfter('gameState',nextStarts[i],m=>m.state?.round===2,10000)));
+   const pending=latest[0].state.pendingExchange;
+   if(!Array.isArray(pending)||pending.length!==2)throw new Error('次ラウンドの順位交換が開始されません');
+   for(const exchange of pending){
+    const playerIndex=created.room.players.findIndex(p=>p.id===exchange.from);
+    const ids=latest[playerIndex].state.hand.slice(0,exchange.count).map(card=>card.id);
+    const starts=sockets.map(p=>p.messages.length);
+    await sockets[playerIndex].send('exchangeCards',{cardIds:ids});
+    latest=await Promise.all(sockets.map((p,i)=>p.nextAfter('gameState',starts[i],m=>m.state?.round===2,10000)));
+   }
+   if(latest.some(m=>m.state.pendingExchange!==null))throw new Error('順位交換後の手札が確定しません');
+   console.log('PASS '+label+'・4人対局完走・順位確定・次ラウンド交換');
   }catch(error){console.log('FAIL '+label+' ('+error.message+')');failures.push(label)}
   finally{
    for(const p of sockets){try{if(p.ws.readyState===WebSocket.OPEN){p.ws.send(JSON.stringify({type:'ready',ready:false}));p.ws.send(JSON.stringify({type:'leave'}))}}catch{}}
