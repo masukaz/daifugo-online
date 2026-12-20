@@ -59,7 +59,18 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
    await sockets[0].next('presence',m=>m.room?.players?.some(p=>p.name==='SmokeProfile'&&p.avatarId===4));
    for(const p of sockets)await p.send('ready',{ready:true});
    await sockets[0].next('presence',m=>m.room?.players?.length===4&&m.room.players.every(x=>x.ready));
-   console.log('PASS '+label);
+   await sockets[0].send('start');
+   await Promise.all(sockets.map(p=>p.next('gameStart')));
+   const initial=await Promise.all(sockets.map(p=>p.next('gameState')));
+   const turnIndex=initial.findIndex(m=>m.state?.isMyTurn);
+   if(turnIndex<0)throw new Error('開始後の手番が見つかりません');
+   const firstCard=initial[turnIndex].state.hand.find(c=>c.id==='D3');
+   if(!firstCard)throw new Error('先手の手札にダイヤ3がありません');
+   const before=sockets.map(p=>p.messages.length);
+   await sockets[turnIndex].send('gameAction',{action:'play',cards:['D3']});
+   const after=await Promise.all(sockets.map((p,i)=>p.next('gameState',m=>m.state?.history?.length>0,10000)));
+   if(!after.every(m=>m.state?.history?.length>0))throw new Error('カード提出が全員に配信されません');
+   console.log('PASS '+label+'・実対局開始・カード提出');
   }catch(error){console.log('FAIL '+label+' ('+error.message+')');failures.push(label)}
   finally{
    for(const p of sockets){try{if(p.ws.readyState===WebSocket.OPEN){p.ws.send(JSON.stringify({type:'ready',ready:false}));p.ws.send(JSON.stringify({type:'leave'}))}}catch{}}
