@@ -16,10 +16,16 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
  await check('health endpoint','/health',(r,b)=>r.ok&&JSON.parse(b).ok===true);
  await check('game page','/',(r,b)=>r.ok&&r.headers.get('content-type')?.includes('text/html')&&b.includes('online-client.js'));
  await check('client script','/online-client.js',(r,b)=>r.ok&&r.headers.get('content-type')?.includes('javascript')&&b.length>100);
- await check('avatar assets','/assets/beat.jpeg',(r,b)=>r.ok&&r.headers.get('content-type')==='image/jpeg'&&b.length>100);
+ for(const file of ['masukazu.jpeg','kiba.jpeg','beat.jpeg','yuumi.jpeg']){
+  await check('player portrait '+file,'/assets/'+file,(r,b)=>r.ok&&r.headers.get('content-type')==='image/jpeg'&&b.length>1000);
+ }
+ for(let i=0;i<=4;i++){
+  const file=`avatar-${i}.jpg`;
+  await check('avatar choice '+i,'/assets/avatars/'+file,(r,b)=>r.ok&&r.headers.get('content-type')==='image/jpeg'&&b.length>1000);
+ }
  await checkWebSocket();
- if(failures.length){console.error(`\n${failures.length}項目が失敗。公開設定とビルドを確認してください。`);process.exitCode=1}
- else console.log('\n公開HTTP・WebSocketスモークテスト完了。4台実機テストは別途必要です。');
+ if(failures.length){console.error(`\n${failures.length}項目が失敗：${failures.join('、')}`);process.exitCode=1}
+ else console.log('\n公開HTTP・全アバター画像・WebSocketスモークテスト完了。4人の実機UIテストは別途必要です。');
 
  async function checkWebSocket(){
   const label='WebSocket接続・応答';
@@ -33,7 +39,6 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
     let greeted=false,finished=false;
     const timer=setTimeout(()=>finish(new Error('8秒以内に応答がありません')),8000);
     function finish(error){if(finished)return;finished=true;clearTimeout(timer);error?reject(error):resolve()}
-    socket.addEventListener('open',()=>{});
     socket.addEventListener('message',event=>{
      let packet;try{packet=JSON.parse(String(event.data))}catch{return finish(new Error('JSON応答が不正です'))}
      if(packet.type==='hello'&&!greeted){greeted=true;socket.send(JSON.stringify({type:'ping'}));return}
