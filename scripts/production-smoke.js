@@ -118,6 +118,44 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
   }
  }
 
+
+ await checkReconnect();
+
+ async function checkReconnect(){
+  const label='本番対局中の切断・認証付き再接続・手札復元';
+  const endpoint=new URL(base);endpoint.protocol=endpoint.protocol==='https:'?'wss:':'ws:';endpoint.pathname='/';endpoint.search='';endpoint.hash='';
+  const makePeer=()=>{
+   const ws=new WebSocket(endpoint),messages=[],waiters=[];
+   const ready=new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
+   ws.addEventListener('message',event=>{let m;try{m=JSON.parse(String(event.data))}catch{return}messages.push(m);for(const w of [...waiters])if(w.test(m)){waiters.splice(waiters.indexOf(w),1);clearTimeout(w.timer);w.resolve(m)}});
+   const next=(type,test=()=>true,timeout=8000)=>{const found=messages.find(m=>m.type===type&&test(m));if(found)return Promise.resolve(found);return new Promise((resolve,reject)=>{const w={test:m=>m.type===type&&test(m),resolve,timer:setTimeout(()=>{waiters.splice(waiters.indexOf(w),1);reject(new Error('timeout '+type))},timeout)};waiters.push(w)})};
+   return {ws,messages,ready,next,send:async(type,data={})=>{await ready;ws.send(JSON.stringify({type,...data}))}};
+  };
+  const peers=[];
+  try{
+   for(let i=0;i<4;i++){const p=makePeer();peers.push(p);await p.ready;await p.next('hello')}
+   await peers[0].send('create',{name:'Reconnect smoke',maxPlayers:4,privacy:'private',playerName:'Reconnect1'});
+   const joined=[await peers[0].next('joined')],code=joined[0].room.code;
+   for(let i=1;i<4;i++){await peers[i].send('join',{code,playerName:'Reconnect'+(i+1)});joined[i]=await peers[i].next('joined')}
+   for(const p of peers)await p.send('ready',{ready:true});
+   await peers[0].next('presence',m=>m.room?.players?.length===4&&m.room.players.every(x=>x.ready));
+   await peers[0].send('start');
+   await Promise.all(peers.map(p=>p.next('gameStart')));
+   const before=await Promise.all(peers.map(p=>p.next('gameState')));
+   const target=1,expected=before[target].state.hand.map(x=>x.id).sort(),seat=before[target].state.players.find(x=>x.id===joined[target].playerId)?.seat;
+   peers[target].ws.close();
+   await peers[0].next('presence',m=>m.room?.players?.some(x=>x.id===joined[target].playerId&&!x.connected));
+   const replacement=makePeer();peers.push(replacement);await replacement.ready;await replacement.next('hello');
+   await replacement.send('reconnect',{code,playerId:joined[target].playerId,playerToken:joined[target].playerToken});
+   const restored=await replacement.next('joined');
+   if(!restored.reconnected||restored.playerId!==joined[target].playerId)throw new Error('再接続認証に失敗');
+   if(restored.room.players.find(x=>x.id===joined[target].playerId)?.seat!==seat)throw new Error('席が保持されません');
+   const state=await replacement.next('gameState');
+   if(state.state.hand.map(x=>x.id).sort().join(',')!==expected.join(','))throw new Error('手札が復元されません');
+   console.log('PASS '+label);
+  }catch(error){console.log('FAIL '+label+' ('+error.message+')');failures.push(label)}
+  finally{for(const p of peers)try{p.ws.close()}catch{}}
+ }
  await checkCpuMatch();
 
  async function checkCpuMatch(){
