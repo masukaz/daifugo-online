@@ -1081,7 +1081,7 @@ $('inviteBtn').onclick=()=>{
   previousFieldSignature=fieldSignature;
   onlineGame=g;chosenOnline.clear();gamePanel.style.display='block';
   const suit={S:'♠',H:'♥',D:'♦',C:'♣',J:'🃏'},rank=v=>v===1?'A':v===11?'J':v===12?'Q':v===13?'K':v===16?'JOKER':v;
-  const cardFace=c=>{const red=['H','D'].includes(c.suit),symbol=suit[c.suit],r=rank(c.value);return `<span class="card-face ${red?'red':''}"><span class="corner"><b>${r}</b><i>${symbol}</i></span><span class="pip">${symbol}</span><span class="corner bottom"><b>${r}</b><i>${symbol}</i></span></span>`};
+  const cardFace=c=>{const red=['H','D'].includes(c.suit),symbol=suit[c.suit],r=rank(c.value);return `<span class="card-face ${red?'red':''}"><span class="corner"><b>${r}</b><i>${symbol}</i></span><span class="pip"><b>${r}</b><i>${symbol}</i></span><span class="corner bottom"><b>${r}</b><i>${symbol}</i></span></span>`};
   const me=g.players.find(p=>p.id===g.selfId),others=g.players.filter(p=>p.id!==g.selfId);
   const positions={0:'bottom',1:'right',2:'top',3:'left'};
   const portraits={bottom:'/assets/masukazu.jpeg',left:'/assets/kiba.jpeg',top:'/assets/beat.jpeg',right:'/assets/yuumi.jpeg'};const namedPortraits={'ますかず':'/assets/masukazu.jpeg','牙':'/assets/kiba.jpeg','ビート':'/assets/beat.jpeg','ゆうみ':'/assets/yuumi.jpeg'};const avatarSrc=id=>`/assets/avatars/avatar-${Number.isInteger(id)&&id>=0&&id<=4?id:0}.jpg`;const portraitFor=p=>namedPortraits[p?.name]||avatarSrc(p?.avatarId);const ownAvatar=Number.isInteger(savedProfile().selected)?savedProfile().selected:0;
@@ -1713,6 +1713,32 @@ $('inviteBtn').onclick=()=>{
    #onlineGamePanel .hand-utilities{display:flex!important;gap:4px!important;flex-wrap:wrap!important}
    #onlineGamePanel .hand-utilities button{font-size:9px!important;padding:3px 6px!important}
    #onlineGamePanel .online-footer{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:112px!important;max-height:none!important;flex:none!important;grid-template-columns:minmax(0,1fr) minmax(88px,29%)!important}
+  }
+  /* Ver.78: restore visible portraits and give the mobile table real screen space. */
+  #onlineGamePanel .seat img{display:block!important;visibility:visible!important;opacity:1!important;width:clamp(64px,8vw,92px)!important;height:clamp(64px,8vw,92px)!important;min-width:64px!important;min-height:64px!important;object-fit:cover!important;border-radius:8px!important;border:3px ridge #d9b76f!important;background:#eee!important}
+  #onlineGamePanel .playingcard,#onlineGamePanel .fieldcard{background:linear-gradient(145deg,#fffefa 0%,#f8f4eb 48%,#e4dac7 100%)!important;border:2px solid #fff6e4!important;box-shadow:0 4px 9px #00180f88,inset 0 0 0 1px #c8b99d!important}
+  #onlineGamePanel .card-face{position:relative!important;display:grid!important;grid-template-columns:18px 1fr!important;grid-template-rows:1fr 1fr 1fr!important;padding:4px!important;width:100%!important;height:100%!important}
+  #onlineGamePanel .card-face .corner{display:flex!important;flex-direction:column!important;align-items:center!important;line-height:.95!important;font-family:Georgia,serif!important}
+  #onlineGamePanel .card-face .corner b{font-size:clamp(13px,1.5vw,19px)!important;font-weight:800!important}
+  #onlineGamePanel .card-face .corner i{font-size:clamp(12px,1.35vw,17px)!important;font-style:normal!important}
+  #onlineGamePanel .card-face .corner.bottom{grid-column:2!important;grid-row:3!important;justify-self:end!important;transform:rotate(180deg)!important}
+  #onlineGamePanel .card-face .pip{grid-column:2!important;grid-row:2!important;align-self:center!important;justify-self:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;line-height:.9!important;text-shadow:0 1px 0 #fff!important}
+  #onlineGamePanel .card-face .pip b{font-family:Georgia,serif!important;font-size:clamp(19px,2.4vw,31px)!important;font-weight:800!important}
+  #onlineGamePanel .card-face .pip i{font-style:normal!important;font-size:clamp(20px,2.6vw,34px)!important}
+  @media(max-width:700px){
+   #onlineGamePanel .board{min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important}
+   #onlineGamePanel .tablegrid{height:440px!important;min-height:440px!important;max-height:440px!important;flex:0 0 440px!important}
+   #onlineGamePanel .seat{width:clamp(104px,27vw,132px)!important;min-width:104px!important;padding:5px!important;z-index:3!important}
+   #onlineGamePanel .seat img{width:clamp(58px,15vw,72px)!important;height:clamp(58px,15vw,72px)!important;min-width:58px!important;min-height:58px!important;object-position:center 30%!important}
+   #onlineGamePanel .seat.left{left:1%!important;top:23%!important}
+   #onlineGamePanel .seat.top{left:auto!important;right:1%!important;top:1%!important}
+   #onlineGamePanel .seat.right{right:1%!important;top:27%!important}
+   #onlineGamePanel .seat.bottom{left:1%!important;bottom:1%!important;top:auto!important;width:clamp(104px,27vw,132px)!important}
+   #onlineGamePanel .centerfelt{left:25%!important;top:34%!important;width:50%!important;height:35%!important;min-height:150px!important;z-index:1!important}
+   #onlineGamePanel .fieldcard{width:clamp(42px,11vw,58px)!important;height:clamp(62px,16vw,84px)!important}
+   #onlineGamePanel #onlineOwnHand{min-height:112px!important;max-height:132px!important;height:120px!important;overflow-x:auto!important;overflow-y:hidden!important}
+   #onlineGamePanel #onlineOwnHand .playingcard{height:104px!important;flex:0 0 48px!important;width:48px!important;margin-left:-10px!important}
+   #onlineGamePanel .online-footer{min-height:140px!important}
   }
   /* Ver.76: engraved walnut surround and felt-table detailing, tuned to the supplied reference. */
   #onlineGamePanel{background:linear-gradient(135deg,#261409 0%,#81552c 8%,#3a2112 13%,#9b6c39 17%,#2b170c 22%,#1c1009 100%)!important}
