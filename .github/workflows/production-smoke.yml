@@ -1,0 +1,25 @@
+name: Production smoke test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Wait for Render deployment after a push
+        if: github.event_name == 'push'
+        run: sleep 120
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Run production HTTP and WebSocket smoke tests
+        run: node scripts/production-smoke.js https://daifugo-online-az1c.onrender.com
