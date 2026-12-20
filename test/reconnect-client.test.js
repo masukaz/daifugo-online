@@ -19,3 +19,15 @@ test('再接続できなかった場合に部屋番号を入力欄へ戻し、�
 test('再接続後に受け取った新しい参加情報でセッションを更新する',()=>{
  assert.match(client,/if\(m\.type==='joined'\)[\s\S]*sessionStorage\.setItem\(KEY/);
 });
+
+
+test('古いWebSocketのcloseイベントで新しい接続を重複生成しない',()=>{
+ assert.match(client,/古いWebSocketのcloseイベントで、\s*新しい接続を重複生成しない/);
+ assert.match(client,/\|\|\(ws&&ws\.readyState!==WebSocket\.CLOSED\)\)return/);
+});
+
+test('iOS Safariの画面復帰時に保存済みセッションで自動再接続する',()=>{
+ assert.match(client,/function resumeConnection\(\)/);
+ assert.match(client,/document\.addEventListener\('visibilitychange',[\s\S]*document\.visibilityState==='visible'\)resumeConnection\(\)/);
+ assert.match(client,/window\.addEventListener\('pageshow',resumeConnection\)/);
+});

@@ -18,10 +18,11 @@ test('基準画像の4席アバター割当が維持されている',()=>{
  for(const file of ['masukazu.jpeg','kiba.jpeg','beat.jpeg','yuumi.jpeg']) assert.ok(html.includes(file));
 });
 
-test('席位置に応じて基準画像の固定アバターを割り当てる',()=>{
- assert.match(html,/const portraits=\{bottom:'\/assets\/masukazu\.jpeg',left:'\/assets\/kiba\.jpeg',top:'\/assets\/beat\.jpeg',right:'\/assets\/yuumi\.jpeg'\}/);
- assert.ok(html.includes('src="${portraits[place]}"'));
- assert.ok(html.includes('src="${portraits.bottom}"'));
+test('オンライン対戦は各プレイヤーの選択アバターを表示する',()=>{
+ assert.ok(html.includes('avatarSrc(p.avatarId)'));
+ assert.ok(html.includes('avatarSrc(ownAvatar)'));
+ assert.ok(html.includes('avatarId:Number.isInteger(savedProfile().selected)'));
+ for(let i=0;i<5;i++)assert.ok(fs.existsSync(path.join(__dirname,`../public/assets/avatars/avatar-${i}.jpg`)));
 });
 test('1170x825基準の画面を上下バー・テーブル・手札に分割する',()=>{
  assert.match(html,/\.online-footer\{flex:0 0 16\.2%/);
@@ -185,6 +186,15 @@ test('2026-12-18完成目標スクリーンショットの1170x825構図を固�
 });
 
 
+test('iPhoneのノッチ・ホームインジケータ領域を使えるviewport-fit設定を備える',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
+ assert.match(html,/<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">/);
+ assert.match(html,/env\(safe-area-inset-left\)/);
+ assert.match(html,/env\(safe-area-inset-right\)/);
+ assert.match(html,/env\(safe-area-inset-bottom\)/);
+});
+
 test('iPhone Safari向けタッチ操作・セーフエリア・横向き低画面対応を備える',()=>{
  const fs=require('node:fs'),path=require('node:path');
  const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
@@ -193,4 +203,21 @@ test('iPhone Safari向けタッチ操作・セーフエリア・横向き低画�
  assert.match(html,/orientation:landscape/);
  assert.match(html,/max-height:500px/);
  assert.match(html,/font-size:16px!important/);
+});
+
+test('オンラインロビーにCPU人数設定があり、ホストからサーバーへ反映できる',()=>{
+ assert.ok(html.includes('id="onlineCpuCount"'));
+ assert.ok(html.includes('id="onlineSetCpuBtn"'));
+ assert.ok(html.includes("send('setCpuPlayers',{count})"));
+ assert.ok(html.includes("p.cpu?'（CPU）':''"));
+});
+
+
+test('オンライン対局のカード提出とパスは応答まで二重送信を抑止し、エラー時に解除する',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
+ assert.match(html,/let onlineGame=null,chosenOnline=new Set\(\),onlineActionPending=false/);
+ assert.match(html,/if\(onlineActionPending\)return/);
+ assert.match(html,/onlineActionPending=true/);
+ assert.match(html,/DaifugoOnline\.on\('error',m=>\{\s*onlineActionPending=false/);
+ assert.match(html,/onlineGame=g;onlineActionPending=false/);
 });

@@ -30,8 +30,8 @@ function restoreRooms(rows, now = Date.now()) {
       players: new Map(raw.players.map(player => [player.id, {
         ...player,
         ws: null,
-        connected: false,
-        disconnectedAt: now
+        connected: !!player.isCpu,
+        disconnectedAt: player.isCpu ? null : now
       }]))
     };
     restored.set(room.code, room);

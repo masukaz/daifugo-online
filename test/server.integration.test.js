@@ -7,6 +7,7 @@ const fs=require('node:fs');
 const os=require('node:os');
 
 const Game=require('../game-engine');
+const CPU=require('../cpu-player');
 
 function wait(ms){return new Promise(r=>setTimeout(r,ms))}
 async function until(fn,timeout=5000){
@@ -43,11 +44,13 @@ test('4クライアントの部屋参加・準備・開始・状態配信を統�
  await until(()=>logs.includes('listening on'));
  const url=`ws://127.0.0.1:${port}`;
  for(let i=0;i<4;i++){const p=new Peer(url);peers.push(p);await p.ready;await p.next('hello');}
- await peers[0].send('create',{name:'Integration Table',maxPlayers:4,playerName:'P1'});
+ await peers[0].send('create',{name:'Integration Table',maxPlayers:4,playerName:'P1',avatarId:2});
  const created=await peers[0].next('joined');
  const code=created.room.code;
  const joined=[created];
- for(let i=1;i<4;i++){await peers[i].send('join',{code,playerName:`P${i+1}`});joined[i]=await peers[i].next('joined');}
+ for(let i=1;i<4;i++){await peers[i].send('join',{code,playerName:`P${i+1}`,avatarId:i});joined[i]=await peers[i].next('joined');}
+ assert.deepEqual(created.room.players.map(x=>x.avatarId),[2]);
+ assert.deepEqual(joined[3].room.players.map(x=>x.avatarId),[2,1,2,3]);
  // ホスト以外の開始要求と、準備不足の開始要求は拒否される。
  await peers[1].send('start');
  assert.match((await peers[1].next('error')).message,/ホストのみ/);
@@ -85,13 +88,16 @@ test('4クライアントの部屋参加・準備・開始・状態配信を統�
  const replacement=new Peer(url);peers.push(replacement);await replacement.ready;await replacement.next('hello');
  await replacement.send('reconnect',{code,playerId:oldPlayer.playerId,playerToken:'invalid-token'});
  assert.match((await replacement.next('error')).message,/再接続認証/);
- await replacement.send('reconnect',{code,playerId:oldPlayer.playerId,playerToken:oldPlayer.playerToken});
+ await replacement.send('reconnect',{code,playerId:oldPlayer.playerId,playerToken:oldPlayer.playerToken,playerName:'P4戻り',avatarId:4});
  const restored=await replacement.next('joined');
  assert.equal(restored.reconnected,true);
  assert.equal(restored.playerId,oldPlayer.playerId);
  assert.equal(restored.room.players.find(x=>x.id===oldPlayer.playerId).seat,oldState.players.find(x=>x.id===oldPlayer.playerId).seat);
+ assert.equal(restored.room.players.find(x=>x.id===oldPlayer.playerId).avatarId,4);
+ assert.equal(restored.room.players.find(x=>x.id===oldPlayer.playerId).name,'P4戻り');
  const resumed=await replacement.next('gameState');
  assert.deepEqual(resumed.state.hand.map(x=>x.id).sort(),oldState.hand.map(x=>x.id).sort());
+ assert.equal(resumed.state.players.find(x=>x.id===oldPlayer.playerId).avatarId,4);
 });
 
 
@@ -105,9 +111,11 @@ test('4人で実際に1ラウンドを完走し、順位交換まで進める',a
  await until(()=>logs.includes('listening on'));
  const url=`ws://127.0.0.1:${port}`;
  for(let i=0;i<4;i++){const p=new Peer(url);peers.push(p);await p.ready;await p.next('hello');}
- await peers[0].send('create',{name:'Full Game',maxPlayers:4,playerName:'P1'});
+ await peers[0].send('create',{name:'Full Game',maxPlayers:4,playerName:'P1',avatarId:2});
  const created=await peers[0].next('joined'), code=created.room.code, joined=[created];
- for(let i=1;i<4;i++){await peers[i].send('join',{code,playerName:`P${i+1}`});joined[i]=await peers[i].next('joined');}
+ for(let i=1;i<4;i++){await peers[i].send('join',{code,playerName:`P${i+1}`,avatarId:i});joined[i]=await peers[i].next('joined');}
+ assert.deepEqual(created.room.players.map(x=>x.avatarId),[2]);
+ assert.deepEqual(joined[3].room.players.map(x=>x.avatarId),[2,1,2,3]);
  for(const p of peers)await p.send('ready',{ready:true});
  await until(()=>peers.every(p=>p.messages.some(m=>m.type==='presence'&&m.room?.players?.length===4&&m.room.players.every(x=>x.ready))));
  await peers[0].send('start');
@@ -299,4 +307,201 @@ test('WebSocket接続は異なるOriginを拒否し、同一サイトOriginを�
  });
  assert.equal(await handshake('https://evil.example'),'HTTP/1.1 403 Forbidden');
  assert.equal(await handshake(`https://127.0.0.1:${port}`),'HTTP/1.1 101 Switching Protocols');
+});
+
+test('有効な認証で古い接続を引き継ぎ、古い切断イベントで新しい席を切断しない',async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'daifugo-takeover-'));
+ const port=41000+Math.floor(Math.random()*10000);
+ const child=spawn(process.execPath,['server.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,PORT:String(port),DATA_DIR:dir},stdio:['ignore','pipe','pipe']});
+ let logs='';child.stdout.on('data',d=>logs+=d);child.stderr.on('data',d=>logs+=d);
+ const peers=[];
+ t.after(async()=>{for(const p of peers)p.close();if(child.exitCode===null){child.kill('SIGTERM');await Promise.race([new Promise(r=>child.once('exit',r)),wait(1500)])}fs.rmSync(dir,{recursive:true,force:true})});
+ await until(()=>logs.includes('listening on'));
+ const url=`ws://127.0.0.1:${port}`;
+ const first=new Peer(url);peers.push(first);await first.ready;await first.next('hello');
+ await first.send('create',{name:'Takeover',maxPlayers:4,playerName:'Owner'});
+ const joined=await first.next('joined');
+ const second=new Peer(url);peers.push(second);await second.ready;await second.next('hello');
+ await second.send('reconnect',{code:joined.room.code,playerId:joined.playerId,playerToken:joined.playerToken});
+ const resumed=await second.next('joined');
+ assert.equal(resumed.playerId,joined.playerId);
+ assert.equal(resumed.reconnected,true);
+ await until(()=>first.ws.readyState===WebSocket.CLOSED||first.ws.readyState===WebSocket.CLOSING);
+ await wait(80);
+ assert.equal(resumed.room.players.find(p=>p.id===joined.playerId).connected,true);
+ const listed=await new Promise(async resolve=>{const watcher=new Peer(url);peers.push(watcher);await watcher.ready;await watcher.next('hello');watcher.send('list');resolve(await watcher.next('rooms'));});
+ assert.equal(listed.rooms[0].players.filter(p=>p.id===joined.playerId).length,1);
+});
+
+test('対局中のプロフィール変更を4人全員へ配信し、次の状態にも反映する',async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'daifugo-profile-'));
+ const port=23000+Math.floor(Math.random()*10000);
+ const child=spawn(process.execPath,['server.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,PORT:String(port),DATA_DIR:dir},stdio:['ignore','pipe','pipe']});
+ let logs='';child.stdout.on('data',d=>logs+=d);child.stderr.on('data',d=>logs+=d);
+ const peers=[];
+ t.after(async()=>{for(const p of peers)p.close();if(child.exitCode===null){child.kill('SIGTERM');await Promise.race([new Promise(r=>child.once('exit',r)),wait(1500)])}fs.rmSync(dir,{recursive:true,force:true})});
+ await until(()=>logs.includes('listening on'));
+ const url=`ws://127.0.0.1:${port}`;
+ for(let i=0;i<4;i++){const p=new Peer(url);peers.push(p);await p.ready;await p.next('hello')}
+ await peers[0].send('create',{name:'Profile Sync',maxPlayers:4,playerName:'P1',avatarId:0});
+ const created=await peers[0].next('joined'),code=created.room.code;
+ for(let i=1;i<4;i++){await peers[i].send('join',{code,playerName:`P${i+1}`,avatarId:i});await peers[i].next('joined')}
+ for(const p of peers)await p.send('ready',{ready:true});
+ await until(()=>peers[0].messages.some(m=>m.type==='presence'&&m.room?.players?.length===4&&m.room.players.every(x=>x.ready)));
+ await peers[0].send('start');
+ for(const p of peers)await p.next('gameStart');
+ const before=peers.map(p=>p.messages.length);
+ await peers[2].send('profile',{playerName:'新しい名前',avatarId:4});
+ const updates=await Promise.all(peers.map((p,i)=>p.nextAfter('presence',before[i],m=>m.room?.players?.some(x=>x.name==='新しい名前'&&x.avatarId===4))));
+ assert.equal(updates.length,4);
+ const states=await Promise.all(peers.map((p,i)=>p.nextAfter('gameState',before[i],m=>m.state?.players?.some(x=>x.name==='新しい名前'&&x.avatarId===4))));
+ assert.equal(states.length,4);
+});
+
+test('対戦チャットは同じ部屋の全員へ即時配信され、名前と本文を安全に整形する',async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'daifugo-chat-'));
+ const port=60000+Math.floor(Math.random()*1000);
+ const child=spawn(process.execPath,['server.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,PORT:String(port),DATA_DIR:dir},stdio:['ignore','pipe','pipe']});
+ let logs='';child.stdout.on('data',d=>logs+=d);child.stderr.on('data',d=>logs+=d);
+ const peers=[];
+ t.after(async()=>{for(const p of peers)p.close();if(child.exitCode===null){child.kill('SIGTERM');await Promise.race([new Promise(r=>child.once('exit',r)),wait(1500)])}fs.rmSync(dir,{recursive:true,force:true})});
+ await until(()=>logs.includes('listening on'));
+ const url=`ws://127.0.0.1:${port}`;
+ for(let i=0;i<4;i++){const p=new Peer(url);peers.push(p);await p.ready;await p.next('hello');}
+ await peers[0].send('create',{name:'Chat Table',maxPlayers:4,playerName:'ますかず'});
+ const created=await peers[0].next('joined');
+ for(let i=1;i<4;i++){await peers[i].send('join',{code:created.room.code,playerName:`友人${i}`});await peers[i].next('joined');}
+ const starts=peers.map(p=>p.messages.length),raw='こんにちは\nみんな！';
+ await peers[2].send('chat',{text:raw});
+ const delivered=await Promise.all(peers.map((p,i)=>p.nextAfter('chat',starts[i],m=>m.item?.text==='こんにちは みんな！')));
+ assert.ok(delivered.every(m=>m.item.name==='友人2'));
+ assert.ok(delivered.every(m=>typeof m.item.at==='string'&&!Number.isNaN(Date.parse(m.item.at))));
+ const long='あ'.repeat(300),starts2=peers.map(p=>p.messages.length);
+ await peers[0].send('chat',{text:long});
+ const limited=await Promise.all(peers.map((p,i)=>p.nextAfter('chat',starts2[i],m=>m.item?.text?.startsWith('あ'))));
+ assert.ok(limited.every(m=>m.item.text.length===240));
+});
+
+test('人間1〜3人とCPUで4席を埋め、CPUがオンライン対局を自動進行する', async t => {
+ for (const humanCount of [1,2,3]) {
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'daifugo-cpu-it-'));
+  const port=20000+Math.floor(Math.random()*10000);
+  const child=spawn(process.execPath,['server.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,PORT:String(port),DATA_DIR:dir},stdio:['ignore','pipe','pipe']});
+  let logs='';child.stdout.on('data',d=>logs+=d);child.stderr.on('data',d=>logs+=d);
+  const peers=[];
+  try {
+   await until(()=>logs.includes('listening on'));
+   const url=`ws://127.0.0.1:${port}`;
+   for(let i=0;i<humanCount;i++){const peer=new Peer(url);peers.push(peer);await peer.ready;await peer.next('hello');}
+   await peers[0].send('create',{name:'Mixed CPU Table',maxPlayers:4,playerName:'Human 1'});
+   const created=await peers[0].next('joined');
+   for(let i=1;i<humanCount;i++){await peers[i].send('join',{code:created.room.code,playerName:`Human ${i+1}`});await peers[i].next('joined');}
+   await peers[0].send('setCpuPlayers',{count:4-humanCount});
+   await until(()=>peers[0].messages.some(m=>m.type==='presence'&&m.room?.players?.length===4));
+   for(const peer of peers)await peer.send('ready',{ready:true});
+   await until(()=>peers[0].messages.some(m=>m.type==='presence'&&m.room?.players?.length===4&&m.room.players.every(x=>x.ready)));
+   await peers[0].send('start');
+   const starts=await Promise.all(peers.map(p=>p.next('gameStart')));
+   assert.equal(starts[0].seats.length,4);
+   assert.equal(starts[0].seats.filter(x=>x.cpu).length,4-humanCount);
+   let cpuActed=false;
+   for(let turn=0;turn<24&&!cpuActed;turn++){
+    const current=peers.map((peer,index)=>({peer,index,state:peer.messages.filter(m=>m.type==='gameState').at(-1)?.state})).find(x=>x.state?.isMyTurn);
+    if(!current){await wait(450);cpuActed=peers.some(peer=>peer.messages.some(m=>m.type==='gameState'&&m.state?.history?.some(h=>h.startsWith('CPU '))));continue;}
+    const st=current.state;let move;
+    if(!st.field){const d3=st.hand.find(c=>c.id==='D3');move=d3?{action:'play',cards:[d3.id]}:{action:'pass',cards:[]};}
+    else {const card=st.hand.find(c=>Game.beats([c],st.field,st.revolution!==st.elevenBack,st.suitLock));move=card?{action:'play',cards:[card.id]}:{action:'pass',cards:[]};}
+    await current.peer.send('gameAction',move);await wait(420);
+    cpuActed=peers.some(peer=>peer.messages.some(m=>m.type==='gameState'&&m.state?.history?.some(h=>h.startsWith('CPU '))));
+   }
+   assert.equal(cpuActed,true,`CPU should act with ${humanCount} human players`);
+  } finally {
+   for(const peer of peers)peer.close();
+   if(child.exitCode===null){child.kill('SIGTERM');await Promise.race([new Promise(r=>child.once('exit',r)),wait(1500)])}
+   fs.rmSync(dir,{recursive:true,force:true});
+  }
+ }
+});
+
+
+test('待機中にCPU人数を変更でき、後から来た人間がCPU席を引き継げる', async t => {
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'daifugo-cpu-replace-'));
+ const port=30000+Math.floor(Math.random()*10000);
+ const child=spawn(process.execPath,['server.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,PORT:String(port),DATA_DIR:dir},stdio:['ignore','pipe','pipe']});
+ let logs='';child.stdout.on('data',d=>logs+=d);child.stderr.on('data',d=>logs+=d);
+ const peers=[];
+ t.after(async()=>{for(const p of peers)p.close();if(child.exitCode===null){child.kill('SIGTERM');await Promise.race([new Promise(r=>child.once('exit',r)),wait(1500)])}fs.rmSync(dir,{recursive:true,force:true})});
+ await until(()=>logs.includes('listening on'));
+ const url=`ws://127.0.0.1:${port}`;
+ const host=new Peer(url);peers.push(host);await host.ready;await host.next('hello');
+ await host.send('create',{name:'CPU replacement',maxPlayers:4,playerName:'Host'});
+ const created=await host.next('joined');
+ await host.send('setCpuPlayers',{count:3});
+ await until(()=>host.messages.some(m=>m.type==='presence'&&m.room?.players?.filter(x=>x.cpu).length===3));
+ await host.send('setCpuPlayers',{count:2});
+ await until(()=>host.messages.some(m=>m.type==='presence'&&m.room?.players?.filter(x=>x.cpu).length===2));
+ for(let i=0;i<3;i++){
+  const peer=new Peer(url);peers.push(peer);await peer.ready;await peer.next('hello');
+  const hostMessageStart=host.messages.length;
+  await peer.send('join',{code:created.room.code,playerName:`Friend ${i+1}`});
+  await peer.next('joined');
+  await until(()=>host.messages.slice(hostMessageStart).some(m=>m.type==='presence'&&m.room?.players?.length===4));
+ }
+ const roomState=host.messages.filter(m=>m.type==='presence').at(-1).room;
+ assert.equal(roomState.players.length,4);
+ assert.equal(roomState.players.filter(x=>!x.cpu).length,4);
+ assert.equal(roomState.players.filter(x=>x.cpu).length,0);
+ assert.equal(new Set(roomState.players.map(x=>x.seat)).size,4);
+});
+
+
+test('CPUの手番中にサーバーを再起動しても自動進行が再開する', async t => {
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'daifugo-cpu-resume-'));
+ const port=33000+Math.floor(Math.random()*10000);
+ let child,logs='',peers=[];
+ const launch=async()=>{
+  logs='';
+  child=spawn(process.execPath,['server.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,PORT:String(port),DATA_DIR:dir},stdio:['ignore','pipe','pipe']});
+  child.stdout.on('data',d=>logs+=d);child.stderr.on('data',d=>logs+=d);
+  await until(()=>logs.includes('listening on'));
+ };
+ const stop=async()=>{
+  if(child&&child.exitCode===null){
+   child.kill('SIGTERM');
+   await Promise.race([new Promise(resolve=>child.once('exit',resolve)),wait(2500)]);
+  }
+ };
+ t.after(async()=>{for(const peer of peers)peer.close();await stop();fs.rmSync(dir,{recursive:true,force:true})});
+ await launch();
+ const url=`ws://127.0.0.1:${port}`;
+ const human=new Peer(url);peers.push(human);await human.ready;await human.next('hello');
+ await human.send('create',{name:'CPU Resume',maxPlayers:4,playerName:'Human'});
+ const joined=await human.next('joined');
+ await human.send('setCpuPlayers',{count:3});
+ await until(()=>human.messages.some(m=>m.type==='presence'&&m.room?.players?.length===4));
+ await human.send('ready',{ready:true});
+ await until(()=>human.messages.some(m=>m.type==='presence'&&m.room?.players?.every(x=>x.ready)));
+ await human.send('start');await human.next('gameStart');
+ await until(()=>human.messages.some(m=>m.type==='gameState'&&m.state?.isMyTurn),10000);
+ // Human moves until the next scheduled turn belongs to a CPU.
+ let state=human.messages.filter(m=>m.type==='gameState').at(-1).state;
+ for(let i=0;i<12;i++){
+  if(state.players.find(x=>x.id===state.turnPlayerId)?.cpu)break;
+  const sim={hands:new Map([[state.selfId,state.hand]]),field:state.field,revolution:state.revolution,elevenBack:state.elevenBack,suitLock:state.suitLock,history:state.history||[]};
+  const move=CPU.chooseAction(sim,{},state.selfId);
+  if(!move)break;
+  const from=human.messages.length;
+  await human.send('gameAction',move);
+  await until(()=>human.messages.slice(from).some(m=>m.type==='gameState'),4000);
+  state=human.messages.filter(m=>m.type==='gameState').at(-1).state;
+  if(state.roundOver)break;
+ }
+ assert.equal(state.players.find(x=>x.id===state.turnPlayerId)?.cpu,true,'restart must happen on a CPU turn');
+ const oldHistory=state.history.slice();
+ await stop();
+ await launch();
+ const resumed=new Peer(url);peers.push(resumed);await resumed.ready;await resumed.next('hello');
+ await resumed.send('reconnect',{code:joined.room.code,playerId:joined.playerId,playerToken:joined.playerToken});
+ await resumed.next('joined');
+ await until(()=>resumed.messages.some(m=>m.type==='gameState'&&m.state?.history?.length>oldHistory.length),5000);
 });

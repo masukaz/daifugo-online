@@ -8,7 +8,8 @@
  const clearTimers=()=>{clearTimeout(retry);clearInterval(heartbeat);clearTimeout(stableTimer);retry=null;heartbeat=null;stableTimer=null};
  function retryDelay(){const base=Math.min(15000,1000*Math.pow(1.7,Math.min(retryAttempt,6)));retryAttempt++;return Math.round(base*(.8+Math.random()*.4))}
  function scheduleReconnect(){
-  if(closing||!url||retry||navigator.onLine===false)return;
+  // 古いWebSocketのcloseイベントで、新しい接続を重複生成しない。
+  if(closing||!url||retry||navigator.onLine===false||(ws&&ws.readyState!==WebSocket.CLOSED))return;
   const delay=retryDelay();
   lastState='retrying';emit('connectionState',{state:lastState,delay,attempt:retryAttempt});
   retry=setTimeout(()=>{retry=null;connect(url).catch(()=>{})},delay);
@@ -25,7 +26,7 @@
     settled=true;connecting=null;lastState='connected';lastPongAt=Date.now();emit('connected',{});
     emit('connectionState',{state:lastState});
     const s=session();
-    try{current.send(JSON.stringify(s?.code&&s?.id&&s?.token?{type:'reconnect',code:s.code,playerId:s.id,playerToken:s.token}:{type:'list'}))}
+    try{let profile={};try{profile=JSON.parse(localStorage.getItem('classic_daifugo_avatar_v2')||'{}')}catch{};current.send(JSON.stringify(s?.code&&s?.id&&s?.token?{type:'reconnect',code:s.code,playerId:s.id,playerToken:s.token,playerName:typeof profile.name==='string'?profile.name:undefined,avatarId:Number.isInteger(profile.selected)?profile.selected:0}:{type:'list'}))}
     catch(e){emit('socketError',e)}
     clearInterval(heartbeat);
     heartbeat=setInterval(()=>{
@@ -83,7 +84,33 @@
   emit('connectionState',{state:lastState});
  }
  window.addEventListener('online',()=>{if(!closing&&url&&(!ws||ws.readyState===WebSocket.CLOSED)){clearTimeout(retry);retry=null;connect(url).catch(()=>{})}});
- window.addEventListener('offline',()=>{emit('connectionState',{state:'offline'});});
+ window.addEventListener('offline',()=>{
+  emit('connectionState',{state:'offline'});
+  // iOS/モバイル回線ではoffline後もWebSocketがOPENのまま残る場合がある。
+  // 半開き接続を保持せず閉じ、onlineイベントで保存済みセッションから復帰させる。
+  const current=ws;
+  if(current&&(current.readyState===WebSocket.OPEN||current.readyState===WebSocket.CONNECTING)){
+   try{current.close(4001,'network offline')}catch{}
+  }
+ });
+ // iOS Safariはバックグラウンド中にタイマーとWebSocketを停止することがある。
+ // visibilitychange と bfcache 復帰の pageshow の両方で同じ復帰判定を行う。
+ function resumeConnection(){
+  if(closing||!url||navigator.onLine===false)return;
+  // OPEN表示でも応答が止まった半開き接続は、closeイベント経由で再接続へ移す。
+  if(ws&&ws.readyState===WebSocket.OPEN&&Date.now()-lastPongAt>45000){
+   try{ws.close(4000,'resume after suspended page')}catch{}
+   return;
+  }
+  if(!ws||ws.readyState===WebSocket.CLOSED){
+   clearTimeout(retry);retry=null;
+   connect(url).catch(()=>{});
+  }
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible')resumeConnection();
+ });
+ window.addEventListener('pageshow',resumeConnection);
  window.DaifugoOnline={
   connect,send,disconnect,
   on(t,f){if(!events.has(t))events.set(t,[]);events.get(t).push(f);return()=>{const a=events.get(t)||[];events.set(t,a.filter(x=>x!==f))}},

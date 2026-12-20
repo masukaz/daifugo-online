@@ -4,14 +4,14 @@
 
 ## 1. GitHubへ登録
 
-1. GitHubで新しい空のRepositoryを作成（例: `daifugo-online`）。公開/非公開は任意。
-2. このZIPを展開し、展開先フォルダ内のファイル一式をリポジトリのルートへ配置。
-3. ターミナルでそのフォルダを開き、次を実行。
+1. GitHubの既存Repository `masukaz/daifugo-online` を使う場合は、現在の内容を確認してから最新版へ置き換える。古い作業フォルダへそのまま追加しない。
+2. このZIPを展開し、展開先フォルダ内のファイル一式をリポジトリのルートへ配置（ZIPファイル自体をリポジトリへ置くだけではデプロイできません）。
+3. GitHubへ反映する前に `package.json` の version が `1.16.7` であることを確認。ターミナルでそのフォルダを開き、次を実行。
 
 ```bash
 git init
 git add .
-git commit -m "Prepare Daifugo Online v1.14"
+git commit -m "Release Daifugo Online v1.16.7"
 git branch -M main
 git remote add origin https://github.com/＜GitHubユーザー名＞/daifugo-online.git
 git push -u origin main

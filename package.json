@@ -1,11 +1,11 @@
 {
   "name": "classic-daifugo-online",
-  "version": "1.14.0",
+  "version": "1.16.7",
   "private": true,
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/game-engine.test.js test/room-lifecycle.test.js test/session-auth.test.js test/snapshot-store.test.js test/visual-reference.test.js test/rate-limiter.test.js test/message-validation.test.js test/http-handler.test.js test/room-snapshot.test.js test/reconnect-client.test.js test/game-engine-security.test.js test/game-engine-stress.test.js test/connection-url.test.js test/deployment-config.test.js test/preflight.test.js test/integration-preflight.test.js test/websocket-native.test.js test/release-check.test.js",
+    "test": "node --test test/game-engine.test.js test/room-lifecycle.test.js test/session-auth.test.js test/snapshot-store.test.js test/visual-reference.test.js test/rate-limiter.test.js test/message-validation.test.js test/http-handler.test.js test/room-snapshot.test.js test/reconnect-client.test.js test/reconnect-client-runtime.test.js test/game-engine-security.test.js test/game-engine-stress.test.js test/connection-url.test.js test/deployment-config.test.js test/preflight.test.js test/integration-preflight.test.js test/websocket-native.test.js test/cpu-scheduler.test.js test/release-check.test.js test/cpu-player.test.js",
     "test:integration": "node --test test/server.integration.test.js",
     "preflight": "node scripts/preflight.js",
     "test:all": "npm run preflight && npm test && npm run test:integration",

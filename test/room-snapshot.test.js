@@ -71,3 +71,17 @@ test('スナップショット内の重複コードは後続の不正データ�
  assert.equal(restored.get('567890').name,'正常');
  assert.deepEqual([...restored.get('567890').players.keys()],['a']);
 });
+
+
+test('復元時もCPU席は接続済みの自動プレイヤーとして維持する',()=>{
+ const room={code:'678901',name:'CPU復旧',status:'playing',maxPlayers:4,hostId:'human',players:new Map([
+  ['human',{id:'human',seat:0,name:'人間',connected:true}],
+  ['cpu-1',{id:'cpu-1',seat:1,name:'CPU 1',isCpu:true,connected:true}],
+  ['cpu-2',{id:'cpu-2',seat:2,name:'CPU 2',isCpu:true,connected:true}],
+  ['cpu-3',{id:'cpu-3',seat:3,name:'CPU 3',isCpu:true,connected:true}]
+ ])};
+ const restored=RoomSnapshot.restoreRooms(RoomSnapshot.serializeRooms(new Map([[room.code,room]]),1000),2000).get(room.code);
+ assert.equal(restored.players.get('human').connected,false);
+ assert.equal(restored.players.get('cpu-1').connected,true);
+ assert.equal(restored.players.get('cpu-1').disconnectedAt,null);
+});
