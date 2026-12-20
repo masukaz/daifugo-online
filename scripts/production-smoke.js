@@ -24,7 +24,45 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
   const file=`avatar-${i}.jpg`;
   await check('avatar choice '+i,'/assets/avatars/'+file,(r,b)=>r.ok&&r.headers.get('content-type')==='image/jpeg'&&b.length>1000);
  }
+
+ await checkLiveFourPlayerLobby();
  await checkWebSocket();
+
+ async function checkLiveFourPlayerLobby(){
+  const label='本番4人ロビー・準備・チャット・プロフィール';
+  const sockets=[];
+  const waiters=[];
+  const endpoint=new URL(base);endpoint.protocol=endpoint.protocol==='https:'?'wss:':'ws:';endpoint.pathname='/';endpoint.search='';endpoint.hash='';
+  function peer(){
+   const ws=new WebSocket(endpoint);const messages=[];const waiters=[];
+   ws.addEventListener('message',event=>{let m;try{m=JSON.parse(String(event.data))}catch{return}messages.push(m);for(const w of [...waiters])if(w.test(m)){waiters.splice(waiters.indexOf(w),1);clearTimeout(w.timer);w.resolve(m)}});
+   const ready=new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
+   function next(type,test=()=>true,timeout=7000){const found=messages.find(m=>m.type===type&&test(m));if(found)return Promise.resolve(found);return new Promise((resolve,reject)=>{const w={test:m=>m.type===type&&test(m),resolve,timer:setTimeout(()=>{waiters.splice(waiters.indexOf(w),1);reject(new Error('timeout '+type))},timeout)};waiters.push(w)})}
+   return {ws,messages,ready,next,send:async(type,data={})=>{await ready;ws.send(JSON.stringify({type,...data}))}};
+  }
+  try{
+   for(let i=0;i<4;i++){const p=peer();sockets.push(p);await p.ready;await p.next('hello')}
+   await sockets[0].send('create',{name:'Production smoke',maxPlayers:4,privacy:'private',playerName:'Smoke1',avatarId:0});
+   const created=await sockets[0].next('joined');const code=created.room.code;
+   for(let i=1;i<4;i++){await sockets[i].send('join',{code,playerName:'Smoke'+(i+1),avatarId:i});await sockets[i].next('joined')}
+   const presence=await sockets[0].next('presence',m=>m.room?.players?.length===4);
+   if(presence.room.players.length!==4)throw new Error('4席が揃いません');
+   const chatStart=sockets.map(p=>p.messages.length);
+   await sockets[2].send('chat',{text:'production-smoke-'+Date.now()});
+   for(let i=0;i<4;i++)await sockets[i].next('chat',m=>m.item?.text?.startsWith('production-smoke-'));
+   await sockets[1].send('profile',{playerName:'SmokeProfile',avatarId:4});
+   await sockets[0].next('presence',m=>m.room?.players?.some(p=>p.name==='SmokeProfile'&&p.avatarId===4));
+   for(const p of sockets)await p.send('ready',{ready:true});
+   await sockets[0].next('presence',m=>m.room?.players?.length===4&&m.room.players.every(x=>x.ready));
+   console.log('PASS '+label);
+  }catch(error){console.log('FAIL '+label+' ('+error.message+')');failures.push(label)}
+  finally{
+   for(const p of sockets){try{if(p.ws.readyState===WebSocket.OPEN){p.ws.send(JSON.stringify({type:'ready',ready:false}));p.ws.send(JSON.stringify({type:'leave'}))}}catch{}}
+   await new Promise(r=>setTimeout(r,300));
+   for(const p of sockets){try{p.ws.close()}catch{}}
+  }
+ }
+
  if(failures.length){console.error(`\n${failures.length}項目が失敗：${failures.join('、')}`);process.exitCode=1}
  else console.log('\n公開HTTP・全アバター画像・WebSocketスモークテスト完了。4人の実機UIテストは別途必要です。');
 
