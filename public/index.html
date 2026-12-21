@@ -503,6 +503,31 @@
  #stage .controls #pass{min-height:34px!important;font-size:clamp(13px,3.2vw,17px)!important}
 }
 
+
+/* Ver.93: keep all four seat panels outside the central felt playing zone on phones. */
+#stage .playarea{left:16%!important;top:31%!important;width:68%!important;height:36%!important;z-index:3!important}
+#stage .profile{z-index:9!important}
+#stage .profile.pt{left:43%!important;right:auto!important;top:5%!important;width:14%!important;height:23%!important}
+#stage .profile.pl{left:1%!important;right:auto!important;top:31%!important;width:12%!important;height:25%!important}
+#stage .profile.pr{right:1%!important;left:auto!important;top:31%!important;width:12%!important;height:25%!important}
+#stage .profile.pb{left:1%!important;right:auto!important;top:auto!important;bottom:16%!important;width:12%!important;height:14%!important}
+#stage .profile .rank{font-size:clamp(9px,1.8vw,13px)!important}
+#stage .profile .stats{font-size:clamp(8px,1.45vw,11px)!important}
+#stage .profile .name,#stage .profile .remain{font-size:clamp(8px,1.5vw,11px)!important}
+#stage .profile .avatar{margin:2px 1px!important}
+#stage .backstack.bt{left:44%!important;top:12%!important}
+#stage .backstack.bls{left:15%!important;top:39%!important}
+#stage .backstack.brs{right:15%!important;left:auto!important;top:39%!important}
+@media(max-width:700px){
+ #stage .playarea{left:16%!important;top:31%!important;width:68%!important;height:36%!important}
+ #stage .profile.pt{left:43%!important;top:5%!important;width:14%!important;height:23%!important}
+ #stage .profile.pl{left:1%!important;top:31%!important;width:12%!important;height:25%!important}
+ #stage .profile.pr{right:1%!important;top:31%!important;width:12%!important;height:25%!important}
+ #stage .profile.pb{left:1%!important;bottom:16%!important;width:12%!important;height:14%!important}
+ #stage .profile .rank{font-size:clamp(9px,2vw,12px)!important}
+ #stage .profile .stats,#stage .profile .name,#stage .profile .remain{font-size:clamp(8px,1.8vw,10px)!important}
+}
+
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
