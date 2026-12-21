@@ -282,3 +282,15 @@ test('相手のカード裏面は赤い幾何学模様と中央紋章で統一�
  assert.ok(html.includes('repeating-linear-gradient(45deg,#ffffff18'));
  assert.ok(html.includes("content:'✥'!important"));
 });
+
+
+test('CPUローカル卓の4席すべてに実画像アバターと表示領域がある',()=>{
+ const stage=html.slice(html.indexOf('<div id="stage">'),html.indexOf('</div>',html.indexOf('<div id="stage">'))+6);
+ for(const seat of ['pt','pl','pr','pb']){
+  const re=new RegExp('<div class="profile '+seat+'">[\\s\\S]*?<img class="avatarPortrait" src="data:image/jpeg;base64,[A-Za-z0-9+/=]+"');
+  assert.match(html,re,seat+'席の埋め込みアバター画像');
+ }
+ assert.match(html,/#stage\\{[\\s\\S]*?aspect-ratio:\\s*1170\\s*\/\\s*825/);
+ assert.match(html,/#stage \.profile \.avatar img\\.avatarPortrait\\{[\\s\\S]*?object-fit:cover!important/);
+ assert.match(html,/#stage \.profile \.avatar\\{[\\s\\S]*?position:relative!important/);
+});
