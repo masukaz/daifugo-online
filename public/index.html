@@ -941,7 +941,26 @@ $('play').onclick=()=>{
  const a=hands[0].filter(c=>c.sel);
  if(play(0,a)&&!done){next();if(turn!==0)cpuLoop()}
 };
-$('pass').onclick=()=>{if(started&&turn===0&&!done){pass(0);if(turn!==0&&!done)cpuLoop()}};
+const localPassButton=$('pass');
+let localPassPointerHandled=false;
+const executeLocalPass=()=>{
+ if(!started||done||turn!==0)return false;
+ if(!shape){$('status').textContent='場が空なのでパスできません。';status();return false}
+ localPassButton.disabled=true;
+ pass(0);
+ if(turn!==0&&!done)cpuLoop();
+ else status();
+ return true;
+};
+localPassButton.onclick=()=>{if(localPassPointerHandled){localPassPointerHandled=false;return}executeLocalPass()};
+localPassButton.addEventListener('pointerup',e=>{
+ if(e.pointerType==='touch'||e.pointerType==='pen'){
+  e.preventDefault();
+  localPassPointerHandled=true;
+  executeLocalPass();
+  setTimeout(()=>{localPassPointerHandled=false},500);
+ }
+},{passive:false});
 $('on').onclick=()=>{autoPassEnabled=true;$('on').classList.add('active');$('off').classList.remove('active');log('*** 自動操作をONにしました。')};
 $('off').onclick=()=>{autoPassEnabled=false;$('off').classList.add('active');$('on').classList.remove('active');log('*** 自動操作をOFFにしました。')};
 $('send').onclick=()=>{const v=$('chat').value.trim();if(!v)return;log('あなた：'+v);$('chat').value=''};
@@ -1957,7 +1976,15 @@ $('inviteBtn').onclick=()=>{
  #stage .profile .avatar img.avatarPortrait{z-index:7!important}
  #stage .chatbar{z-index:10!important}
 }
-/* Ver.84: fix the actual local CPU table shown on iPhone. */
+/* Ver.85: make the local CPU pass control reliably tappable on iPhone. */
+#stage #pass{position:relative!important;z-index:30!important;pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:rgba(255,220,150,.35)!important;cursor:pointer!important}
+#stage .controls{z-index:30!important;pointer-events:auto!important}
+#stage .controls>*{pointer-events:auto!important}
+@media(max-width:700px){
+ #stage .controls{bottom:15.5%!important;z-index:30!important}
+ #stage #pass{min-height:38px!important;flex-shrink:0!important;font-size:clamp(12px,3vw,16px)!important}
+}
+/* Ver.85: fix the actual local CPU table shown on iPhone. */
 #stage .profile .avatar{position:relative!important;display:block!important;min-height:0!important;overflow:hidden!important;background:#d9c7a5!important}
 #stage .profile .avatar img.avatarPortrait{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center 25%!important;z-index:5!important}
 #stage .profile .avatar:after{z-index:6!important;pointer-events:none!important;background:linear-gradient(180deg,transparent 65%,#24170b22)!important}
