@@ -528,6 +528,33 @@
  #stage .profile .stats,#stage .profile .name,#stage .profile .remain{font-size:clamp(8px,1.8vw,10px)!important}
 }
 
+
+/* Ver.94: compact portrait tiles so no avatar intrudes into the felt or log. */
+#stage .profile{overflow:hidden!important;box-sizing:border-box!important}
+#stage .profile .avatar{
+ flex:0 0 58px!important;flex-basis:58px!important;
+ height:58px!important;min-height:0!important;max-height:58px!important;
+ width:auto!important;margin:2px 3px!important;overflow:hidden!important;
+}
+#stage .profile .avatar img.avatarPortrait{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center 25%!important;
+}
+#stage .profile.pt{left:43%!important;top:2%!important;width:14%!important;height:22%!important}
+#stage .profile.pl{left:1%!important;top:31%!important;width:12%!important;height:24%!important}
+#stage .profile.pr{right:1%!important;left:auto!important;top:31%!important;width:12%!important;height:24%!important}
+#stage .profile.pb{left:1%!important;right:auto!important;top:auto!important;bottom:1%!important;width:12%!important;height:18%!important}
+#stage .playarea{left:15%!important;top:31%!important;width:70%!important;height:37%!important;z-index:3!important}
+#stage .field{inset:14% 5% 5%!important}
+@media(max-width:700px){
+ #stage .profile .avatar{flex:0 0 48px!important;flex-basis:48px!important;height:48px!important;max-height:48px!important}
+ #stage .profile.pt{left:43%!important;top:1%!important;width:14%!important;height:20%!important}
+ #stage .profile.pl{left:1%!important;top:31%!important;width:12%!important;height:23%!important}
+ #stage .profile.pr{right:1%!important;top:31%!important;width:12%!important;height:23%!important}
+ #stage .profile.pb{left:1%!important;bottom:1%!important;width:12%!important;height:16%!important}
+ #stage .playarea{left:15%!important;top:30%!important;width:70%!important;height:38%!important}
+}
+
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
