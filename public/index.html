@@ -936,6 +936,16 @@ function beats(a){
 }
 function safe(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function log(s){const e=$('log');e.innerHTML+='<br>'+safe(s);e.scrollTop=e.scrollHeight}
+function premiumLocalCard(c){
+ const red=['♥','♦'].includes(c.s),v=c.v;
+ const corners=`<b class="local-corner">${c.n}<i>${c.s}</i></b><b class="local-corner local-bottom">${c.n}<i>${c.s}</i></b>`;
+ if(v===16)return `<span class="local-card-face joker ${red?'red':''}">${corners}<span class="local-royal"><i>✦</i><b>JOKER</b><small>WILD CARD</small><i>✦</i></span></span>`;
+ if(v>=11&&v<=13){const word=v===13?'KING':v===12?'QUEEN':'JACK',orn=v===13?'♛':v===12?'♕':'⚜';return `<span class="local-card-face face ${red?'red':''}">${corners}<span class="local-royal"><i>${orn}</i><b>${c.n}</b><small>${word}</small><i>${c.s}</i></span></span>`;}
+ if(v===14)return `<span class="local-card-face ace ${red?'red':''}">${corners}<span class="local-royal ace-mark">${c.s}</span></span>`;
+ const positions={2:[3,13],3:[3,8,13],4:[1,5,11,15],5:[1,5,8,11,15],6:[1,5,6,10,11,15],7:[1,5,6,8,10,11,15],8:[1,5,6,7,9,10,11,15],9:[1,3,5,7,9,11,13,15,8],10:[1,3,5,7,9,11,13,15,2,14]};
+ const points=(positions[v]||[3,13]).map(n=>{const row=Math.floor((n-1)/3)+1,col=(n-1)%3+1;return `<i style="grid-row:${row};grid-column:${col}" class="${row>=4?'flip':''}">${c.s}</i>`;}).join('');
+ return `<span class="local-card-face number ${red?'red':''}">${corners}<span class="local-pip-grid">${points}</span></span>`;
+}
 function render(){
  if(previousRanked){
   const roleByPlace=['大富豪','富豪','貧民','大貧民'];
@@ -948,7 +958,7 @@ function render(){
  const h=$('hand');h.innerHTML='';
  hands[0].forEach(c=>{
   const e=document.createElement('div');e.className='mycard'+(c.sel?' sel':'');e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
-  e.innerHTML=`<span class="local-card-face ${['♥','♦'].includes(c.s)?'red':''}"><b class="local-corner">${c.n}<i>${c.s}</i></b><span class="local-pip">${c.s}<small>${c.n}</small></span><b class="local-corner local-bottom">${c.n}<i>${c.s}</i></b></span>`;
+  e.innerHTML=premiumLocalCard(c);
   e.onclick=()=>{if(!started||done||turn!==0)return;c.sel=!c.sel;render()};h.appendChild(e);
  });
  for(let p=0;p<4;p++)$('n'+p).textContent='▣ 残り '+hands[p].length+' 枚';
@@ -958,7 +968,7 @@ function render(){
 
  for(let p=1;p<4;p++){const box=$('b'+p);box.innerHTML='';for(let i=0;i<Math.min(13,hands[p].length);i++){const x=document.createElement('i');x.className='back';x.style.transform=`translate(${i*2}px,${-i}px)`;box.appendChild(x)}}
  const f=$('field');f.innerHTML='';
- field.forEach(c=>{const e=document.createElement('div');e.className='card';e.innerHTML=`<span class="local-card-face ${['♥','♦'].includes(c.s)?'red':''}"><b class="local-corner">${c.n}<i>${c.s}</i></b><span class="local-pip">${c.s}<small>${c.n}</small></span><b class="local-corner local-bottom">${c.n}<i>${c.s}</i></b></span>`;f.appendChild(e)});
+ field.forEach(c=>{const e=document.createElement('div');e.className='card';e.innerHTML=premiumLocalCard(c);f.appendChild(e)});
  if(!field.length)f.innerHTML='<span style="color:#eee0c0;font-size:clamp(8px,1vw,12px)">カードが出る場所</span>';
 }
 let turnSeconds=15,turnClock=null,autoPassEnabled=true;
@@ -3043,4 +3053,25 @@ $('inviteBtn').onclick=()=>{
  #stage .chatbar{height:14%!important}
 }
 </style>
-</body></html>
+<style id="premium-local-card-art-v4">
+#stage .mycard,#stage .card{overflow:hidden!important;padding:0!important;background:linear-gradient(145deg,#fffefa,#eee4d2)!important;border:2px solid #f9edcf!important;border-radius:7px!important;box-shadow:0 4px 9px #00170f99,inset 0 0 0 1px #b79b68,inset 0 0 0 3px #fff!important}
+#stage .local-card-face{position:relative!important;display:block!important;width:100%!important;height:100%!important;overflow:hidden!important;border-radius:4px!important;background:linear-gradient(145deg,#fffefa 0%,#f7f0e4 58%,#e8dcc9 100%)!important;color:#17202b!important;font-family:Georgia,'Times New Roman',serif!important}
+#stage .local-card-face:before{content:"";position:absolute;inset:4px;border:1px solid #c8b487;border-radius:3px;pointer-events:none}
+#stage .local-card-face.red{color:#bd1d35!important}
+#stage .local-corner{position:absolute!important;top:5%!important;left:7%!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:1px!important;font-size:clamp(10px,1.65vw,18px)!important;line-height:.9!important;font-weight:900!important}
+#stage .local-corner i{font-style:normal!important;font-size:clamp(9px,1.35vw,15px)!important}
+#stage .local-bottom{top:auto!important;left:auto!important;right:7%!important;bottom:5%!important;transform:rotate(180deg)!important}
+#stage .local-pip-grid{position:absolute!important;inset:17% 13%!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;grid-template-rows:repeat(5,1fr)!important;align-items:center!important;justify-items:center!important}
+#stage .local-pip-grid i{font-style:normal!important;font-size:clamp(12px,2.15vw,25px)!important;line-height:1!important;text-shadow:0 1px #fff!important}
+#stage .local-pip-grid i.flip{transform:rotate(180deg)!important}
+#stage .local-royal{position:absolute!important;inset:19% 10%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;border:2px double #b9965a!important;border-radius:48% 48% 42% 42%!important;background:radial-gradient(ellipse,#fff9e9 0%,#ead9b7 68%,#d2b982 100%)!important;box-shadow:inset 0 0 0 2px #fff!important}
+#stage .local-royal i{font-style:normal!important;font-size:clamp(18px,3.4vw,38px)!important;line-height:1!important}
+#stage .local-royal b{font-size:clamp(19px,3.1vw,34px)!important;letter-spacing:.04em!important;text-shadow:0 1px #fff!important}
+#stage .local-royal small{font-size:clamp(6px,1vw,11px)!important;letter-spacing:.16em!important;font-weight:800!important}
+#stage .local-royal.ace-mark{border-radius:50%!important;font-size:clamp(36px,7vw,76px)!important}
+#stage .local-card-face.joker{background:linear-gradient(145deg,#2b1d43,#6a3b76 50%,#21172f)!important;color:#f8e7b7!important}
+#stage .local-card-face.joker:before{border-color:#d8b76e!important}
+#stage .joker .local-royal{background:radial-gradient(ellipse,#8c63a2,#352044)!important;border-color:#e0bd70!important;color:#fff0c9!important}
+#stage .joker .local-royal b{font-size:clamp(10px,1.7vw,19px)!important;letter-spacing:.08em!important}
+#stage .joker .local-royal small{font-size:clamp(5px,.75vw,9px)!important}
+</style>\n</body></html>
