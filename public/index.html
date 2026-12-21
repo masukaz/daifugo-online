@@ -938,13 +938,10 @@ function safe(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 function log(s){const e=$('log');e.innerHTML+='<br>'+safe(s);e.scrollTop=e.scrollHeight}
 function premiumLocalCard(c){
  const red=['♥','♦'].includes(c.s),v=c.v;
- const corners=`<b class="local-corner">${c.n}<i>${c.s}</i></b><b class="local-corner local-bottom">${c.n}<i>${c.s}</i></b>`;
- if(v===16)return `<span class="local-card-face joker ${red?'red':''}">${corners}<span class="local-royal"><i>✦</i><b>JOKER</b><small>WILD CARD</small><i>✦</i></span></span>`;
- if(v>=11&&v<=13){const word=v===13?'KING':v===12?'QUEEN':'JACK',orn=v===13?'♛':v===12?'♕':'⚜';return `<span class="local-card-face face ${red?'red':''}">${corners}<span class="local-royal"><i>${orn}</i><b>${c.n}</b><small>${word}</small><i>${c.s}</i></span></span>`;}
- if(v===14)return `<span class="local-card-face ace ${red?'red':''}">${corners}<span class="local-royal ace-mark">${c.s}</span></span>`;
- const positions={2:[3,13],3:[3,8,13],4:[1,5,11,15],5:[1,5,8,11,15],6:[1,5,6,10,11,15],7:[1,5,6,8,10,11,15],8:[1,5,6,7,9,10,11,15],9:[1,3,5,7,9,11,13,15,8],10:[1,3,5,7,9,11,13,15,2,14]};
- const points=(positions[v]||[3,13]).map(n=>{const row=Math.floor((n-1)/3)+1,col=(n-1)%3+1;return `<i style="grid-row:${row};grid-column:${col}" class="${row>=4?'flip':''}">${c.s}</i>`;}).join('');
- return `<span class="local-card-face number ${red?'red':''}">${corners}<span class="local-pip-grid">${points}</span></span>`;
+ const rank=v===11?'J':v===12?'Q':v===13?'K':v===14?'A':v===16?'JOKER':String(c.n);
+ const color=red?'red':'black';
+ if(v===16)return `<span class="local-card-face simple-card joker ${color}"><b class="simple-rank">JOKER</b><span class="simple-suit">★</span><small class="simple-label">WILD</small></span>`;
+ return `<span class="local-card-face simple-card ${color}"><b class="simple-rank">${rank}</b><span class="simple-suit">${c.s}</span><b class="simple-bottom">${rank}<i>${c.s}</i></b></span>`;
 }
 function render(){
  if(previousRanked){
@@ -955,7 +952,7 @@ function render(){
    if(box){const rank=box.querySelector('.rank');if(rank)rank.textContent=roleByPlace[place];}
   });
  }
- const h=$('hand');h.innerHTML='';h.style.setProperty('--hand-card-width',Math.min(14,105/Math.max(1,hands[0].length))+'%');
+ const h=$('hand');h.innerHTML='';h.style.setProperty('--hand-card-width',Math.min(15,96/Math.max(1,hands[0].length))+'%');
  hands[0].forEach(c=>{
   const e=document.createElement('div');e.className='mycard'+(c.sel?' sel':'');e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
   e.innerHTML=premiumLocalCard(c);
@@ -3125,6 +3122,52 @@ $('inviteBtn').onclick=()=>{
  #stage .myhand .local-pip-grid i{font-size:clamp(8px,1.5vw,12px)!important}
  #stage .myhand .local-royal b{font-size:clamp(11px,1.8vw,15px)!important}
  #stage .myhand .local-royal i:last-child{font-size:clamp(9px,1.5vw,13px)!important}
+}
+</style>
+<style id="simple-readable-cards-and-pass-v6">
+html,body{max-width:100%!important;width:100%!important;overflow-x:hidden!important}
+#stage{width:100%!important;max-width:1170px!important;overflow:hidden!important}
+#stage .local-card-face.simple-card{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:100%!important;overflow:hidden!important;
+ border-radius:4px!important;background:#fffdf7!important;color:#111!important;
+ font-family:Arial,Helvetica,sans-serif!important;
+}
+#stage .local-card-face.simple-card:before{content:"";position:absolute;inset:3px;border:1px solid #d5c7ad;border-radius:3px;pointer-events:none}
+#stage .local-card-face.simple-card.red{color:#c51f35!important}
+#stage .local-card-face.simple-card.black{color:#151515!important}
+#stage .simple-rank{position:absolute!important;top:5%!important;left:8%!important;font-size:clamp(13px,2.2vw,24px)!important;line-height:1!important;font-weight:800!important}
+#stage .simple-suit{font-size:clamp(24px,4.5vw,48px)!important;line-height:1!important;font-weight:600!important}
+#stage .simple-bottom{position:absolute!important;right:7%!important;bottom:4%!important;display:flex!important;flex-direction:column!important;align-items:center!important;font-size:clamp(10px,1.6vw,17px)!important;line-height:.9!important;transform:rotate(180deg)!important}
+#stage .simple-bottom i{font-style:normal!important;font-size:.9em!important}
+#stage .simple-card.joker{background:#fffdf7!important}
+#stage .simple-card.joker .simple-suit{color:#39265c!important}
+#stage .simple-card.joker .simple-label{position:absolute!important;bottom:8%!important;font-size:clamp(6px,1vw,10px)!important;letter-spacing:.08em!important}
+#stage .myhand{left:2%!important;width:96%!important;right:2%!important;display:flex!important;justify-content:flex-start!important;gap:0!important;overflow:visible!important;z-index:19!important}
+#stage .myhand .mycard{flex:0 0 var(--hand-card-width,8%)!important;width:var(--hand-card-width,8%)!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;height:92%!important;overflow:hidden!important;box-sizing:border-box!important}
+#stage .myhand .mycard .local-card-face{width:100%!important;height:100%!important}
+#stage .myhand .simple-rank{font-size:clamp(10px,1.7vw,18px)!important;top:5%!important;left:7%!important}
+#stage .myhand .simple-suit{font-size:clamp(17px,2.9vw,30px)!important}
+#stage .myhand .simple-bottom{font-size:clamp(8px,1.25vw,13px)!important}
+#stage .myhand .mycard.sel{transform:translateY(-14%)!important}
+#stage .controls{z-index:50!important;pointer-events:auto!important;isolation:isolate!important}
+#stage .controls button{position:relative!important;z-index:51!important;pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
+#stage .controls #pass{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ min-height:42px!important;width:100%!important;position:relative!important;z-index:60!important;
+ pointer-events:auto!important;touch-action:manipulation!important;user-select:none!important;
+}
+@media(max-width:700px){
+ body{padding:0!important}
+ #stage{width:100vw!important;max-width:100vw!important}
+ #stage .myhand{left:1%!important;width:98%!important;right:1%!important;bottom:16.5%!important;height:22%!important}
+ #stage .myhand .mycard{flex-basis:var(--hand-card-width,7.4%)!important}
+ #stage .controls{right:1%!important;bottom:16%!important;width:29%!important;height:39%!important;padding:6px!important;gap:4px!important}
+ #stage .controls #pass{min-height:40px!important;font-size:clamp(13px,3.5vw,17px)!important}
+ #stage .controls #play{min-height:36px!important}
+ #stage .myhand .simple-rank{font-size:clamp(10px,1.9vw,14px)!important}
+ #stage .myhand .simple-suit{font-size:clamp(16px,3vw,23px)!important}
+ #stage .myhand .simple-bottom{font-size:clamp(8px,1.3vw,10px)!important}
 }
 </style>
 </body></html>
