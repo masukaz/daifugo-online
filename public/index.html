@@ -767,6 +767,32 @@
  #stage .chathead,#stage .log,#stage .roster{font-size:clamp(6px,.95vw,9px)!important}
 }
 
+/* Ver.106: ornate, legible playing cards on the local CPU table */
+#stage .mycard,#stage .card{padding:1.2%!important;overflow:hidden!important;border-radius:6px!important;background:linear-gradient(145deg,#fff 0%,#fffdf7 72%,#e8dfce 100%)!important}
+#stage .local-card-face{position:relative!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;color:#171717!important;background:linear-gradient(145deg,#fffefa,#f7f0e4)!important;border-radius:3px!important;box-shadow:inset 0 0 0 1px #d7c9ae!important;font-family:Georgia,'Times New Roman',serif!important}
+#stage .local-card-face.red{color:#c51f35!important}
+#stage .local-corner{position:absolute;z-index:2;top:2%;left:5%;display:flex;flex-direction:column;align-items:center;font-size:clamp(9px,1.45vw,18px);line-height:.92;font-weight:900}
+#stage .local-corner i{font-style:normal;font-size:.85em}
+#stage .local-corner-bottom{top:auto;left:auto;right:5%;bottom:2%;transform:rotate(180deg)}
+#stage .local-pip-grid{position:absolute;inset:17% 13%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr);align-items:center;justify-items:center}
+#stage .local-pip{font-style:normal;font-size:clamp(11px,2.2vw,27px);line-height:1;text-shadow:0 1px #fff}
+#stage .local-pip.flip{transform:rotate(180deg)}
+#stage .local-ace{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(30px,5vw,58px);font-weight:bold}
+#stage .local-ornate{position:absolute;inset:18% 13%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;border:3px double #b7975e;border-radius:5px;background:repeating-linear-gradient(135deg,#fff8e8 0 7px,#eee1c8 7px 10px),radial-gradient(circle,#fff,#e7d7b8)}
+#stage .local-ornate b{font-size:clamp(24px,4vw,48px);line-height:1}
+#stage .local-ornate i{font-style:normal;font-size:clamp(18px,2.5vw,30px)}
+#stage .local-ornate strong{font-size:clamp(6px,.8vw,10px);letter-spacing:.12em}
+#stage .local-ornate small{font-size:clamp(5px,.65vw,8px);letter-spacing:.1em}
+#stage .joker-face .local-ornate{background:repeating-linear-gradient(45deg,#fff4db 0 5px,#e8d5b3 5px 8px)}
+#stage .mycard{width:22%!important;margin-right:-5%!important;padding:1%!important}
+#stage .mycard .local-corner{font-size:clamp(8px,1.35vw,16px)}
+#stage .mycard .local-pip{font-size:clamp(10px,1.8vw,23px)}
+#stage .opts{left:29%!important;right:auto!important;top:6.1%!important;max-width:25%!important;display:flex!important;flex-wrap:nowrap!important;gap:3px!important;align-items:center!important}
+#stage .opts>span:first-child{display:none!important}
+#stage .opts>span{white-space:nowrap!important;padding:3px 5px!important;font-size:clamp(6px,.8vw,9px)!important}
+#stage .opts #localSoundToggle{white-space:nowrap!important;padding:3px 6px!important;font-size:clamp(7px,.85vw,10px)!important}
+#stage .opts>span:not(:first-child):last-child{display:none!important}
+@media(max-width:700px){#stage .opts{left:28%!important;max-width:26%!important;top:6.2%!important}#stage .opts>span{font-size:7px!important}#stage .opts #localSoundToggle{font-size:8px!important}}
 /* Ver.105: real CPU stage portrait repair. This belongs to the global #stage stylesheet. */
 #stage .profile{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden!important;box-sizing:border-box!important}
 #stage .profile .rank,#stage .profile .stats,#stage .profile .name,#stage .profile .remain{flex:0 0 auto!important;min-height:0!important;box-sizing:border-box!important}
@@ -986,9 +1012,14 @@ function log(s){const e=$('log');e.innerHTML+='<br>'+safe(s);e.scrollTop=e.scrol
 function premiumLocalCard(c){
  const red=['♥','♦'].includes(c.s),v=c.v;
  const rank=v===11?'J':v===12?'Q':v===13?'K':v===14?'A':v===16?'JOKER':String(c.n);
- const color=red?'red':'black';
- if(v===16)return `<span class="local-card-face simple-card joker ${color}"><b class="simple-rank">JOKER</b><span class="simple-suit">★</span><small class="simple-label">WILD</small></span>`;
- return `<span class="local-card-face simple-card ${color}"><b class="simple-rank">${rank}</b><span class="simple-suit">${c.s}</span><b class="simple-bottom">${rank}<i>${c.s}</i></b></span>`;
+ const suit=c.s,color=red?'red':'black';
+ const corner=`<span class="local-corner"><b>${rank}</b><i>${suit}</i></span><span class="local-corner local-corner-bottom"><b>${rank}</b><i>${suit}</i></span>`;
+ if(v===16)return `<span class="local-card-face premium-face joker-face">${corner}<span class="local-ornate"><b>★</b><strong>JOKER</strong><small>WILD CARD</small></span></span>`;
+ if(v>=11&&v<=13)return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-ornate"><b>${v===13?'♛':v===12?'♕':'⚔'}</b><i>${suit}</i><strong>${v===13?'KING':v===12?'QUEEN':'JACK'}</strong></span></span>`;
+ if(v===14)return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-ace">${suit}</span></span>`;
+ const positions={2:[8],3:[3,8,13],4:[1,3,13,15],5:[1,3,8,13,15],6:[1,3,6,10,13,15],7:[1,3,6,8,10,13,15],8:[1,3,6,7,9,10,13,15],9:[1,3,5,7,8,9,11,13,15],10:[1,3,5,7,9,11,13,15,2,14]};
+ const pips=(positions[v]||[8]).map(n=>{const row=Math.ceil(n/3),col=(n-1)%3+1;return `<i class="local-pip ${row>=4?'flip':''}" style="grid-column:${col};grid-row:${row}">${suit}</i>`}).join('');
+ return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-pip-grid">${pips}</span></span>`;
 }
 function render(){
  if(previousRanked){
