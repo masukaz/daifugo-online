@@ -619,8 +619,14 @@ function playLocalSound(kind='tap'){
   notes.forEach((hz,i)=>{const osc=localAudio.createOscillator(),gain=localAudio.createGain(),at=now+i*.075;osc.type=kind==='play'?'triangle':'sine';osc.frequency.setValueAtTime(hz,at);gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(kind==='finish'?.09:.055,at+.012);gain.gain.exponentialRampToValueAtTime(.0001,at+.19);osc.connect(gain);gain.connect(localAudio.destination);osc.start(at);osc.stop(at+.2)});
  }catch(e){}
 }
+const unlockLocalAudio=()=>{
+ if(!localSoundOn)return;
+ try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;localAudio=localAudio||new Ctx();if(localAudio.state==='suspended')localAudio.resume()}catch(e){}
+};
+document.addEventListener('pointerdown',unlockLocalAudio,{passive:true});
+document.addEventListener('touchstart',unlockLocalAudio,{passive:true});
 const localSoundToggle=$('localSoundToggle');
-if(localSoundToggle){localSoundToggle.textContent='効果音 '+(localSoundOn?'ON':'OFF');localSoundToggle.setAttribute('aria-pressed',String(localSoundOn));localSoundToggle.onclick=()=>{localSoundOn=!localSoundOn;localStorage.setItem('daifugoLocalSound',localSoundOn?'on':'off');localSoundToggle.textContent='効果音 '+(localSoundOn?'ON':'OFF');localSoundToggle.setAttribute('aria-pressed',String(localSoundOn));if(localSoundOn)playLocalSound('tap')}}
+if(localSoundToggle){localSoundToggle.textContent='効果音 '+(localSoundOn?'ON':'OFF');localSoundToggle.setAttribute('aria-pressed',String(localSoundOn));localSoundToggle.onclick=()=>{localSoundOn=!localSoundOn;localStorage.setItem('daifugoLocalSound',localSoundOn?'on':'off');localSoundToggle.textContent='効果音 '+(localSoundOn?'ON':'OFF');localSoundToggle.setAttribute('aria-pressed',String(localSoundOn));if(localSoundOn){unlockLocalAudio();playLocalSound('tap')}}}
 const RECORD_KEY='classic_daifugo_records_v1';
 function readRecords(){try{const r=JSON.parse(localStorage.getItem(RECORD_KEY))||{};return {games:r.games||0,places:r.places||[0,0,0,0],points:r.points||0,history:r.history||[],players:r.players||names.map(n=>({name:n,games:0,places:[0,0,0,0],points:0}))}}catch(e){return {games:0,places:[0,0,0,0],points:0,history:[],players:names.map(n=>({name:n,games:0,places:[0,0,0,0],points:0}))}}}
 function saveRecords(r){localStorage.setItem(RECORD_KEY,JSON.stringify(r));renderRecords()}
@@ -944,23 +950,24 @@ $('play').onclick=()=>{
 const localPassButton=$('pass');
 let localPassPointerHandled=false;
 const executeLocalPass=()=>{
- if(!started||done||turn!==0)return false;
- if(!shape){$('status').textContent='場が空なのでパスできません。';status();return false}
- localPassButton.disabled=true;
+ if(!started||done||turn!==0||!shape)return false;
+ stopTurnClock();
  pass(0);
  if(turn!==0&&!done)cpuLoop();
- else status();
  return true;
 };
 localPassButton.onclick=()=>{if(localPassPointerHandled){localPassPointerHandled=false;return}executeLocalPass()};
-localPassButton.addEventListener('pointerup',e=>{
+localPassButton.addEventListener('pointerdown',e=>{
  if(e.pointerType==='touch'||e.pointerType==='pen'){
   e.preventDefault();
   localPassPointerHandled=true;
   executeLocalPass();
-  setTimeout(()=>{localPassPointerHandled=false},500);
+  setTimeout(()=>{localPassPointerHandled=false},650);
  }
 },{passive:false});
+localPassButton.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();executeLocalPass()}
+});
 $('on').onclick=()=>{autoPassEnabled=true;$('on').classList.add('active');$('off').classList.remove('active');log('*** 自動操作をONにしました。')};
 $('off').onclick=()=>{autoPassEnabled=false;$('off').classList.add('active');$('on').classList.remove('active');log('*** 自動操作をOFFにしました。')};
 $('send').onclick=()=>{const v=$('chat').value.trim();if(!v)return;log('あなた：'+v);$('chat').value=''};
@@ -1984,7 +1991,75 @@ $('inviteBtn').onclick=()=>{
  #stage .controls{bottom:15.5%!important;z-index:30!important}
  #stage #pass{min-height:38px!important;flex-shrink:0!important;font-size:clamp(12px,3vw,16px)!important}
 }
-/* Ver.88: correct iPhone seat collision, compact deck stacks and expose the full action dial. */
+/* Ver.89: enlarge the felt table and chat, separate all seats, improve card faces, unlock audio and harden pass. */
+#stage{aspect-ratio:1170/940!important;width:100%!important;max-width:1170px!important;overflow:hidden!important}
+#stage .top{height:6%!important}
+#stage .opts{top:6.2%!important;right:1%!important;max-width:46%!important}
+#stage .profile{display:flex!important;flex-direction:column!important;box-sizing:border-box!important;overflow:hidden!important;z-index:14!important;border:5px ridge #c49a5d!important;padding:3px!important;background:linear-gradient(145deg,#704c25,#24170f)!important;box-shadow:0 3px 8px #00180f99,inset 0 0 0 2px #e4c47e!important}
+#stage .profile.pt{left:56%!important;top:8%!important;width:13%!important;height:23%!important}
+#stage .profile.pl{left:1.5%!important;top:31%!important;width:13%!important;height:26%!important}
+#stage .profile.pr{right:1.5%!important;left:auto!important;top:31%!important;width:13%!important;height:26%!important}
+#stage .profile.pb{left:15%!important;right:auto!important;top:auto!important;bottom:19%!important;width:14%!important;height:25%!important}
+#stage .profile .rank,#stage .profile .stats,#stage .profile .name,#stage .profile .remain{display:block!important;flex:0 0 auto!important;width:100%!important;text-align:center!important;white-space:nowrap!important;line-height:1.15!important;overflow:hidden!important}
+#stage .profile .rank{font-size:clamp(10px,1.7vw,18px)!important}
+#stage .profile .stats{font-size:clamp(8px,1.25vw,14px)!important}
+#stage .profile .name,#stage .profile .remain{font-size:clamp(9px,1.35vw,15px)!important}
+#stage .profile .avatar{position:relative!important;display:block!important;flex:1 1 auto!important;min-height:0!important;width:auto!important;height:auto!important;margin:3px!important;overflow:hidden!important;border:3px ridge #dfc17d!important}
+#stage .profile .avatar img.avatarPortrait{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center 25%!important;visibility:visible!important;opacity:1!important}
+#stage .backstack{width:8%!important;height:13%!important;z-index:3!important}
+#stage .backstack.bt{left:37%!important;top:12%!important}
+#stage .backstack.bls{left:18%!important;top:35%!important}
+#stage .backstack.brs{right:18%!important;left:auto!important;top:35%!important}
+#stage .playarea{left:30%!important;top:34%!important;width:40%!important;height:30%!important;z-index:4!important}
+#stage .field{inset:18% 7% 7%!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important}
+#stage .field .card{width:17%!important;height:68%!important;max-width:90px!important}
+#stage .myhand{left:30%!important;right:26%!important;bottom:19%!important;width:43%!important;height:21%!important;z-index:18!important;overflow:visible!important}
+#stage .mycard{width:15%!important;min-width:31px!important;max-width:75px!important;height:91%!important;margin-right:-3.5%!important;border:2px solid #fff7e8!important;border-radius:5px!important;background:linear-gradient(145deg,#fffefa,#e9dfcc)!important;box-shadow:0 3px 9px #00180faa,inset 0 0 0 2px #b7a27b!important}
+#stage .local-card-face{position:relative!important;display:block!important;width:100%!important;height:100%!important;background:linear-gradient(145deg,#fffefa,#f2eadb)!important;border-radius:3px!important}
+#stage .local-corner{position:absolute!important;top:2%!important;left:5%!important;display:flex!important;flex-direction:column!important;align-items:center!important;font-family:Georgia,'Times New Roman',serif!important;font-weight:800!important;font-size:clamp(11px,1.8vw,20px)!important;line-height:.95!important}
+#stage .local-corner i{font-style:normal!important;font-size:clamp(10px,1.5vw,17px)!important}
+#stage .local-pip{position:absolute!important;inset:23% 4% 12%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(24px,4.4vw,48px)!important;font-weight:900!important;line-height:1!important;text-shadow:0 1px #fff!important}
+#stage .local-pip small{font-size:clamp(12px,2vw,22px)!important}
+#stage .local-bottom{top:auto!important;left:auto!important;right:5%!important;bottom:2%!important;transform:rotate(180deg)!important}
+#stage .local-card-face.red{color:#c01832!important}
+#stage .controls{position:absolute!important;right:1.2%!important;left:auto!important;top:auto!important;bottom:18.5%!important;width:23%!important;height:30%!important;z-index:35!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:1.1fr .55fr .8fr 1fr!important;gap:3px!important;align-items:stretch!important;justify-items:stretch!important;padding:3%!important;border:7px ridge #c09a5e!important;border-radius:48%!important;background:radial-gradient(ellipse at 50% 30%,#927047,#362215 76%)!important;overflow:visible!important}
+#stage .controls #play,#stage .controls #pass{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;min-height:32px!important;padding:4px!important;border:3px ridge #e2c27e!important;border-radius:24px!important;font-size:clamp(11px,1.65vw,18px)!important;line-height:1.1!important;white-space:nowrap!important;touch-action:manipulation!important;pointer-events:auto!important}
+#stage .controls #pass{grid-row:4!important;background:linear-gradient(#b88c4d,#57371a)!important;color:#fff4d6!important;z-index:36!important}
+#stage .controls #play{grid-row:1!important}
+#stage .controls #timer{grid-row:2!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:20px!important}
+#stage .controls .autopass{grid-row:3!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;white-space:nowrap!important;font-size:clamp(7px,1vw,11px)!important}
+#stage .controls .autopass button{width:auto!important;min-height:22px!important;padding:2px 6px!important}
+#stage .chatbar{height:19%!important;bottom:0!important;z-index:24!important;padding:.6%!important;display:flex!important;flex-direction:column!important;gap:3px!important;border-top:6px ridge #c5a574!important}
+#stage .chathead{font-size:clamp(10px,1.3vw,15px)!important;line-height:1.15!important}
+#stage .chatbody{flex:1 1 auto!important;min-height:0!important;display:flex!important;gap:1%!important}
+#stage .log{flex:1 1 auto!important;width:auto!important;min-width:0!important;font-size:clamp(10px,1.3vw,15px)!important;line-height:1.35!important;overflow-y:auto!important}
+#stage .roster{flex:0 0 25%!important;width:25%!important;font-size:clamp(9px,1.15vw,13px)!important}
+#stage .status{left:31%!important;bottom:19%!important;width:37%!important;z-index:19!important}
+@media(max-width:700px){
+ #stage{width:100vw!important;max-width:100vw!important;aspect-ratio:1170/940!important;border-width:3px!important}
+ #stage .top{height:6%!important}
+ #stage .top button{font-size:clamp(8px,2vw,13px)!important}
+ #stage .opts{top:6.3%!important;max-width:48%!important}
+ #stage .profile.pt{left:56%!important;top:9%!important;width:14%!important;height:22%!important}
+ #stage .profile.pl{left:1%!important;top:32%!important;width:14%!important;height:24%!important}
+ #stage .profile.pr{right:1%!important;top:32%!important;width:14%!important;height:24%!important}
+ #stage .profile.pb{left:15%!important;bottom:19%!important;width:15%!important;height:23%!important}
+ #stage .backstack{width:7%!important;height:11%!important}
+ #stage .backstack.bt{left:37%!important;top:13%!important}
+ #stage .backstack.bls{left:18%!important;top:36%!important}
+ #stage .backstack.brs{right:18%!important;top:36%!important}
+ #stage .playarea{left:29%!important;top:35%!important;width:42%!important;height:29%!important}
+ #stage .myhand{left:30%!important;bottom:19%!important;width:44%!important;height:19%!important}
+ #stage .mycard{min-width:27px!important;width:15%!important}
+ #stage .controls{right:1%!important;bottom:18.5%!important;width:24%!important;height:30%!important;padding:2.5%!important;border-width:4px!important}
+ #stage .controls #play,#stage .controls #pass{min-height:28px!important;font-size:clamp(10px,2.7vw,15px)!important}
+ #stage .controls .autopass{font-size:clamp(7px,1.8vw,10px)!important}
+ #stage .chatbar{height:19%!important}
+ #stage .chathead{font-size:clamp(9px,2.2vw,13px)!important}
+ #stage .log{font-size:clamp(9px,2.1vw,13px)!important}
+ #stage .roster{flex-basis:25%!important;font-size:clamp(8px,1.8vw,11px)!important}
+}
+/* Ver.89: correct iPhone seat collision, compact deck stacks and expose the full action dial. */
 #stage .profile.pl{left:1.5%!important;top:27%!important;width:12%!important;height:24%!important}
 #stage .profile.pt{left:56%!important;top:6%!important;width:12%!important;height:23%!important}
 #stage .profile.pr{right:1.5%!important;top:28%!important;width:12%!important;height:24%!important}
