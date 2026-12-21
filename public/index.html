@@ -2982,4 +2982,65 @@ $('inviteBtn').onclick=()=>{
  #stage .controls button{font-size:clamp(8px,1.7vw,12px)!important;padding:3px!important}
 }
 </style>
+<style id="mobile-reference-polish-v3">
+/* Mobile table: more felt, no avatar/hand overlap, premium card artwork. */
+#stage{
+ aspect-ratio:1170/960!important;
+ height:auto!important;max-height:none!important;min-height:0!important;
+ overflow:hidden!important;
+}
+#stage .profile{
+ position:absolute!important;display:block!important;overflow:hidden!important;
+ box-sizing:border-box!important;padding:2px!important;z-index:12!important;
+}
+#stage .profile .rank{top:2px!important;left:2px!important;right:2px!important;height:19%!important}
+#stage .profile .stats{top:21%!important;left:2px!important;right:2px!important;height:12%!important}
+#stage .profile .avatar{top:35%!important;bottom:22%!important;left:4px!important;right:4px!important;position:absolute!important;display:block!important;flex:none!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;overflow:hidden!important}
+#stage .profile .avatar img.avatarPortrait{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center 24%!important;z-index:4!important}
+#stage .profile .avatar:after{display:none!important}
+#stage .profile .name{position:absolute!important;left:2px!important;right:2px!important;bottom:11%!important;height:9%!important}
+#stage .profile .remain{position:absolute!important;left:2px!important;right:2px!important;bottom:1px!important;height:9%!important}
+#stage .profile.pt{left:54%!important;top:6%!important;width:13%!important;height:29%!important}
+#stage .profile.pl{left:1.5%!important;top:31%!important;width:13%!important;height:34%!important}
+#stage .profile.pr{right:1.5%!important;top:31%!important;width:13%!important;height:34%!important}
+#stage .profile.pb{left:7%!important;bottom:17%!important;width:13%!important;height:29%!important}
+#stage .playarea{left:19%!important;top:27%!important;width:62%!important;height:39%!important;z-index:4!important}
+#stage .field{inset:12% 4% 4%!important}
+#stage .myhand{left:26%!important;bottom:17%!important;width:46%!important;height:20%!important;z-index:18!important;display:flex!important;align-items:flex-end!important;justify-content:center!important}
+#stage .mycard{width:21%!important;max-width:74px!important;height:92%!important;margin-right:-5%!important;border-radius:7px!important}
+#stage .controls{right:1%!important;bottom:1%!important;width:22%!important;height:25%!important;z-index:25!important}
+#stage .chatbar{height:14%!important;z-index:20!important}
+#stage .backstack{width:8%!important;height:13%!important}
+#stage .backstack.bt{left:38%!important;top:10%!important}
+#stage .backstack.bls{left:17%!important;top:38%!important}
+#stage .backstack.brs{right:17%!important;left:auto!important;top:38%!important}
+/* Elegant ivory casino cards with crisp suit colors, fine gold edge and pip contrast. */
+#stage .card,#stage .mycard{
+ background:linear-gradient(135deg,#fffefb 0%,#f7f0e4 58%,#e7dcc9 100%)!important;
+ color:#161616!important;border:2px solid #fdf5e4!important;border-radius:7px!important;
+ box-shadow:0 3px 8px #00180f99,inset 0 0 0 1px #b79c72,inset 0 0 0 3px #fffdf8!important;
+ text-shadow:none!important;
+}
+#stage .card .red,#stage .mycard .red{color:#c52632!important}
+#stage .card .black,#stage .mycard .black{color:#151b27!important}
+#stage .backstack .back{
+ background:repeating-linear-gradient(45deg,#a92732 0 3px,#f5e8d8 3px 5px,#c73c47 5px 8px)!important;
+ border:3px solid #f8e9d5!important;border-radius:5px!important;
+ box-shadow:inset 0 0 0 2px #d7b16c,0 4px 7px #160c08!important;
+}
+@media(max-width:700px){
+ #stage{aspect-ratio:1170/960!important}
+ #stage .profile.pt{left:54%!important;top:6%!important;width:13%!important;height:29%!important}
+ #stage .profile.pl{left:1.5%!important;top:31%!important;width:13%!important;height:34%!important}
+ #stage .profile.pr{right:1.5%!important;top:31%!important;width:13%!important;height:34%!important}
+ #stage .profile.pb{left:7%!important;bottom:17%!important;width:13%!important;height:29%!important}
+ #stage .profile .rank{font-size:clamp(8px,1.6vw,12px)!important;line-height:1!important}
+ #stage .profile .stats{font-size:clamp(6px,1.3vw,9px)!important;line-height:1!important}
+ #stage .profile .name,#stage .profile .remain{font-size:clamp(7px,1.45vw,10px)!important;line-height:1!important}
+ #stage .playarea{left:19%!important;top:27%!important;width:62%!important;height:39%!important}
+ #stage .myhand{left:26%!important;bottom:17%!important;width:46%!important;height:20%!important}
+ #stage .controls{right:1%!important;bottom:1%!important;width:22%!important;height:25%!important;padding:2%!important}
+ #stage .chatbar{height:14%!important}
+}
+</style>
 </body></html>
