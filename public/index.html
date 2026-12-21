@@ -671,6 +671,38 @@
  #onlineGamePanel .seat.right .opponent-cardbacks{left:-37px!important}
 }
 
+
+/* Ver.98: ornate red card backs and seat-to-table deck placement */
+#onlineGamePanel .opponent-cardbacks{display:flex!important;align-items:center!important;justify-content:center!important;z-index:3!important}
+#onlineGamePanel .opponent-cardbacks i{
+ width:clamp(34px,4.4vw,52px)!important;height:clamp(49px,7vh,72px)!important;
+ margin-left:-20px!important;border:3px solid #f8ecd8!important;border-radius:3px!important;
+ background:
+  radial-gradient(ellipse at center,transparent 0 27%,#f7d9d7 28% 30%,transparent 31% 42%,#f7d9d7 43% 45%,transparent 46%),
+  repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(-45deg,#fff2 0 1px,transparent 1px 4px),
+  linear-gradient(135deg,#e95a61,#b71932 48%,#8e1025)!important;
+ box-shadow:0 2px 5px #00180f99,inset 0 0 0 2px #f4b8b5,inset 0 0 0 5px #b51c32!important;
+}
+#onlineGamePanel .opponent-cardbacks i:after{
+ content:'✥';display:flex;width:100%;height:100%;align-items:center;justify-content:center;
+ color:#f8d8c9;font:clamp(13px,1.5vw,19px) Georgia,serif;text-shadow:0 1px 2px #7b1020;
+}
+#onlineGamePanel .seat.top .opponent-cardbacks{
+ position:absolute!important;left:50%!important;top:calc(100% + 5px)!important;
+ transform:translateX(-50%)!important;width:max-content!important;max-width:220px!important;
+}
+#onlineGamePanel .seat.left .opponent-cardbacks{right:-76px!important;top:27%!important}
+#onlineGamePanel .seat.right .opponent-cardbacks{left:-76px!important;top:27%!important}
+#onlineGamePanel .seat{z-index:2!important}
+#onlineGamePanel .centerfelt{z-index:1!important}
+@media(max-width:700px){
+ #onlineGamePanel .opponent-cardbacks i{width:25px!important;height:36px!important;margin-left:-14px!important;border-width:2px!important}
+ #onlineGamePanel .seat.top .opponent-cardbacks{top:calc(100% + 2px)!important;max-width:115px!important}
+ #onlineGamePanel .seat.left .opponent-cardbacks{right:-38px!important}
+ #onlineGamePanel .seat.right .opponent-cardbacks{left:-38px!important}
+}
+
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
