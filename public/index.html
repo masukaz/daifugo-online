@@ -1984,7 +1984,55 @@ $('inviteBtn').onclick=()=>{
  #stage .controls{bottom:15.5%!important;z-index:30!important}
  #stage #pass{min-height:38px!important;flex-shrink:0!important;font-size:clamp(12px,3vw,16px)!important}
 }
-/* Ver.85: fix the actual local CPU table shown on iPhone. */
+/* Ver.86: rebuild the local iPhone table layout for clear seats, cards and all four controls. */
+#stage{isolation:isolate!important;overflow:hidden!important}
+#stage .profile{z-index:8!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;box-sizing:border-box!important;overflow:hidden!important;min-width:0!important;min-height:0!important;padding:3px!important}
+#stage .profile .rank,#stage .profile .stats,#stage .profile .name,#stage .profile .remain{flex:0 0 auto!important;display:block!important;width:100%!important;box-sizing:border-box!important;white-space:nowrap!important;text-align:center!important;overflow:hidden!important;text-overflow:clip!important}
+#stage .profile .avatar{position:relative!important;display:block!important;flex:1 1 auto!important;width:auto!important;height:auto!important;min-height:0!important;min-width:0!important;margin:3px 2px!important;overflow:hidden!important;border:3px ridge #e0bd78!important;background:#d9c7a5!important}
+#stage .profile .avatar img.avatarPortrait{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center 24%!important;z-index:2!important}
+#stage .profile .avatar:after{display:none!important}
+#stage .profile.pt{left:41%!important;top:6%!important;width:18%!important;height:25%!important}
+#stage .profile.pl{left:1.5%!important;top:30%!important;width:18%!important;height:27%!important}
+#stage .profile.pr{right:1.5%!important;left:auto!important;top:30%!important;width:18%!important;height:27%!important}
+#stage .profile.pb{left:2%!important;right:auto!important;top:auto!important;bottom:17%!important;width:18%!important;height:26%!important}
+#stage .playarea{left:22%!important;top:34%!important;width:56%!important;height:32%!important;z-index:3!important}
+#stage .backstack{z-index:2!important;opacity:.9!important}
+#stage .myhand{left:22%!important;bottom:17%!important;width:48%!important;height:23%!important;z-index:9!important;overflow:visible!important}
+#stage .mycard{width:17%!important;min-width:34px!important;height:92%!important;margin-right:-4%!important;padding:2px!important}
+#stage .controls{position:absolute!important;z-index:20!important;right:1%!important;left:auto!important;bottom:17%!important;top:auto!important;width:27%!important;height:34%!important;min-height:0!important;max-height:none!important;border-radius:18px!important;border:5px ridge #c5a16b!important;padding:7px!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 24px 1fr 1fr!important;align-content:stretch!important;justify-items:stretch!important;gap:4px!important;overflow:visible!important;background:radial-gradient(ellipse at 50% 20%,#81613b,#2c1b10 78%)!important}
+#stage .controls #play{grid-column:1 / span 2!important;grid-row:1!important}
+#stage .controls #timer{grid-column:1 / span 2!important;grid-row:2!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:20px!important;padding:2px!important}
+#stage .controls .autopass{grid-column:1 / span 2!important;grid-row:3!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;white-space:nowrap!important;font-size:clamp(8px,2vw,11px)!important}
+#stage .controls #pass{grid-column:1 / span 2!important;grid-row:4!important;display:block!important;visibility:visible!important;opacity:1!important;min-height:34px!important;height:100%!important;width:100%!important;padding:4px!important;font-size:clamp(12px,2.8vw,16px)!important;border:3px ridge #e2c17d!important;border-radius:20px!important;background:linear-gradient(#c79d58,#62401d)!important;color:#fff4d6!important;pointer-events:auto!important;touch-action:manipulation!important}
+#stage .controls button{min-width:0!important;min-height:28px!important;width:100%!important;height:100%!important;padding:3px!important;line-height:1.1!important;font-size:clamp(10px,2.3vw,14px)!important}
+#stage .controls #on,#stage .controls #off{width:auto!important;height:auto!important;min-height:23px!important;padding:2px 8px!important}
+#stage .chatbar{z-index:12!important;height:15.5%!important}
+#stage .status{z-index:11!important;bottom:15.7%!important;left:21%!important;width:48%!important}
+#stage .local-card-face{border-radius:3px!important;background:repeating-linear-gradient(135deg,transparent 0 8px,#a98d5a0a 8px 9px),linear-gradient(145deg,#fffefa,#f3ead8)!important}
+#stage .mycard,#stage .card{border:2px solid #fff4dc!important;box-shadow:0 3px 7px #00180fa8,inset 0 0 0 2px #c5b28c,inset 0 0 0 4px #fffdf6!important}
+#stage .local-pip{font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(25px,4vw,42px)!important;font-weight:700!important;text-shadow:0 1px 0 #fff!important}
+#stage .local-pip small{font-size:clamp(11px,1.8vw,17px)!important}
+#stage .local-corner{font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(12px,2vw,19px)!important}
+#stage .local-corner i{font-size:clamp(11px,1.8vw,17px)!important}
+#stage .local-card-face.red{color:#b20e2d!important}
+@media(max-width:700px){
+ #stage{width:100vw!important;max-width:100vw!important;aspect-ratio:1170/825!important}
+ #stage .profile.pt{left:41%!important;top:7%!important;width:18%!important;height:25%!important}
+ #stage .profile.pl{left:1%!important;top:31%!important;width:19%!important;height:27%!important}
+ #stage .profile.pr{right:1%!important;top:31%!important;width:19%!important;height:27%!important}
+ #stage .profile.pb{left:1%!important;bottom:17%!important;width:19%!important;height:26%!important}
+ #stage .profile .rank{font-size:clamp(10px,2.5vw,14px)!important;padding:3px 1px!important}
+ #stage .profile .stats{font-size:clamp(8px,1.9vw,11px)!important}
+ #stage .profile .name,#stage .profile .remain{font-size:clamp(9px,2.1vw,12px)!important}
+ #stage .profile .avatar{min-height:0!important}
+ #stage .playarea{left:22%!important;top:35%!important;width:56%!important;height:31%!important}
+ #stage .controls{right:1%!important;bottom:17%!important;width:27%!important;height:35%!important;padding:5px!important;gap:3px!important;grid-template-rows:1fr 22px 1fr 1fr!important}
+ #stage .controls #pass{min-height:32px!important}
+ #stage .myhand{left:21%!important;bottom:17%!important;width:49%!important;height:22%!important}
+ #stage .mycard{min-width:31px!important}
+ #stage .chatbar{height:15.5%!important}
+}
+/* Ver.86: fix the actual local CPU table shown on iPhone. */
 #stage .profile .avatar{position:relative!important;display:block!important;min-height:0!important;overflow:hidden!important;background:#d9c7a5!important}
 #stage .profile .avatar img.avatarPortrait{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center 25%!important;z-index:5!important}
 #stage .profile .avatar:after{z-index:6!important;pointer-events:none!important;background:linear-gradient(180deg,transparent 65%,#24170b22)!important}
