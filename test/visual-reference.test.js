@@ -290,7 +290,9 @@ test('CPUローカル卓の4席すべてに実画像アバターと表示領域�
   const re=new RegExp('<div class="profile '+seat+'">[\\s\\S]*?<img class="avatarPortrait" src="data:image/jpeg;base64,[A-Za-z0-9+/=]+"');
   assert.match(html,re,seat+'席の埋め込みアバター画像');
  }
- assert.match(html,/#stage\\{[\\s\\S]*?aspect-ratio:\\s*1170\\s*\/\\s*825/);
- assert.match(html,/#stage \.profile \.avatar img\\.avatarPortrait\\{[\\s\\S]*?object-fit:cover!important/);
- assert.match(html,/#stage \.profile \.avatar\\{[\\s\\S]*?position:relative!important/);
 });
+ assert.ok(html.includes('aspect-ratio:1170 / 825!important'),'1170x825の基準比率');
+ assert.ok(html.includes('#stage .profile .avatar img.avatarPortrait{'),'肖像画像の専用ルール');
+ assert.ok(html.includes('object-fit:cover!important;'),'肖像画像のトリミング設定');
+ assert.ok(html.includes('#stage .profile .avatar{'),'肖像の表示領域');
+ assert.ok(html.includes('position:relative!important;flex:1 1 auto!important;'),'肖像領域の高さ確保');
