@@ -247,3 +247,25 @@ test('ローカルプレイヤーは固定名より選択済みアバターを�
  assert.ok(html.includes("namedPortraits[String(p?.name||'').trim()]"),'相手プレイヤーの既定ポートレート割当は維持する');
  for(let i=0;i<5;i++)assert.ok(fs.existsSync(path.join(__dirname,`../public/assets/avatars/avatar-${i}.jpg`)));
 });
+
+test('オンライン対局の数字札は枚数に応じた標準ピップ配置を使う',()=>{
+ const source=html.slice(html.indexOf('const cardFace=c=>'),html.indexOf('const me=g.players.find'));
+ assert.ok(source.includes('const layouts={2:['));
+ for(const value of [2,3,4,5,6,7,8,9,10])assert.ok(source.includes(value+':['),value+'のピップ配置');
+ assert.ok(source.includes('class="pip-grid"'));
+ assert.ok(source.includes('grid-column:${col};grid-row:${row}'));
+});
+test('A・絵札・ジョーカーは数字札と区別した専用デザインを持つ',()=>{
+ const source=html.slice(html.indexOf('const cardFace=c=>'),html.indexOf('const me=g.players.find'));
+ assert.ok(source.includes('ace-pip'));
+ assert.ok(source.includes('face-card'));
+ assert.ok(source.includes('joker-face'));
+ assert.ok(source.includes('KING'));
+ assert.ok(source.includes('QUEEN'));
+ assert.ok(source.includes('JACK'));
+});
+test('全プレイヤーの選択済みアバターIDを固定名より優先する',()=>{
+ assert.ok(html.includes('Number.isInteger(p?.avatarId)?avatarSrc(p.avatarId)'));
+ assert.ok(html.includes('avatarSrc(ownAvatar)'));
+ for(let i=0;i<5;i++)assert.ok(fs.existsSync(path.join(__dirname,`../public/assets/avatars/avatar-${i}.jpg`)));
+});
