@@ -581,6 +581,46 @@
  #stage .field{inset:12% 4% 4%!important}
 }
 
+
+/* Ver.96: premium casino-style playing cards + richer synthesized UI sounds */
+#onlineGamePanel .playingcard,#onlineGamePanel .fieldcard{
+ background:linear-gradient(145deg,#fffefa 0%,#f8f1e4 48%,#e8dcc7 100%)!important;
+ border:2px solid #f8edcf!important;border-radius:8px!important;
+ box-shadow:0 5px 12px #00180f88,inset 0 0 0 1px #b79b69,inset 0 0 0 4px #fffdf7!important;
+ color:#17130f!important;position:relative!important;overflow:hidden!important;
+}
+#onlineGamePanel .card-face{
+ position:relative!important;isolation:isolate!important;
+ background:repeating-linear-gradient(135deg,#9d7b4308 0 5px,transparent 5px 10px)!important;
+ border-radius:5px!important;
+}
+#onlineGamePanel .card-face:before{
+ content:"";position:absolute;z-index:-1;inset:12%;
+ border:1px solid #b99a6655;border-radius:50%;
+ background:radial-gradient(circle,#c7a66a18 0 2px,transparent 3px);
+}
+#onlineGamePanel .card-face:after{
+ content:"";position:absolute;z-index:-1;inset:5px;
+ border:1px solid #b99a6677;border-radius:4px;pointer-events:none;
+}
+#onlineGamePanel .card-face .pip{
+ font-family:Georgia,'Times New Roman',serif!important;
+ text-shadow:0 1px 0 #fff,0 2px 2px #8a744433!important;
+}
+#onlineGamePanel .card-face .corner{font-family:Georgia,'Times New Roman',serif!important;font-weight:900!important}
+#onlineGamePanel .card-face.red{color:#b01835!important}
+#onlineGamePanel .playingcard.selected{
+ transform:translateY(-9px)!important;
+ box-shadow:0 9px 16px #00180f99,0 0 0 2px #e4bd69,inset 0 0 0 3px #fff!important;
+}
+#onlineGamePanel .fieldcard{border-radius:9px!important}
+#stage .mycard,#stage .card{
+ background:linear-gradient(145deg,#fffefa 0%,#f8f1e4 48%,#e8dcc7 100%)!important;
+ border:2px solid #f8edcf!important;border-radius:7px!important;
+ box-shadow:0 5px 12px #00180f88,inset 0 0 0 1px #b79b69,inset 0 0 0 4px #fffdf7!important;
+}
+#stage .local-card-face{background:repeating-linear-gradient(135deg,#9d7b4308 0 5px,transparent 5px 10px),radial-gradient(circle,#c7a66a18 0 2px,transparent 3px)!important}
+
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
@@ -1252,7 +1292,22 @@ $('inviteBtn').onclick=()=>{
  let onlineSoundOn=localStorage.getItem('daifugoOnlineSound')!=='off',onlineAudio=null,previousFieldSignature='',previousHistoryEvent='',dealAnimationPending=true;
  function playUiSound(kind='tap'){
   if(!onlineSoundOn)return;
-  try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;onlineAudio=onlineAudio||new Ctx();if(onlineAudio.state==='suspended')onlineAudio.resume();const now=onlineAudio.currentTime,osc=onlineAudio.createOscillator(),gain=onlineAudio.createGain(),cfg=kind==='play'?[520,760]:kind==='pass'?[260,190]:kind==='turn'?[660,880]:kind==='revolution'?[310,620,930]:kind==='eightcut'?[740,520,880]:kind==='finish'?[523,659,784]:kind==='deal'?[390,520]:[420,500];osc.type='sine';osc.frequency.setValueAtTime(cfg[0],now);osc.frequency.exponentialRampToValueAtTime(cfg[1],now+.09);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.07,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.16);osc.connect(gain);gain.connect(onlineAudio.destination);osc.start(now);osc.stop(now+.17)}catch(e){}
+  try{
+   const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+   onlineAudio=onlineAudio||new Ctx();if(onlineAudio.state==='suspended')onlineAudio.resume();
+   const patterns={play:[587,784,988],pass:[330,247],turn:[659,784],revolution:[392,523,659,784],eightcut:[880,698,988],finish:[523,659,784,1047],deal:[440,554,659],tap:[494,622]};
+   const notes=patterns[kind]||patterns.tap,now=onlineAudio.currentTime;
+   notes.forEach((hz,index)=>{
+    const osc=onlineAudio.createOscillator(),gain=onlineAudio.createGain(),start=now+index*.075;
+    osc.type=kind==='pass'?'triangle':'sine';
+    osc.frequency.setValueAtTime(hz,start);
+    osc.frequency.exponentialRampToValueAtTime(hz*(kind==='pass'?.82:1.015),start+.13);
+    gain.gain.setValueAtTime(.0001,start);
+    gain.gain.exponentialRampToValueAtTime(kind==='turn'?.035:.055,start+.012);
+    gain.gain.exponentialRampToValueAtTime(.0001,start+.19);
+    osc.connect(gain);gain.connect(onlineAudio.destination);osc.start(start);osc.stop(start+.2);
+   });
+  }catch(e){}
  }
  const onlineChatHistory=[];
  function renderGame(g){
