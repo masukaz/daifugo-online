@@ -833,6 +833,25 @@
  #stage .profile .avatar img.avatarPortrait{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 24%!important}
 }
 
+/* Ver.110: enlarge player portraits and names for the reference layout */
+#stage .profile{padding:2px!important;border-width:3px!important}
+#stage .profile .rank{font-size:clamp(11px,1.7vw,19px)!important;letter-spacing:.02em!important}
+#stage .profile .stats{font-size:clamp(9px,1.25vw,14px)!important}
+#stage .profile .name{font-size:clamp(11px,1.5vw,17px)!important;font-weight:800!important;height:14%!important}
+#stage .profile .remain{font-size:clamp(9px,1.2vw,14px)!important;height:14%!important}
+#stage .profile .avatar{margin:1px 2%!important}
+#stage .profile .avatar img.avatarPortrait{object-fit:cover!important;object-position:center 22%!important}
+@media(max-width:700px){
+ #stage .profile.pt{left:54.5%!important;top:6.5%!important;width:16%!important;height:27%!important}
+ #stage .profile.pl{left:1.5%!important;top:26%!important;width:16%!important;height:29%!important}
+ #stage .profile.pr{right:1.5%!important;top:29%!important;width:16%!important;height:29%!important}
+ #stage .profile.pb{left:8%!important;bottom:15.8%!important;width:16%!important;height:27%!important}
+ #stage .profile .rank{height:14%!important;font-size:clamp(9px,1.7vw,13px)!important}
+ #stage .profile .stats{height:12%!important;font-size:clamp(7px,1.25vw,10px)!important}
+ #stage .profile .avatar{flex:1 1 0!important;min-height:0!important;margin:1px!important}
+ #stage .profile .name{height:15%!important;font-size:clamp(10px,1.65vw,13px)!important;font-weight:800!important}
+ #stage .profile .remain{height:14%!important;font-size:clamp(8px,1.3vw,11px)!important}
+}
 /* Ver.109: keep every player's name and remaining-card label inside its panel */
 #stage .profile{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden!important;min-height:0!important;box-sizing:border-box!important}
 #stage .profile .rank,#stage .profile .stats,#stage .profile .name,#stage .profile .remain{
