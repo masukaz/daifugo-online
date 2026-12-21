@@ -456,6 +456,53 @@
  #stage .controls{right:1%!important;width:25%!important;height:24%!important;bottom:16.5%!important}
  #stage .controls button{min-height:25px!important}
 }
+
+/* Ver.92: widen the real mobile table and keep the pass action fully visible. */
+#stage .playarea{
+ left:19%!important;top:31%!important;width:62%!important;height:36%!important;
+ z-index:4!important;border-width:4px!important;border-radius:24px!important;
+}
+#stage .field{inset:17% 6% 6%!important;gap:5px!important}
+#stage .backstack{width:9%!important;height:14%!important;z-index:3!important}
+#stage .backstack.bt{left:45%!important;top:12%!important}
+#stage .backstack.bls{left:17%!important;top:36%!important}
+#stage .backstack.brs{right:17%!important;left:auto!important;top:36%!important}
+#stage .profile{z-index:7!important}
+#stage .profile.pt{left:43%!important;top:6%!important;width:14%!important;height:23%!important}
+#stage .profile.pl{left:1%!important;top:30%!important;width:13%!important;height:25%!important}
+#stage .profile.pr{right:1%!important;left:auto!important;top:30%!important;width:13%!important;height:25%!important}
+#stage .profile.pb{left:1%!important;bottom:16%!important;width:13%!important;height:24%!important}
+#stage .myhand{left:17%!important;width:53%!important;bottom:16%!important;height:22%!important;z-index:14!important}
+#stage .mycard{width:15%!important;min-width:28px!important;margin-right:-3%!important}
+#stage .controls{
+ right:1%!important;bottom:16%!important;width:27%!important;height:37%!important;
+ z-index:30!important;display:grid!important;grid-template-columns:1fr!important;
+ grid-template-rows:minmax(30px,1.1fr) 22px minmax(24px,.8fr) minmax(34px,1fr)!important;
+ gap:4px!important;padding:7px!important;overflow:visible!important;
+}
+#stage .controls #play{grid-column:1!important;grid-row:1!important;min-height:30px!important}
+#stage .controls #timer{grid-column:1!important;grid-row:2!important;min-height:22px!important}
+#stage .controls .autopass{grid-column:1!important;grid-row:3!important;min-height:24px!important}
+#stage .controls #pass{
+ display:flex!important;grid-column:1!important;grid-row:4!important;
+ align-items:center!important;justify-content:center!important;visibility:visible!important;
+ opacity:1!important;height:100%!important;min-height:34px!important;width:100%!important;
+ padding:5px!important;font-size:clamp(13px,3vw,17px)!important;
+ border:3px ridge #f0d18d!important;border-radius:22px!important;
+ background:linear-gradient(#d6ad68,#70451e)!important;color:#fff8e8!important;
+ position:relative!important;z-index:31!important;touch-action:manipulation!important;
+}
+@media(max-width:700px){
+ #stage .playarea{left:17%!important;top:31%!important;width:66%!important;height:36%!important}
+ #stage .profile.pt{left:43%!important;width:14%!important;height:22%!important}
+ #stage .profile.pl{left:1%!important;top:30%!important;width:13%!important;height:24%!important}
+ #stage .profile.pr{right:1%!important;top:30%!important;width:13%!important;height:24%!important}
+ #stage .profile.pb{left:1%!important;bottom:16%!important;width:13%!important;height:23%!important}
+ #stage .myhand{left:15%!important;width:55%!important;bottom:16%!important;height:21%!important}
+ #stage .controls{right:1%!important;bottom:16%!important;width:28%!important;height:38%!important;padding:6px!important;gap:3px!important}
+ #stage .controls #pass{min-height:34px!important;font-size:clamp(13px,3.2vw,17px)!important}
+}
+
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
