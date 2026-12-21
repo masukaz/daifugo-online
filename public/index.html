@@ -665,7 +665,7 @@ function render(){
  const h=$('hand');h.innerHTML='';
  hands[0].forEach(c=>{
   const e=document.createElement('div');e.className='mycard'+(c.sel?' sel':'');e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
-  e.innerHTML=`<b class="${['♥','♦'].includes(c.s)?'red':''}">${c.n}</b><span class="suit ${['♥','♦'].includes(c.s)?'red':''}">${c.s}</span><b style="text-align:right">${c.n}</b>`;
+  e.innerHTML=`<span class="local-card-face ${['♥','♦'].includes(c.s)?'red':''}"><b class="local-corner">${c.n}<i>${c.s}</i></b><span class="local-pip">${c.s}<small>${c.n}</small></span><b class="local-corner local-bottom">${c.n}<i>${c.s}</i></b></span>`;
   e.onclick=()=>{if(!started||done||turn!==0)return;c.sel=!c.sel;render()};h.appendChild(e);
  });
  for(let p=0;p<4;p++)$('n'+p).textContent='▣ 残り '+hands[p].length+' 枚';
@@ -675,7 +675,7 @@ function render(){
 
  for(let p=1;p<4;p++){const box=$('b'+p);box.innerHTML='';for(let i=0;i<Math.min(13,hands[p].length);i++){const x=document.createElement('i');x.className='back';x.style.transform=`translate(${i*2}px,${-i}px)`;box.appendChild(x)}}
  const f=$('field');f.innerHTML='';
- field.forEach(c=>{const e=document.createElement('div');e.className='card';e.innerHTML=`<b class="${['♥','♦'].includes(c.s)?'red':''}">${c.n}</b><span class="suit ${['♥','♦'].includes(c.s)?'red':''}">${c.s}</span><b style="text-align:right">${c.n}</b>`;f.appendChild(e)});
+ field.forEach(c=>{const e=document.createElement('div');e.className='card';e.innerHTML=`<span class="local-card-face ${['♥','♦'].includes(c.s)?'red':''}"><b class="local-corner">${c.n}<i>${c.s}</i></b><span class="local-pip">${c.s}<small>${c.n}</small></span><b class="local-corner local-bottom">${c.n}<i>${c.s}</i></b></span>`;f.appendChild(e)});
  if(!field.length)f.innerHTML='<span style="color:#eee0c0;font-size:clamp(8px,1vw,12px)">カードが出る場所</span>';
 }
 let turnSeconds=15,turnClock=null,autoPassEnabled=true;
@@ -1944,7 +1944,29 @@ $('inviteBtn').onclick=()=>{
     #onlineGamePanel .actions button:disabled{opacity:.55!important;filter:grayscale(.65)!important}
     #onlineGamePanel .online-footer{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:142px!important;max-height:none!important;overflow:visible!important}
   }
-/* Ver.82 styles applied above. */</style><div class="board"><div class="topline" aria-label="ゲームメニュー">
+/* Ver.83: fix the actual local CPU table shown on iPhone. */
+#stage .profile .avatar{position:relative!important;display:block!important;min-height:0!important;overflow:hidden!important;background:#d9c7a5!important}
+#stage .profile .avatar img.avatarPortrait{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center 25%!important;z-index:5!important}
+#stage .profile .avatar:after{z-index:6!important;pointer-events:none!important;background:linear-gradient(180deg,transparent 65%,#24170b22)!important}
+#stage .mycard,#stage .card{background:linear-gradient(145deg,#fffefa 0%,#f8f2e7 52%,#e4d8c3 100%)!important;border:2px solid #fff5df!important;border-radius:6px!important;box-shadow:0 4px 9px #00180f88,inset 0 0 0 1px #b8a989,inset 0 0 0 4px #fffdf7!important;color:#17130f!important;overflow:hidden!important}
+#stage .local-card-face{position:relative!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr 1fr!important;width:100%!important;height:100%!important;padding:5%!important;font-family:Georgia,'Times New Roman',serif!important;line-height:.9!important}
+#stage .local-corner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;font-size:clamp(10px,1.5vw,18px)!important;font-weight:800!important}
+#stage .local-corner i{font-size:clamp(10px,1.4vw,17px)!important;font-style:normal!important}
+#stage .local-bottom{grid-column:2!important;grid-row:3!important;justify-self:end!important;transform:rotate(180deg)!important}
+#stage .local-pip{grid-column:1 / span 2!important;grid-row:1 / span 3!important;align-self:center!important;justify-self:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;font-size:clamp(20px,3vw,36px)!important;line-height:.9!important}
+#stage .local-pip small{font-size:clamp(10px,1.4vw,16px)!important;font-weight:800!important}
+#stage .local-card-face.red{color:#bd1e36!important}
+@media(max-width:700px){
+ #stage .profile{min-width:0!important}
+ #stage .profile .avatar{min-height:0!important;flex:1 1 auto!important}
+ #stage .profile .avatar img.avatarPortrait{z-index:5!important}
+ #stage .myhand{width:40%!important;left:25%!important;height:23%!important;bottom:15%!important}
+ #stage .mycard{min-width:40px!important}
+ #stage .card{min-width:44px!important}
+ #stage .controls{z-index:9!important}
+ #stage #pass:disabled{opacity:.48!important;filter:grayscale(1)!important}
+}
+/* Ver.83 styles applied above. */</style><div class="board"><div class="topline" aria-label="ゲームメニュー">
   <button id="onlineGameStartBtn" type="button" disabled aria-label="ゲーム開始・対局中">ゲーム開始</button>
   <button id="onlineGameLobbyBtn" type="button">ロビーに戻る</button>
   <button id="onlineGameInviteBtn" type="button">招待する</button>
