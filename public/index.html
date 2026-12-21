@@ -3074,4 +3074,16 @@ $('inviteBtn').onclick=()=>{
 #stage .joker .local-royal{background:radial-gradient(ellipse,#8c63a2,#352044)!important;border-color:#e0bd70!important;color:#fff0c9!important}
 #stage .joker .local-royal b{font-size:clamp(10px,1.7vw,19px)!important;letter-spacing:.08em!important}
 #stage .joker .local-royal small{font-size:clamp(5px,.75vw,9px)!important}
-</style>\n</body></html>
+</style>\n<style id="non-overlapping-player-seats-v1">
+/* Keep all four player portraits in separate lanes on narrow screens. */
+@media(max-width:700px){
+ #stage .profile{box-sizing:border-box!important;z-index:16!important}
+ #stage .profile.pt{left:43.5%!important;right:auto!important;top:5.5%!important;width:13%!important;height:27%!important}
+ #stage .profile.pl{left:1.5%!important;right:auto!important;top:31%!important;width:13%!important;height:29%!important}
+ #stage .profile.pr{right:1.5%!important;left:auto!important;top:31%!important;width:13%!important;height:29%!important}
+ #stage .profile.pb{left:16%!important;right:auto!important;bottom:17%!important;width:13%!important;height:26%!important}
+ #stage .profile .avatar{left:3px!important;right:3px!important;top:35%!important;bottom:22%!important}
+ #stage .profile .rank,#stage .profile .stats,#stage .profile .name,#stage .profile .remain{z-index:5!important}
+}
+</style>
+</body></html>
