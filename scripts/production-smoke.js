@@ -20,7 +20,7 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
   console.log(`FAIL ${label} (${lastError})`);failures.push(label);
  }
  await check('health endpoint','/health',(r,b)=>{try{return r.ok&&JSON.parse(b).ok===true}catch{return false}});
- await check('game page and reference-layout structure','/',(r,b)=>r.ok&&r.headers.get('content-type')?.includes('text/html')&&b.includes('online-client.js')&&b.includes('Ver.82: fix iPhone portraits, premium card faces and visible pass button.')&&['onlineGamePanel','.topline','.table-statusbar','.centerfelt','.seat.left','.seat.top','.seat.right','.seat.bottom','.handarea','.actions','.online-footer','#matchChatLog','.rankbox'].every(x=>b.includes(x)));
+ await check('game page and reference-layout structure','/',(r,b)=>r.ok&&r.headers.get('content-type')?.includes('text/html')&&b.includes('online-client.js')&&b.includes('Ver.82: fix the actual iPhone match view')&&['onlineGamePanel','.topline','.table-statusbar','.centerfelt','.seat.left','.seat.top','.seat.right','.seat.bottom','.handarea','.actions','.online-footer','#matchChatLog','.rankbox'].every(x=>b.includes(x)));
  await check('client script','/online-client.js',(r,b)=>r.ok&&r.headers.get('content-type')?.includes('javascript')&&b.length>100);
  await check('player portrait beat.jpeg','/assets/beat.jpeg',(r,b)=>r.ok&&r.headers.get('content-type')==='image/jpeg'&&b.length>1000);
  for(const file of ['masukazu.jpeg','kiba.jpeg','yuumi.jpeg']){
