@@ -555,6 +555,32 @@
  #stage .playarea{left:15%!important;top:30%!important;width:70%!important;height:38%!important}
 }
 
+
+/* Ver.95: shrink Beat's top seat portrait and reserve the entire center for play. */
+@media(max-width:700px){
+ #stage .profile.pt{
+  left:44%!important;top:1%!important;width:12%!important;height:16%!important;
+  padding:1px!important;gap:0!important;
+ }
+ #stage .profile.pt .rank,
+ #stage .profile.pt .stats,
+ #stage .profile.pt .name,
+ #stage .profile.pt .remain{
+  font-size:clamp(7px,1.35vw,9px)!important;line-height:1!important;
+  padding:1px 0!important;margin:0!important;
+ }
+ #stage .profile.pt .avatar{
+  flex:0 0 28px!important;flex-basis:28px!important;
+  height:28px!important;min-height:28px!important;max-height:28px!important;
+  width:100%!important;margin:1px 0!important;border-width:1px!important;
+ }
+ #stage .profile.pt .avatar img.avatarPortrait{
+  object-fit:cover!important;object-position:center 22%!important;
+ }
+ #stage .playarea{left:14%!important;top:25%!important;width:72%!important;height:43%!important}
+ #stage .field{inset:12% 4% 4%!important}
+}
+
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
