@@ -1991,7 +1991,47 @@ $('inviteBtn').onclick=()=>{
  #stage .controls{bottom:15.5%!important;z-index:30!important}
  #stage #pass{min-height:38px!important;flex-shrink:0!important;font-size:clamp(12px,3vw,16px)!important}
 }
-/* Ver.89: enlarge the felt table and chat, separate all seats, improve card faces, unlock audio and harden pass. */
+/* Ver.90: fix real iPhone overflow constraints; reserve distinct seat, hand, action and chat zones. */
+#stage{width:100vw!important;max-width:1170px!important;aspect-ratio:1170/1040!important;height:auto!important;overflow:hidden!important;position:relative!important}
+#stage .profile{min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;box-sizing:border-box!important;padding:2px!important;z-index:15!important}
+#stage .profile.pt{left:55%!important;top:7%!important;width:14%!important;height:22%!important}
+#stage .profile.pl{left:1%!important;top:31%!important;width:14%!important;height:23%!important}
+#stage .profile.pr{right:1%!important;left:auto!important;top:31%!important;width:14%!important;height:23%!important}
+#stage .profile.pb{left:17%!important;right:auto!important;top:auto!important;bottom:20%!important;width:15%!important;height:22%!important}
+#stage .profile .avatar{min-height:0!important;min-width:0!important;flex:1 1 0!important;height:auto!important;margin:2px!important;overflow:hidden!important}
+#stage .profile .avatar img.avatarPortrait{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;object-fit:cover!important;object-position:center 25%!important}
+#stage .backstack{width:7%!important;height:10%!important;max-height:100px!important}
+#stage .backstack.bt{left:38%!important;top:12%!important}
+#stage .backstack.bls{left:18%!important;top:35%!important}
+#stage .backstack.brs{right:18%!important;left:auto!important;top:35%!important}
+#stage .playarea{left:29%!important;top:34%!important;width:42%!important;height:30%!important;z-index:5!important}
+#stage .field{inset:17% 7% 6%!important}
+#stage .myhand{left:31%!important;right:27%!important;bottom:20%!important;width:42%!important;height:19%!important;z-index:18!important;overflow:visible!important}
+#stage .mycard{width:15%!important;min-width:26px!important;max-width:74px!important;height:90%!important;margin-right:-3.5%!important}
+#stage .controls{position:absolute!important;right:1%!important;left:auto!important;top:auto!important;bottom:19%!important;width:24%!important;height:31%!important;min-height:0!important;max-height:none!important;display:flex!important;flex-direction:column!important;justify-content:space-around!important;align-items:stretch!important;gap:3px!important;padding:3%!important;z-index:50!important;overflow:visible!important;border-radius:48%!important}
+#stage .controls #play,#stage .controls #pass{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:52!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:28px!important;height:auto!important;margin:0!important;padding:3px!important;line-height:1.1!important;white-space:nowrap!important;font-size:clamp(10px,2vw,16px)!important;pointer-events:auto!important;touch-action:manipulation!important}
+#stage .controls .timer{flex:0 0 auto!important;min-height:18px!important;text-align:center!important}
+#stage .controls .autopass{flex:0 0 auto!important;min-height:20px!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important}
+#stage .controls .autopass button{width:auto!important;min-height:20px!important;padding:1px 5px!important}
+#stage .status{left:30%!important;bottom:20%!important;width:40%!important;z-index:19!important}
+#stage .chatbar{height:19%!important;min-height:0!important;z-index:30!important;bottom:0!important;display:flex!important;flex-direction:column!important;gap:2px!important;padding:.6%!important}
+#stage .chatbody{flex:1 1 auto!important;min-height:0!important;display:flex!important}
+#stage .log{flex:1 1 auto!important;min-width:0!important;overflow:auto!important;font-size:clamp(9px,1.2vw,14px)!important}
+#stage .roster{flex:0 0 25%!important;width:25%!important;font-size:clamp(8px,1vw,12px)!important}
+@media(max-width:700px){
+ #stage{width:100vw!important;aspect-ratio:1170/1040!important}
+ #stage .profile{min-height:0!important}
+ #stage .profile.pt{left:55%!important;top:7%!important;width:14%!important;height:22%!important}
+ #stage .profile.pl{left:1%!important;top:31%!important;width:14%!important;height:23%!important}
+ #stage .profile.pr{right:1%!important;top:31%!important;width:14%!important;height:23%!important}
+ #stage .profile.pb{left:17%!important;bottom:20%!important;width:15%!important;height:22%!important}
+ #stage .playarea{left:29%!important;top:34%!important;width:42%!important;height:30%!important}
+ #stage .myhand{left:31%!important;bottom:20%!important;width:42%!important;height:19%!important}
+ #stage .controls{right:1%!important;bottom:19%!important;width:24%!important;height:31%!important;padding:2%!important}
+ #stage .controls #play,#stage .controls #pass{min-height:26px!important;font-size:clamp(10px,2.5vw,15px)!important}
+ #stage .chatbar{height:19%!important}
+}
+/* Ver.90: enlarge the felt table and chat, separate all seats, improve card faces, unlock audio and harden pass. */
 #stage{aspect-ratio:1170/940!important;width:100%!important;max-width:1170px!important;overflow:hidden!important}
 #stage .top{height:6%!important}
 #stage .opts{top:6.2%!important;right:1%!important;max-width:46%!important}
