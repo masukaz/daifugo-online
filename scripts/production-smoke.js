@@ -20,7 +20,7 @@ if(!base){console.error('使い方: node scripts/production-smoke.js https://公
   console.log(`FAIL ${label} (${lastError})`);failures.push(label);
  }
  await check('health endpoint','/health',(r,b)=>{try{return r.ok&&JSON.parse(b).ok===true}catch{return false}});
- await check('game page and reference-layout structure','/',(r,b)=>r.ok&&r.headers.get('content-type')?.includes('text/html')&&b.includes('online-client.js')&&b.includes('Ver.91: give the actual green playing surface more screen area on phones.')&&['id="stage"','#stage .profile.pt','#stage .profile.pl','#stage .profile.pr','#stage .profile.pb','#stage .playarea','#stage .controls #pass','#stage .myhand','#stage .chatbar','Ver.104: repair the actual CPU table portrait slots'].every(x=>b.includes(x))&&(b.match(/class="avatarPortrait" src="data:image\\/jpeg;base64,/g)||[]).length>=4);
+ await check('game page and reference-layout structure','/',(r,b)=>r.ok&&r.headers.get('content-type')?.includes('text/html')&&b.includes('online-client.js')&&b.includes('Ver.91: give the actual green playing surface more screen area on phones.')&&['id="stage"','#stage .profile.pt','#stage .profile.pl','#stage .profile.pr','#stage .profile.pb','#stage .playarea','#stage .controls #pass','#stage .myhand','#stage .chatbar','Ver.104: repair the actual CPU table portrait slots'].every(x=>b.includes(x))&&b.split('class="avatarPortrait" src="data:image/jpeg;base64,').length-1>=4);
  await check('client script','/online-client.js',(r,b)=>r.ok&&r.headers.get('content-type')?.includes('javascript')&&b.length>100);
  await check('player portrait beat.jpeg','/assets/beat.jpeg',(r,b)=>r.ok&&r.headers.get('content-type')==='image/jpeg'&&b.length>1000);
  for(const file of ['masukazu.jpeg','kiba.jpeg','yuumi.jpeg']){
