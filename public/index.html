@@ -1984,7 +1984,58 @@ $('inviteBtn').onclick=()=>{
  #stage .controls{bottom:15.5%!important;z-index:30!important}
  #stage #pass{min-height:38px!important;flex-shrink:0!important;font-size:clamp(12px,3vw,16px)!important}
 }
-/* Ver.86: rebuild the local iPhone table layout for clear seats, cards and all four controls. */
+/* Ver.87: reference-first classic table composition for iPhone and desktop. */
+#stage{position:relative!important;aspect-ratio:1170/825!important;width:100%!important;max-width:1170px!important;margin:0 auto!important;overflow:hidden!important;background:#087343!important}
+#stage .top{position:absolute!important;left:0!important;right:0!important;top:0!important;height:5.5%!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important;z-index:30!important}
+#stage .top button{min-width:0!important;padding:2px!important;font-size:clamp(9px,1.5vw,18px)!important;white-space:nowrap!important}
+#stage .opts{top:5.6%!important;right:1%!important;left:auto!important;width:43%!important;height:7%!important;z-index:20!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:5px!important}
+#stage .rail,#stage .rosette{pointer-events:none!important}
+#stage .profile{position:absolute!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden!important;padding:3px!important;z-index:12!important;border:5px ridge #b89150!important;background:linear-gradient(145deg,#68451f,#21160e 72%)!important;box-shadow:0 3px 8px #00190f99,inset 0 0 0 2px #e0c17d!important}
+#stage .profile .rank{flex:0 0 auto!important;display:block!important;text-align:center!important;font-size:clamp(10px,1.6vw,18px)!important;line-height:1.15!important;padding:2px!important;white-space:nowrap!important}
+#stage .profile .stats{flex:0 0 auto!important;text-align:center!important;font-size:clamp(8px,1.2vw,14px)!important;line-height:1.15!important;padding:1px!important}
+#stage .profile .avatar{position:relative!important;display:block!important;flex:1 1 auto!important;min-height:0!important;width:auto!important;height:auto!important;margin:3px 2px!important;overflow:hidden!important;border:3px ridge #e1c27d!important;background:#d9c7a5!important}
+#stage .profile .avatar img.avatarPortrait{position:absolute!important;display:block!important;visibility:visible!important;opacity:1!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center 25%!important}
+#stage .profile .name,#stage .profile .remain{flex:0 0 auto!important;display:block!important;width:100%!important;text-align:center!important;white-space:nowrap!important;font-size:clamp(9px,1.35vw,15px)!important;line-height:1.1!important;padding:2px 0!important}
+#stage .profile.pt{left:56%!important;top:6%!important;width:13%!important;height:26%!important}
+#stage .profile.pl{left:2%!important;top:27%!important;width:13%!important;height:29%!important}
+#stage .profile.pr{right:2%!important;left:auto!important;top:29%!important;width:13%!important;height:29%!important}
+#stage .profile.pb{left:9%!important;right:auto!important;top:auto!important;bottom:16.5%!important;width:13%!important;height:27%!important}
+#stage .backstack{position:absolute!important;width:10%!important;height:16%!important;z-index:3!important}
+#stage .backstack.bt{left:36%!important;top:9%!important}
+#stage .backstack.bls{left:18%!important;top:29%!important}
+#stage .backstack.brs{right:18%!important;left:auto!important;top:31%!important}
+#stage .playarea{left:33%!important;top:33%!important;width:34%!important;height:29%!important;z-index:4!important;border:3px solid #a9d4b477!important;border-radius:20px!important;box-shadow:inset 0 0 18px #0c5738!important}
+#stage .field{inset:18% 8% 7%!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important}
+#stage .field .card{width:18%!important;height:68%!important;max-width:90px!important}
+#stage .myhand{left:27%!important;right:25%!important;bottom:16.5%!important;width:46%!important;height:25%!important;z-index:15!important;display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;overflow:visible!important}
+#stage .mycard{height:88%!important;width:14%!important;min-width:32px!important;max-width:75px!important;margin-right:-3%!important;padding:2%!important;border:2px solid #fff4dc!important;border-radius:5px!important;background:linear-gradient(145deg,#fffefa,#e9dfcc)!important;box-shadow:0 3px 8px #00180f99,inset 0 0 0 2px #c5b28c!important}
+#stage .controls{position:absolute!important;right:1.2%!important;left:auto!important;top:auto!important;bottom:16.5%!important;width:22%!important;height:27%!important;z-index:25!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-around!important;gap:3px!important;padding:2%!important;border:8px ridge #a17b4b!important;border-radius:50%!important;background:radial-gradient(ellipse at 50% 30%,#907047,#382316 74%)!important;overflow:visible!important}
+#stage .controls #play,#stage .controls #pass{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;min-height:22px!important;height:auto!important;padding:5px 3px!important;border:3px ridge #e1c17c!important;border-radius:24px!important;font-size:clamp(10px,1.55vw,17px)!important;line-height:1.1!important;white-space:nowrap!important;touch-action:manipulation!important;pointer-events:auto!important}
+#stage .controls #pass{background:linear-gradient(#c69c57,#62401d)!important;color:#fff4d6!important}
+#stage .controls .timer{display:block!important;min-height:20px!important;padding:3px 5px!important;font-size:clamp(8px,1.2vw,13px)!important}
+#stage .controls .autopass{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;white-space:nowrap!important;font-size:clamp(7px,1vw,11px)!important}
+#stage .controls .autopass button{width:auto!important;min-height:20px!important;padding:2px 6px!important;font-size:clamp(8px,1vw,12px)!important}
+#stage .status{left:31%!important;bottom:1%!important;width:38%!important;z-index:16!important}
+#stage .chatbar{left:0!important;right:0!important;bottom:0!important;height:15%!important;z-index:22!important;padding:.5%!important;border-top:6px ridge #b59a70!important}
+#stage .chatbody{min-height:0!important;flex:1!important}
+#stage .log,#stage .roster{font-size:clamp(8px,1.1vw,13px)!important;line-height:1.25!important}
+@media(max-width:700px){
+ #stage{width:100vw!important;max-width:100vw!important}
+ #stage .profile{border-width:3px!important;padding:2px!important}
+ #stage .profile.pt{left:56%!important;top:6%!important;width:14%!important;height:27%!important}
+ #stage .profile.pl{left:1.5%!important;top:27%!important;width:14%!important;height:28%!important}
+ #stage .profile.pr{right:1.5%!important;top:29%!important;width:14%!important;height:28%!important}
+ #stage .profile.pb{left:9%!important;bottom:15.5%!important;width:14%!important;height:27%!important}
+ #stage .playarea{left:30%!important;top:34%!important;width:40%!important;height:29%!important}
+ #stage .myhand{left:25%!important;bottom:15.5%!important;width:48%!important;height:23%!important}
+ #stage .mycard{min-width:29px!important;width:14%!important}
+ #stage .controls{right:1%!important;bottom:15.5%!important;width:24%!important;height:27%!important;padding:1.5%!important;border-width:5px!important}
+ #stage .controls #play,#stage .controls #pass{min-height:24px!important;font-size:clamp(10px,2.5vw,15px)!important}
+ #stage .controls .timer{font-size:clamp(8px,2vw,12px)!important}
+ #stage .controls .autopass{font-size:clamp(7px,1.8vw,10px)!important}
+ #stage .chatbar{height:15%!important}
+}
+/* Ver.87: rebuild the local iPhone table layout for clear seats, cards and all four controls. */
 #stage{isolation:isolate!important;overflow:hidden!important}
 #stage .profile{z-index:8!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;box-sizing:border-box!important;overflow:hidden!important;min-width:0!important;min-height:0!important;padding:3px!important}
 #stage .profile .rank,#stage .profile .stats,#stage .profile .name,#stage .profile .remain{flex:0 0 auto!important;display:block!important;width:100%!important;box-sizing:border-box!important;white-space:nowrap!important;text-align:center!important;overflow:hidden!important;text-overflow:clip!important}
