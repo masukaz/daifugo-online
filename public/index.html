@@ -1870,7 +1870,44 @@ $('inviteBtn').onclick=()=>{
    #onlineGamePanel .online-footer .chatlog{min-height:62px!important;height:62px!important;font-size:11px!important}
    #onlineGamePanel .online-footer .rankbox{font-size:10px!important}
   }
-</style><div class="board"><div class="topline" aria-label="ゲームメニュー">
+  /* Ver.82: fix the actual iPhone match view — visible portraits, premium card faces and usable pass control. */
+  #onlineGamePanel .seat{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;overflow:visible!important;min-height:0!important}
+  #onlineGamePanel .seat img{display:block!important;visibility:visible!important;opacity:1!important;position:static!important;flex:0 0 auto!important;width:clamp(68px,9vw,96px)!important;height:clamp(68px,9vw,96px)!important;min-width:68px!important;min-height:68px!important;max-width:100%!important;object-fit:cover!important;object-position:center 25%!important;margin:5px auto!important;border:3px ridge #e0bd78!important;border-radius:4px!important;background:#eee!important}
+  #onlineGamePanel .seat .rank-ribbon,#onlineGamePanel .seat .seat-rank,#onlineGamePanel .seat b,#onlineGamePanel .seat span{display:block!important;width:100%!important;text-align:center!important}
+  #onlineGamePanel .playingcard,#onlineGamePanel .fieldcard{background:linear-gradient(135deg,#fffef9 0%,#f6f0e3 55%,#e3d7c1 100%)!important;border:2px solid #fff5df!important;border-radius:6px!important;box-shadow:0 4px 10px #00180f99,inset 0 0 0 1px #b9a987,inset 0 0 0 4px #fffdf5!important;color:#17130f!important}
+  #onlineGamePanel .card-face{position:relative!important;display:grid!important;grid-template-columns:23px 1fr!important;grid-template-rows:1fr 1fr 1fr!important;padding:5px!important;width:100%!important;height:100%!important;font-family:Georgia,'Times New Roman',serif!important}
+  #onlineGamePanel .card-face .corner{display:flex!important;flex-direction:column!important;align-items:center!important;line-height:.9!important}
+  #onlineGamePanel .card-face .corner b{font-size:clamp(14px,1.8vw,22px)!important;font-weight:800!important}
+  #onlineGamePanel .card-face .corner i{font-size:clamp(13px,1.6vw,20px)!important;font-style:normal!important}
+  #onlineGamePanel .card-face .corner.bottom{grid-column:2!important;grid-row:3!important;justify-self:end!important;transform:rotate(180deg)!important}
+  #onlineGamePanel .card-face .pip{grid-column:2!important;grid-row:1 / span 3!important;align-self:center!important;justify-self:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:1px!important;line-height:.9!important}
+  #onlineGamePanel .card-face .pip i{font-style:normal!important;font-size:clamp(30px,3.6vw,44px)!important}
+  #onlineGamePanel .card-face .pip b{font-size:clamp(14px,1.8vw,22px)!important;font-weight:800!important}
+  #onlineGamePanel .card-face.red{color:#b51e35!important}
+  @media(max-width:700px){
+    #onlineGamePanel .tablegrid{height:clamp(500px,64vh,690px)!important;min-height:clamp(500px,64vh,690px)!important;max-height:none!important;flex:0 0 clamp(500px,64vh,690px)!important;overflow:hidden!important}
+    #onlineGamePanel .seat{width:clamp(104px,28vw,142px)!important;min-width:104px!important;max-width:142px!important;padding:5px!important;z-index:7!important}
+    #onlineGamePanel .seat img{width:clamp(64px,17vw,82px)!important;height:clamp(64px,17vw,82px)!important;min-width:64px!important;min-height:64px!important;margin:5px auto!important}
+    #onlineGamePanel .seat.left{left:1%!important;top:26%!important}
+    #onlineGamePanel .seat.top{right:1%!important;top:2%!important}
+    #onlineGamePanel .seat.right{right:1%!important;top:28%!important}
+    #onlineGamePanel .seat.bottom{left:1%!important;bottom:1%!important}
+    #onlineGamePanel .centerfelt{left:24%!important;top:34%!important;width:52%!important;height:34%!important;min-height:160px!important;z-index:2!important}
+    #onlineGamePanel .handarea{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;padding:8px 5px!important;overflow:visible!important}
+    #onlineGamePanel #onlineOwnHand{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:flex-end!important;overflow-x:auto!important;overflow-y:hidden!important;height:116px!important;min-height:116px!important;max-height:116px!important;padding:7px 8px!important}
+    #onlineGamePanel #onlineOwnHand .playingcard{width:50px!important;min-width:50px!important;height:104px!important;flex:0 0 50px!important;margin-left:-10px!important}
+    #onlineGamePanel #onlineOwnHand .playingcard:first-child{margin-left:0!important}
+    #onlineGamePanel .actions{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:5px 0 8px!important;padding:25px 8px 8px!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:38px 38px!important;gap:6px!important;border-radius:22px!important;z-index:8!important}
+    #onlineGamePanel .actions:before{top:4px!important;font-size:12px!important}
+    #onlineGamePanel .actions #onlinePlayBtn{grid-column:1!important;grid-row:1!important}
+    #onlineGamePanel .actions #onlinePassBtn{grid-column:2!important;grid-row:1!important}
+    #onlineGamePanel .actions #onlineSortBtn{grid-column:1!important;grid-row:2!important}
+    #onlineGamePanel .actions #onlineAutoBtn{grid-column:2!important;grid-row:2!important}
+    #onlineGamePanel .actions button{display:block!important;visibility:visible!important;width:100%!important;height:36px!important;min-height:36px!important;font-size:12px!important;padding:3px!important}
+    #onlineGamePanel .actions button:disabled{opacity:.55!important;filter:grayscale(.65)!important}
+    #onlineGamePanel .online-footer{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:142px!important;max-height:none!important;overflow:visible!important}
+  }
+/* Ver.82 styles applied above. */</style><div class="board"><div class="topline" aria-label="ゲームメニュー">
   <button id="onlineGameStartBtn" type="button" disabled aria-label="ゲーム開始・対局中">ゲーム開始</button>
   <button id="onlineGameLobbyBtn" type="button">ロビーに戻る</button>
   <button id="onlineGameInviteBtn" type="button">招待する</button>
