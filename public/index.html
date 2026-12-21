@@ -833,6 +833,33 @@
  #stage .profile .avatar img.avatarPortrait{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 24%!important}
 }
 
+/* Ver.109: keep every player's name and remaining-card label inside its panel */
+#stage .profile{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden!important;min-height:0!important;box-sizing:border-box!important}
+#stage .profile .rank,#stage .profile .stats,#stage .profile .name,#stage .profile .remain{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;
+ white-space:nowrap!important;overflow:hidden!important;line-height:1.05!important;
+}
+#stage .profile .rank{height:13%!important}
+#stage .profile .stats{height:12%!important}
+#stage .profile .avatar{display:block!important;position:relative!important;flex:1 1 0!important;
+ width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;
+ max-height:none!important;margin:1px 3%!important;overflow:hidden!important;box-sizing:border-box!important}
+#stage .profile .avatar img.avatarPortrait{display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+ max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center 24%!important}
+#stage .profile .name{height:12%!important;padding:1px!important;font-size:clamp(8px,1.05vw,13px)!important;
+ background:linear-gradient(#634333,#2b1a14)!important;color:#fff0d8!important;border:2px ridge #b38a54!important}
+#stage .profile .remain{height:13%!important;padding:1px!important;font-size:clamp(7px,.95vw,11px)!important;
+ background:linear-gradient(#eee0c5,#c4a77b)!important;color:#49301e!important;border:2px ridge #a78657!important}
+@media(max-width:700px){
+ #stage .profile{min-height:0!important}
+ #stage .profile .rank{height:14%!important;font-size:clamp(7px,1.35vw,10px)!important}
+ #stage .profile .stats{height:12%!important;font-size:clamp(6px,1.05vw,8px)!important}
+ #stage .profile .avatar{min-height:0!important;flex:1 1 0!important;margin:1px 3%!important}
+ #stage .profile .name{height:13%!important;font-size:clamp(7px,1.35vw,10px)!important}
+ #stage .profile .remain{height:14%!important;font-size:clamp(6px,1.1vw,9px)!important}
+}
 /* Ver.108: readable top-right controls, aligned beside rather than over the top seat */
 #stage .opts{
  position:absolute!important;left:70%!important;right:1.2%!important;top:6.1%!important;
