@@ -832,6 +832,37 @@
  #stage .profile .avatar{min-height:55px!important;flex:1 1 0!important;margin:2px!important;border-width:2px!important}
  #stage .profile .avatar img.avatarPortrait{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 24%!important}
 }
+
+/* Ver.108: readable top-right controls, aligned beside rather than over the top seat */
+#stage .opts{
+ position:absolute!important;left:70%!important;right:1.2%!important;top:6.1%!important;
+ width:28.5%!important;max-width:none!important;height:6.2%!important;
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:1fr!important;gap:4px!important;align-items:center!important;
+ justify-content:stretch!important;box-sizing:border-box!important;
+ font-size:0!important;line-height:1!important;white-space:nowrap!important;
+ writing-mode:horizontal-tb!important;overflow:visible!important;z-index:48!important;
+}
+#stage .opts>span:first-of-type,
+#stage .opts>#localSoundToggle,
+#stage .opts>span:not(#cpuLevelWrap){
+ display:flex!important;position:static!important;float:none!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:76%!important;
+ align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+ margin:0!important;padding:2px 1px!important;white-space:nowrap!important;
+ writing-mode:horizontal-tb!important;word-break:keep-all!important;overflow:hidden!important;
+ font-size:clamp(7px,1.05vw,11px)!important;line-height:1.05!important;
+ color:#342316!important;background:linear-gradient(#fff0d0,#c5a777)!important;
+ border:2px ridge #a98650!important;border-radius:3px!important;
+}
+#stage .opts>#localSoundToggle{grid-column:2!important;grid-row:1!important}
+#stage .opts>span:first-of-type{grid-column:1!important;grid-row:1!important}
+#stage .opts>span:not(#cpuLevelWrap):last-of-type{grid-column:3!important;grid-row:1!important}
+#stage .opts>#cpuLevelWrap{display:none!important}
+@media(max-width:700px){
+ #stage .opts{left:70%!important;right:1.2%!important;top:6.1%!important;width:28.5%!important;height:6.2%!important;gap:2px!important}
+ #stage .opts>span:first-of-type,#stage .opts>#localSoundToggle,#stage .opts>span:not(#cpuLevelWrap){font-size:clamp(7px,1.1vw,9px)!important;height:78%!important;padding:1px!important;border-width:1px!important}
+}
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
