@@ -2812,4 +2812,51 @@ $('inviteBtn').onclick=()=>{
  if(inviteJoinPending&&endpoint?.value){DaifugoOnline.connect(endpoint.value.trim()).catch(()=>{inviteJoinSent=false;$('lobbyNotice').textContent='サーバーに接続できません。時間をおいて再試行してください。'})}
 })();
 
-</script></body></html>
+</script>
+<style id="avatar-visibility-hotfix">
+/* Restore visible portrait area in the compact classic table and online seats. */
+#stage .profile{
+  display:flex !important;
+  flex-direction:column !important;
+}
+#stage .profile .avatar{
+  display:block !important;
+  flex:1 1 64px !important;
+  min-height:64px !important;
+  height:auto !important;
+  width:auto !important;
+  margin:3px 4px !important;
+  position:relative !important;
+  overflow:hidden !important;
+  background:#21160f !important;
+}
+#stage .profile .avatar img.avatarPortrait{
+  display:block !important;
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  min-width:100% !important;
+  min-height:100% !important;
+  object-fit:cover !important;
+  object-position:center 25% !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  z-index:2 !important;
+}
+#onlineGamePanel .seat > img{
+  display:block !important;
+  width:100% !important;
+  min-height:54px !important;
+  height:clamp(54px,9vw,100px) !important;
+  object-fit:cover !important;
+  object-position:center 25% !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+@media(max-width:700px){
+  #stage .profile .avatar{flex-basis:54px !important;min-height:54px !important}
+}
+</style>
+
+</body></html>
