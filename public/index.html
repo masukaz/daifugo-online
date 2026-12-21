@@ -955,7 +955,7 @@ function render(){
    if(box){const rank=box.querySelector('.rank');if(rank)rank.textContent=roleByPlace[place];}
   });
  }
- const h=$('hand');h.innerHTML='';
+ const h=$('hand');h.innerHTML='';h.style.setProperty('--hand-card-width',Math.min(14,105/Math.max(1,hands[0].length))+'%');
  hands[0].forEach(c=>{
   const e=document.createElement('div');e.className='mycard'+(c.sel?' sel':'');e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
   e.innerHTML=premiumLocalCard(c);
@@ -3084,6 +3084,47 @@ $('inviteBtn').onclick=()=>{
  #stage .profile.pb{left:16%!important;right:auto!important;bottom:17%!important;width:13%!important;height:26%!important}
  #stage .profile .avatar{left:3px!important;right:3px!important;top:35%!important;bottom:22%!important}
  #stage .profile .rank,#stage .profile .stats,#stage .profile .name,#stage .profile .remain{z-index:5!important}
+}
+</style>
+<style id="readable-card-faces-mobile-v5">
+/* Hand cards are deliberately compact and legible when many cards are fanned. */
+#stage .myhand{
+ left:14%!important;right:auto!important;width:72%!important;
+ bottom:17%!important;height:22%!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+ gap:0!important;overflow:visible!important;z-index:19!important;
+}
+#stage .myhand .mycard{
+ flex:0 0 var(--hand-card-width,8.2%)!important;
+ width:var(--hand-card-width,8.2%)!important;min-width:0!important;max-width:none!important;
+ height:92%!important;min-height:0!important;margin:0 -0.9% 0 0!important;
+ padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+#stage .myhand .mycard:last-child{margin-right:0!important}
+#stage .myhand .mycard .local-card-face{width:100%!important;height:100%!important}
+#stage .myhand .local-card-face:before{inset:2px!important}
+#stage .myhand .local-corner{top:4%!important;left:5%!important;font-size:clamp(8px,1.2vw,12px)!important;line-height:.9!important}
+#stage .myhand .local-corner i{font-size:clamp(7px,1vw,10px)!important}
+#stage .myhand .local-bottom{top:auto!important;left:auto!important;right:5%!important;bottom:4%!important}
+#stage .myhand .local-pip-grid{inset:18% 8%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
+#stage .myhand .local-pip-grid i{font-size:clamp(8px,1.45vw,13px)!important;line-height:1!important}
+#stage .myhand .local-royal{inset:22% 8%!important;gap:0!important;border-width:1px!important;border-radius:10px!important}
+#stage .myhand .local-royal i:first-child{display:none!important}
+#stage .myhand .local-royal i:last-child{font-size:clamp(10px,1.6vw,15px)!important;line-height:1!important}
+#stage .myhand .local-royal b{font-size:clamp(12px,1.9vw,17px)!important;line-height:1!important;letter-spacing:0!important}
+#stage .myhand .local-royal small{display:none!important}
+#stage .myhand .local-royal.ace-mark{font-size:clamp(22px,4vw,36px)!important}
+#stage .myhand .joker .local-royal b{font-size:clamp(7px,1.2vw,11px)!important}
+#stage .myhand .joker .local-royal small{display:none!important}
+#stage .myhand .mycard.sel{transform:translateY(-13%)!important}
+@media(max-width:700px){
+ #stage .myhand{left:13%!important;width:74%!important;bottom:17%!important;height:22%!important}
+ #stage .myhand .mycard{margin-right:-1%!important}
+ #stage .myhand .local-corner{font-size:clamp(8px,1.35vw,11px)!important}
+ #stage .myhand .local-corner i{font-size:clamp(7px,1.1vw,9px)!important}
+ #stage .myhand .local-pip-grid i{font-size:clamp(8px,1.5vw,12px)!important}
+ #stage .myhand .local-royal b{font-size:clamp(11px,1.8vw,15px)!important}
+ #stage .myhand .local-royal i:last-child{font-size:clamp(9px,1.5vw,13px)!important}
 }
 </style>
 </body></html>
