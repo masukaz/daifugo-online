@@ -270,3 +270,15 @@ test('全プレイヤーの選択済みアバターIDを固定名より優先す
  assert.ok(html.includes('avatarSrc(ownAvatar)'));
  for(let i=0;i<5;i++)assert.ok(fs.existsSync(path.join(__dirname,`../public/assets/avatars/avatar-${i}.jpg`)));
 });
+
+test('ジョーカーは短いコーナー表記と専用の中央デザインを使う',()=>{
+ const source=html.slice(html.indexOf("if(c.suit==='J'||c.value===16)"),html.indexOf("if(c.value>=11"));
+ assert.ok(source.includes('jokerCorners'));
+ assert.ok(source.includes('<b>★</b><i>J</i>'));
+ assert.ok(source.includes('WILD CARD'));
+});
+test('相手のカード裏面は赤い幾何学模様と中央紋章で統一する',()=>{
+ assert.ok(html.includes('Ver.101: make the card backs as distinctive as the card faces'));
+ assert.ok(html.includes('repeating-linear-gradient(45deg,#ffffff18'));
+ assert.ok(html.includes("content:'✥'!important"));
+});
