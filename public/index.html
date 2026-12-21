@@ -1991,7 +1991,27 @@ $('inviteBtn').onclick=()=>{
  #stage .controls{bottom:15.5%!important;z-index:30!important}
  #stage #pass{min-height:38px!important;flex-shrink:0!important;font-size:clamp(12px,3vw,16px)!important}
 }
-/* Ver.90: fix real iPhone overflow constraints; reserve distinct seat, hand, action and chat zones. */
+/* Ver.91: give the actual green playing surface more screen area on phones. */
+#stage{aspect-ratio:1170/1280!important;min-height:0!important}
+#stage .playarea{left:25%!important;top:32%!important;width:50%!important;height:37%!important}
+#stage .field{inset:15% 5% 5%!important;gap:5px!important}
+#stage .backstack{width:8%!important;height:9%!important}
+#stage .backstack.bt{left:38%!important;top:11%!important}
+#stage .backstack.bls{left:17%!important;top:34%!important}
+#stage .backstack.brs{right:17%!important;left:auto!important;top:34%!important}
+#stage .myhand{left:29%!important;right:26%!important;bottom:20%!important;width:45%!important;height:18%!important}
+#stage .controls{right:1%!important;bottom:19%!important;width:23%!important;height:29%!important}
+#stage .status{left:27%!important;width:46%!important;bottom:20%!important}
+#stage .profile.pt{top:6%!important;height:19%!important}
+#stage .profile.pl,#stage .profile.pr{top:28%!important;height:21%!important}
+#stage .profile.pb{bottom:20%!important;height:19%!important}
+@media(max-width:700px){
+ #stage{aspect-ratio:1170/1280!important}
+ #stage .playarea{left:25%!important;top:32%!important;width:50%!important;height:37%!important}
+ #stage .myhand{left:29%!important;width:45%!important;bottom:20%!important;height:18%!important}
+ #stage .controls{right:1%!important;bottom:19%!important;width:23%!important;height:29%!important}
+}
+/* Ver.91: fix real iPhone overflow constraints; reserve distinct seat, hand, action and chat zones. */
 #stage{width:100vw!important;max-width:1170px!important;aspect-ratio:1170/1040!important;height:auto!important;overflow:hidden!important;position:relative!important}
 #stage .profile{min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;box-sizing:border-box!important;padding:2px!important;z-index:15!important}
 #stage .profile.pt{left:55%!important;top:7%!important;width:14%!important;height:22%!important}
