@@ -952,7 +952,7 @@ function render(){
    if(box){const rank=box.querySelector('.rank');if(rank)rank.textContent=roleByPlace[place];}
   });
  }
- const h=$('hand');h.innerHTML='';h.style.setProperty('--hand-card-width',Math.min(15,96/Math.max(1,hands[0].length))+'%');
+ const h=$('hand');h.innerHTML='';h.style.setProperty('--hand-card-width','14%');h.style.setProperty('--hand-overlap',Math.max(0,14-100/Math.max(1,hands[0].length))+'%');
  hands[0].forEach(c=>{
   const e=document.createElement('div');e.className='mycard'+(c.sel?' sel':'');e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
   e.innerHTML=premiumLocalCard(c);
@@ -3161,6 +3161,29 @@ html,body{max-width:100%!important;width:100%!important;overflow-x:hidden!import
  #stage .myhand .simple-rank{font-size:clamp(10px,1.9vw,14px)!important}
  #stage .myhand .simple-suit{font-size:clamp(16px,3vw,23px)!important}
  #stage .myhand .simple-bottom{font-size:clamp(8px,1.3vw,10px)!important}
+}
+</style>
+<style id="hand-control-no-overlap-v7">
+@media(max-width:700px){
+ #stage .myhand{
+  left:1%!important;right:auto!important;width:70%!important;
+  bottom:16.5%!important;height:22%!important;
+  display:flex!important;justify-content:flex-start!important;overflow:visible!important;
+  z-index:22!important;pointer-events:auto!important;
+ }
+ #stage .myhand .mycard{
+  flex:0 0 var(--hand-card-width,14%)!important;
+  width:var(--hand-card-width,14%)!important;max-width:none!important;min-width:0!important;
+  margin-right:calc(var(--hand-overlap,6%) * -1)!important;
+  position:relative!important;
+ }
+ #stage .myhand .mycard:last-child{margin-right:0!important}
+ #stage .controls{
+  left:auto!important;right:1%!important;width:28%!important;
+  bottom:16%!important;height:39%!important;
+  z-index:40!important;pointer-events:auto!important;
+ }
+ #stage .controls #pass{position:relative!important;z-index:45!important;pointer-events:auto!important;touch-action:manipulation!important}
 }
 </style>
 </body></html>
