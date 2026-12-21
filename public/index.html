@@ -979,6 +979,17 @@
  #stage .profile.pl,#stage .profile.pr{width:16%!important;height:31%!important}
  #stage .profile.pb{width:16%!important;height:29%!important}
 }
+/* Ver.113: eliminate the last overlap between the top seat and table controls */
+#stage .opts{width:30.5%!important;max-width:30.5%!important;right:1.2%!important;left:auto!important;gap:2px!important}
+#stage .opts:before{flex:0 0 17%!important;font-size:clamp(7px,.95vw,10px)!important}
+#stage .opts>span:not(#cpuLevelWrap),#stage .opts>#localSoundToggle{font-size:clamp(7px,.95vw,10px)!important;padding:1px 2px!important}
+#stage .profile.pt{left:54.5%!important;width:13.5%!important}
+@media(max-width:700px){
+ #stage .opts{width:30.5%!important;max-width:30.5%!important;right:1.2%!important}
+ #stage .opts:before{flex-basis:17%!important;font-size:clamp(6px,1vw,8px)!important}
+ #stage .opts>span:not(#cpuLevelWrap),#stage .opts>#localSoundToggle{font-size:clamp(6px,1.05vw,8px)!important}
+ #stage .profile.pt{left:54.5%!important;width:13.5%!important}
+}
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
