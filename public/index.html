@@ -1240,15 +1240,8 @@ const executeLocalPass=()=>{
  if(turn!==0&&!done)cpuLoop();
  return true;
 };
-localPassButton.onclick=()=>{if(localPassPointerHandled){localPassPointerHandled=false;return}executeLocalPass()};
-localPassButton.addEventListener('pointerdown',e=>{
- if(e.pointerType==='touch'||e.pointerType==='pen'){
-  e.preventDefault();
-  localPassPointerHandled=true;
-  executeLocalPass();
-  setTimeout(()=>{localPassPointerHandled=false},650);
- }
-},{passive:false});
+localPassButton.type='button';
+localPassButton.onclick=e=>{e.preventDefault();executeLocalPass()};
 localPassButton.addEventListener('keydown',e=>{
  if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();executeLocalPass()}
 });
