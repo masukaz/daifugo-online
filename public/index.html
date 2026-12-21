@@ -2849,4 +2849,109 @@ $('inviteBtn').onclick=()=>{
 }
 </style>
 
+
+<style id="reference-table-layout-v2">
+/* Match the supplied Yahoo! Mobage-style reference composition. */
+#stage{
+ width:100%!important;max-width:1170px!important;height:auto!important;
+ aspect-ratio:1170/825!important;min-height:0!important;max-height:none!important;
+ position:relative!important;overflow:hidden!important;box-sizing:border-box!important;
+ border:8px ridge #a47a43!important;
+ background:radial-gradient(ellipse at 50% 48%,#15924e 0%,#087541 58%,#064a2c 100%)!important;
+}
+#stage>.top{top:0!important;left:0!important;width:100%!important;height:5.7%!important;z-index:40!important}
+#stage .opts{top:6%!important;right:1%!important;z-index:39!important}
+#stage .rail,#stage .rosette{z-index:1!important}
+#stage .profile{
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ box-sizing:border-box!important;overflow:hidden!important;min-width:0!important;min-height:0!important;
+ width:13%!important;height:35%!important;padding:3px!important;gap:2px!important;
+ z-index:12!important;background:linear-gradient(90deg,#21150e,#79512e 18%,#3c2416 48%,#9b7041 55%,#24160e)!important;
+ border:4px ridge #c7a15f!important;box-shadow:0 3px 7px #0009!important;
+}
+#stage .profile .rank{flex:0 0 auto!important;font-size:clamp(9px,1.45vw,17px)!important;line-height:1.12!important;padding:3px!important}
+#stage .profile .stats{flex:0 0 auto!important;font-size:clamp(7px,1.05vw,12px)!important;line-height:1.15!important;padding:2px!important}
+#stage .profile .avatar{
+ display:block!important;position:relative!important;flex:1 1 auto!important;
+ width:100%!important;min-width:0!important;min-height:50px!important;height:auto!important;
+ margin:1px 0!important;padding:0!important;overflow:hidden!important;
+ border:3px ridge #d4b36d!important;background:#d7c39e!important;
+}
+#stage .profile .avatar img.avatarPortrait{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+ object-fit:cover!important;object-position:center 25%!important;
+ visibility:visible!important;opacity:1!important;z-index:2!important;
+}
+#stage .profile .name,#stage .profile .remain{
+ display:block!important;flex:0 0 auto!important;font-size:clamp(8px,1.15vw,13px)!important;
+ line-height:1.1!important;padding:3px!important;white-space:nowrap!important;
+}
+#stage .profile.pt{top:6%!important;left:56%!important;right:auto!important;width:12%!important;height:32%!important}
+#stage .profile.pl{top:29%!important;left:2%!important;right:auto!important;width:13%!important;height:38%!important}
+#stage .profile.pr{top:33%!important;right:2%!important;left:auto!important;width:13%!important;height:38%!important}
+#stage .profile.pb{top:auto!important;bottom:16%!important;left:10%!important;right:auto!important;width:13%!important;height:32%!important}
+#stage .backstack{display:flex!important;z-index:4!important;width:10%!important;height:17%!important}
+#stage .backstack .back{width:54%!important;height:90%!important;border:3px solid #f6e8d5!important;border-radius:3px!important;background:repeating-linear-gradient(0deg,#c64e51 0 3px,#fff2e5 3px 7px)!important;box-shadow:0 2px 4px #160d08!important}
+#stage .backstack.bt{top:10%!important;left:36%!important}
+#stage .backstack.bls{top:31%!important;left:18%!important}
+#stage .backstack.brs{top:34%!important;right:18%!important;left:auto!important}
+#stage .playarea{
+ position:absolute!important;left:33%!important;top:32%!important;width:34%!important;height:35%!important;
+ z-index:5!important;border:3px solid rgba(181,231,184,.65)!important;border-radius:24px!important;
+ background:rgba(42,151,83,.22)!important;box-shadow:inset 0 0 0 2px rgba(220,255,215,.13)!important;
+}
+#stage .field{inset:14% 5% 5%!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important}
+#stage .field .card{width:clamp(44px,8vw,92px)!important;height:clamp(68px,12vw,132px)!important}
+#stage .myhand{left:29%!important;bottom:17%!important;width:36%!important;height:24%!important;z-index:16!important;display:flex!important;align-items:flex-end!important;justify-content:center!important}
+#stage .myhand .mycard{width:19%!important;max-width:74px!important;height:90%!important;margin-right:-5%!important}
+#stage .controls{
+ position:absolute!important;right:1.5%!important;bottom:1%!important;left:auto!important;top:auto!important;
+ width:22%!important;height:29%!important;z-index:28!important;padding:3%!important;
+ border:8px ridge #95652f!important;border-radius:50%!important;
+ background:radial-gradient(ellipse at 50% 35%,#d7b66f,#80531f 67%,#332012)!important;
+ box-shadow:0 4px 12px #001b10,inset 0 0 0 3px #e4c17c!important;
+}
+#stage .controls #play,#stage .controls #pass{min-height:25px!important;font-size:clamp(10px,1.35vw,16px)!important}
+#stage .controls .timer{font-size:clamp(9px,1.15vw,13px)!important}
+#stage .controls .autopass{font-size:clamp(7px,.95vw,11px)!important;white-space:nowrap!important}
+#stage .status{display:none!important}
+#stage .chatbar{
+ position:absolute!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:16%!important;
+ z-index:22!important;box-sizing:border-box!important;
+ background:linear-gradient(#754a26,#321d10)!important;border-top:6px ridge #c5a574!important;
+ padding:3px 6px!important;display:flex!important;flex-direction:column!important;gap:2px!important;
+}
+#stage .chathead{flex:0 0 auto!important;font-size:clamp(9px,1.2vw,14px)!important;line-height:1.15!important}
+#stage .chatbody{display:grid!important;grid-template-columns:minmax(0,1fr) 26%!important;gap:5px!important;min-height:0!important;flex:1 1 auto!important}
+#stage .log{min-height:0!important;overflow:auto!important;background:#f3e8d4!important;color:#1d160f!important;padding:4px!important;font-size:clamp(9px,1.15vw,13px)!important}
+#stage .roster{min-height:0!important;display:grid!important;grid-template-columns:1fr 1fr!important;align-content:center!important;background:#f3e8d4!important;color:#1d160f!important;font-size:clamp(8px,1.1vw,13px)!important}
+@media(max-width:700px){
+ #stage{border-width:3px!important;aspect-ratio:1170/825!important}
+ #stage>.top{height:5.8%!important}
+ #stage>.top button{font-size:clamp(7px,1.7vw,12px)!important;border-width:2px!important}
+ #stage .opts{top:6%!important;right:1%!important;gap:3px!important}
+ #stage .opts>span,#stage .opts button{font-size:clamp(7px,1.5vw,11px)!important;padding:3px 5px!important}
+ #stage .profile{padding:2px!important;gap:1px!important;border-width:2px!important}
+ #stage .profile .rank{font-size:clamp(8px,1.8vw,11px)!important;padding:2px!important}
+ #stage .profile .stats{font-size:clamp(6px,1.35vw,9px)!important;padding:1px!important}
+ #stage .profile .avatar{min-height:48px!important;border-width:2px!important}
+ #stage .profile .name,#stage .profile .remain{font-size:clamp(7px,1.5vw,10px)!important;padding:2px!important}
+ #stage .profile.pt{top:6%!important;left:56%!important;width:12%!important;height:32%!important}
+ #stage .profile.pl{top:29%!important;left:2%!important;width:13%!important;height:38%!important}
+ #stage .profile.pr{top:33%!important;right:2%!important;width:13%!important;height:38%!important}
+ #stage .profile.pb{bottom:16%!important;left:10%!important;width:13%!important;height:32%!important}
+ #stage .playarea{left:33%!important;top:32%!important;width:34%!important;height:35%!important}
+ #stage .controls{right:1%!important;bottom:1%!important;width:22%!important;height:29%!important;border-width:4px!important;padding:2%!important}
+ #stage .controls #play,#stage .controls #pass{font-size:clamp(9px,1.8vw,12px)!important;min-height:22px!important}
+ #stage .controls .timer{font-size:clamp(8px,1.5vw,10px)!important}
+ #stage .controls .autopass{font-size:clamp(6px,1.25vw,9px)!important;gap:2px!important}
+ #stage .controls .autopass button{padding:2px 4px!important;min-height:18px!important}
+ #stage .myhand{left:29%!important;bottom:17%!important;width:36%!important;height:23%!important}
+ #stage .chatbar{height:16%!important;padding:2px 4px!important}
+ #stage .chathead{font-size:clamp(8px,1.45vw,10px)!important}
+ #stage .log{font-size:clamp(8px,1.45vw,10px)!important}
+ #stage .roster{font-size:clamp(7px,1.35vw,9px)!important}
+}
+</style>
 </body></html>
