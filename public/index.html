@@ -1944,7 +1944,20 @@ $('inviteBtn').onclick=()=>{
     #onlineGamePanel .actions button:disabled{opacity:.55!important;filter:grayscale(.65)!important}
     #onlineGamePanel .online-footer{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:142px!important;max-height:none!important;overflow:visible!important}
   }
-/* Ver.83: fix the actual local CPU table shown on iPhone. */
+/* Ver.84: keep the local CPU pass control above the chat strip and preserve portrait/card scale. */
+@media(max-width:700px){
+ #stage .controls{right:1.5%!important;bottom:15.5%!important;width:27%!important;height:27%!important;min-height:0!important;padding:2.5%!important;border-width:5px!important;justify-content:space-around!important;gap:2px!important;overflow:visible!important}
+ #stage .controls>button{display:block!important;visibility:visible!important;min-height:30px!important;height:auto!important;padding:5px 3px!important;font-size:clamp(11px,2.8vw,14px)!important;line-height:1.1!important;flex:0 0 auto!important}
+ #stage .controls .timer{display:block!important;min-height:22px!important;padding:3px!important;font-size:clamp(9px,2.3vw,12px)!important}
+ #stage .controls .autopass{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;font-size:clamp(8px,2vw,10px)!important;white-space:nowrap!important}
+ #stage .controls .autopass button{min-height:25px!important;padding:3px 6px!important;font-size:10px!important}
+ #stage .myhand{bottom:15%!important;height:24%!important;left:24%!important;width:43%!important}
+ #stage .mycard{height:90%!important;min-width:42px!important}
+ #stage .profile{z-index:5!important}
+ #stage .profile .avatar img.avatarPortrait{z-index:7!important}
+ #stage .chatbar{z-index:10!important}
+}
+/* Ver.84: fix the actual local CPU table shown on iPhone. */
 #stage .profile .avatar{position:relative!important;display:block!important;min-height:0!important;overflow:hidden!important;background:#d9c7a5!important}
 #stage .profile .avatar img.avatarPortrait{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center 25%!important;z-index:5!important}
 #stage .profile .avatar:after{z-index:6!important;pointer-events:none!important;background:linear-gradient(180deg,transparent 65%,#24170b22)!important}
