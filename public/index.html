@@ -3186,4 +3186,110 @@ html,body{max-width:100%!important;width:100%!important;overflow-x:hidden!import
  #stage .controls #pass{position:relative!important;z-index:45!important;pointer-events:auto!important;touch-action:manipulation!important}
 }
 </style>
+<style id="mobage-reference-layout-final-v8">
+/* One coherent layout matching the supplied 1170x825 Mobage reference. */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+body{padding:0!important}
+#stage{
+ position:relative!important;display:block!important;
+ width:100vw!important;max-width:1170px!important;height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:1170 / 825!important;overflow:hidden!important;box-sizing:border-box!important;
+ border:clamp(3px,0.7vw,8px) ridge #a77d49!important;
+}
+#stage>.top{left:0!important;top:0!important;width:100%!important;height:5.5%!important;display:flex!important;gap:.55%!important;padding:.25% .4%!important;z-index:35!important}
+#stage>.top button{min-width:0!important;font-size:clamp(8px,1.45vw,18px)!important}
+#stage .opts{top:5.8%!important;right:1.2%!important;z-index:36!important;max-width:45%!important}
+#stage .profile{
+ position:absolute!important;display:flex!important;flex-direction:column!important;
+ box-sizing:border-box!important;overflow:hidden!important;padding:2px!important;
+ border:4px ridge #b38a54!important;z-index:18!important;
+}
+#stage .profile.pt{left:56%!important;right:auto!important;top:5.5%!important;width:12.5%!important;height:26%!important}
+#stage .profile.pl{left:2%!important;right:auto!important;top:26%!important;width:13%!important;height:31%!important}
+#stage .profile.pr{right:2%!important;left:auto!important;top:30%!important;width:13%!important;height:31%!important}
+#stage .profile.pb{left:9.5%!important;right:auto!important;top:auto!important;bottom:16%!important;width:13%!important;height:31%!important}
+#stage .profile .rank{position:relative!important;flex:0 0 17%!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:clamp(8px,1.35vw,16px)!important;line-height:1.05!important;padding:1px!important;overflow:hidden!important}
+#stage .profile .stats{position:relative!important;flex:0 0 12%!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:clamp(7px,1.05vw,13px)!important;line-height:1!important;padding:1px!important;overflow:hidden!important}
+#stage .profile .avatar{position:relative!important;flex:1 1 auto!important;min-height:0!important;width:auto!important;height:auto!important;margin:2px 3px!important;display:block!important;overflow:hidden!important}
+#stage .profile .avatar img.avatarPortrait{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center 25%!important}
+#stage .profile .avatar:after{display:none!important}
+#stage .profile .name{position:relative!important;flex:0 0 10%!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:clamp(8px,1.15vw,14px)!important;line-height:1!important;white-space:nowrap!important;overflow:hidden!important}
+#stage .profile .remain{position:relative!important;flex:0 0 10%!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:clamp(7px,1vw,12px)!important;line-height:1!important;white-space:nowrap!important;overflow:hidden!important}
+#stage .backstack{position:absolute!important;width:16%!important;height:17%!important;z-index:5!important;pointer-events:none!important}
+#stage .backstack.bt{left:35%!important;right:auto!important;top:8%!important}
+#stage .backstack.bls{left:17%!important;right:auto!important;top:28%!important}
+#stage .backstack.brs{right:17%!important;left:auto!important;top:30%!important}
+#stage .playarea{position:absolute!important;left:33%!important;top:33%!important;width:34%!important;height:31%!important;z-index:4!important;border-radius:22px!important}
+#stage .field{position:absolute!important;inset:13% 5% 5%!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:2%!important}
+#stage .field .card{flex:0 1 13%!important;width:13%!important;height:70%!important;min-width:0!important}
+#stage .myhand{
+ position:absolute!important;left:26%!important;right:auto!important;width:47%!important;
+ bottom:16%!important;height:20%!important;z-index:22!important;
+ display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;
+ gap:0!important;overflow:visible!important;pointer-events:auto!important;
+}
+#stage .myhand .mycard{
+ position:relative!important;flex:0 0 var(--hand-card-width,14%)!important;
+ width:var(--hand-card-width,14%)!important;min-width:0!important;max-width:none!important;
+ height:94%!important;margin:0 calc(var(--hand-overlap,6%) * -1) 0 0!important;
+ padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+#stage .myhand .mycard:last-child{margin-right:0!important}
+#stage .local-card-face.simple-card{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:100%!important;overflow:hidden!important;border-radius:4px!important;
+ background:#fffdf7!important;color:#151515!important;font-family:Arial,Helvetica,sans-serif!important;
+}
+#stage .local-card-face.simple-card:before{content:"";position:absolute;inset:3px;border:1px solid #cdbd9d;border-radius:3px;pointer-events:none}
+#stage .local-card-face.simple-card.red{color:#c51f35!important}
+#stage .local-card-face.simple-card.black{color:#151515!important}
+#stage .simple-rank{position:absolute!important;top:5%!important;left:8%!important;font-size:clamp(12px,2vw,23px)!important;line-height:1!important;font-weight:800!important}
+#stage .simple-suit{font-size:clamp(22px,4vw,44px)!important;line-height:1!important;font-weight:600!important}
+#stage .simple-bottom{position:absolute!important;right:7%!important;bottom:4%!important;display:flex!important;flex-direction:column!important;align-items:center!important;font-size:clamp(9px,1.45vw,16px)!important;line-height:.9!important;transform:rotate(180deg)!important}
+#stage .simple-bottom i{font-style:normal!important;font-size:.9em!important}
+#stage .myhand .simple-rank{font-size:clamp(10px,1.65vw,17px)!important}
+#stage .myhand .simple-suit{font-size:clamp(16px,2.7vw,29px)!important}
+#stage .myhand .simple-bottom{font-size:clamp(8px,1.15vw,12px)!important}
+#stage .myhand .mycard.sel{transform:translateY(-13%)!important;z-index:3!important}
+#stage .controls{
+ position:absolute!important;left:auto!important;right:1%!important;bottom:1%!important;
+ width:22.5%!important;height:30%!important;z-index:42!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-around!important;
+ pointer-events:auto!important;isolation:isolate!important;
+}
+#stage .controls button{position:relative!important;z-index:43!important;width:100%!important;min-height:26px!important;pointer-events:auto!important;touch-action:manipulation!important}
+#stage .controls #pass{display:flex!important;align-items:center!important;justify-content:center!important;min-height:32px!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;z-index:44!important}
+#stage .status{display:none!important}
+#stage .chatbar{left:0!important;right:0!important;bottom:0!important;height:16%!important;z-index:30!important}
+#stage #handTools{display:none!important}
+#chatrow{width:100%!important;max-width:1170px!important;margin:5px auto!important;box-sizing:border-box!important}
+#recordPanel{width:100%!important;max-width:1170px!important;margin:8px auto!important;box-sizing:border-box!important}
+@media(max-width:700px){
+ #stage{width:100vw!important;aspect-ratio:1170 / 825!important;border-width:3px!important}
+ #stage>.top{height:5.5%!important}
+ #stage>.top button{font-size:clamp(7px,1.8vw,12px)!important;border-width:2px!important}
+ #stage .opts{top:5.8%!important;right:1%!important}
+ #stage .profile{border-width:2px!important;padding:1px!important}
+ #stage .profile.pt{left:56%!important;top:5.5%!important;width:12.5%!important;height:26%!important}
+ #stage .profile.pl{left:2%!important;top:26%!important;width:13%!important;height:31%!important}
+ #stage .profile.pr{right:2%!important;top:30%!important;width:13%!important;height:31%!important}
+ #stage .profile.pb{left:9.5%!important;bottom:16%!important;width:13%!important;height:31%!important}
+ #stage .profile .rank{font-size:clamp(7px,1.55vw,11px)!important}
+ #stage .profile .stats{font-size:clamp(6px,1.25vw,9px)!important}
+ #stage .profile .name{font-size:clamp(7px,1.35vw,10px)!important}
+ #stage .profile .remain{font-size:clamp(6px,1.15vw,9px)!important}
+ #stage .backstack{width:16%!important;height:17%!important}
+ #stage .playarea{left:33%!important;top:33%!important;width:34%!important;height:31%!important;border-radius:14px!important}
+ #stage .myhand{left:26%!important;width:47%!important;bottom:16%!important;height:20%!important}
+ #stage .myhand .simple-rank{font-size:clamp(9px,1.8vw,13px)!important}
+ #stage .myhand .simple-suit{font-size:clamp(15px,2.7vw,20px)!important}
+ #stage .myhand .simple-bottom{font-size:clamp(7px,1.15vw,9px)!important}
+ #stage .controls{right:1%!important;bottom:1%!important;width:22.5%!important;height:30%!important;padding:2%!important;border-width:4px!important}
+ #stage .controls button{font-size:clamp(8px,1.55vw,12px)!important;padding:3%!important;min-height:23px!important}
+ #stage .controls #pass{min-height:26px!important}
+ #stage .chatbar{height:16%!important}
+ #stage .chathead{font-size:clamp(7px,1.25vw,9px)!important}
+ #stage .log,#stage .roster{font-size:clamp(7px,1.2vw,9px)!important}
+}
+</style>
 </body></html>
