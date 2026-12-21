@@ -703,6 +703,36 @@
  #onlineGamePanel .seat.right .opponent-cardbacks{left:-38px!important}
 }
 
+
+/* Ver.99: repair mobile portrait visibility and standard playing-card faces */
+#onlineGamePanel .seat{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;overflow:visible!important;min-width:0!important;box-sizing:border-box!important}
+#onlineGamePanel .seat img{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;inset:auto!important;flex:0 0 auto!important;width:min(100%,92px)!important;height:clamp(58px,10vh,94px)!important;min-width:0!important;min-height:0!important;max-width:100%!important;object-fit:cover!important;object-position:center 25%!important;margin:3px auto!important;border:2px ridge #e0bd78!important;border-radius:3px!important;background:#e7d5b5!important}
+#onlineGamePanel .seat .rank-ribbon,#onlineGamePanel .seat .seat-rank,#onlineGamePanel .seat b,#onlineGamePanel .seat>span{display:block!important;position:relative!important;flex:0 0 auto!important;width:100%!important;text-align:center!important;overflow:visible!important;white-space:normal!important}
+#onlineGamePanel .card-face{display:grid!important;grid-template-columns:22% 1fr!important;grid-template-rows:1fr 1fr 1fr!important;position:relative!important;width:100%!important;height:100%!important;padding:5px!important;box-sizing:border-box!important;font-family:Georgia,'Times New Roman',serif!important;line-height:.9!important}
+#onlineGamePanel .card-face .corner{grid-column:1!important;grid-row:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;line-height:.9!important}
+#onlineGamePanel .card-face .corner b{font-size:clamp(13px,1.7vw,21px)!important;font-weight:900!important}
+#onlineGamePanel .card-face .corner i{font-size:clamp(12px,1.5vw,18px)!important;font-style:normal!important}
+#onlineGamePanel .card-face .corner.bottom{grid-column:2!important;grid-row:3!important;justify-self:end!important;transform:rotate(180deg)!important}
+#onlineGamePanel .card-face .pip{grid-column:1 / span 2!important;grid-row:1 / span 3!important;display:flex!important;align-items:center!important;justify-content:center!important;align-self:stretch!important;justify-self:stretch!important;line-height:1!important}
+#onlineGamePanel .card-face .pip i{font-family:Georgia,'Times New Roman',serif!important;font-style:normal!important;font-size:clamp(29px,4.2vw,48px)!important;line-height:1!important}
+#onlineGamePanel .card-face .pip b{display:none!important}
+#onlineGamePanel .card-face.red{color:#b51e35!important}
+@media(max-width:700px){
+ #onlineGamePanel .tablegrid{grid-template-columns:minmax(82px,22%) minmax(0,1fr) minmax(82px,22%)!important;grid-template-rows:minmax(100px,26%) minmax(0,1fr) minmax(100px,26%)!important;grid-template-areas:". top ." "left center right" "bottom . ."!important;overflow:visible!important}
+ #onlineGamePanel .seat{width:100%!important;max-width:none!important;min-width:0!important;padding:3px!important;z-index:5!important}
+ #onlineGamePanel .seat img{width:min(100%,68px)!important;height:clamp(42px,7vh,60px)!important;min-height:0!important}
+ #onlineGamePanel .seat .rank-ribbon{font-size:clamp(9px,2.4vw,12px)!important;line-height:1.1!important}
+ #onlineGamePanel .seat .seat-rank{font-size:clamp(7px,1.8vw,9px)!important;line-height:1.1!important}
+ #onlineGamePanel .seat b{font-size:clamp(9px,2.2vw,12px)!important;line-height:1.1!important}
+ #onlineGamePanel .seat>span{font-size:clamp(8px,1.9vw,10px)!important}
+ #onlineGamePanel .seat.top{grid-area:top!important;justify-self:center!important;align-self:start!important;width:min(100%,116px)!important}
+ #onlineGamePanel .seat.left{grid-area:left!important;justify-self:start!important;align-self:center!important}
+ #onlineGamePanel .seat.right{grid-area:right!important;justify-self:end!important;align-self:center!important}
+ #onlineGamePanel .seat.bottom{grid-area:bottom!important;justify-self:start!important;align-self:end!important;width:min(100%,116px)!important}
+ #onlineGamePanel .centerfelt{grid-area:center!important;z-index:1!important;min-width:0!important}
+ #onlineGamePanel .card-face .pip i{font-size:clamp(25px,7vw,40px)!important}
+}
+
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
@@ -1406,7 +1436,7 @@ $('inviteBtn').onclick=()=>{
   previousFieldSignature=fieldSignature;
   onlineGame=g;chosenOnline.clear();gamePanel.style.display='block';
   const suit={S:'♠',H:'♥',D:'♦',C:'♣',J:'🃏'},rank=v=>v===1?'A':v===11?'J':v===12?'Q':v===13?'K':v===16?'JOKER':v;
-  const cardFace=c=>{const red=['H','D'].includes(c.suit),symbol=suit[c.suit],r=rank(c.value);return `<span class="card-face ${red?'red':''}"><span class="corner"><b>${r}</b><i>${symbol}</i></span><span class="pip"><i>${symbol}</i><b>${r}</b></span><span class="corner bottom"><b>${r}</b><i>${symbol}</i></span></span>`};
+  const cardFace=c=>{const red=['H','D'].includes(c.suit),symbol=suit[c.suit],r=rank(c.value);return `<span class="card-face ${red?'red':''}"><span class="corner"><b>${r}</b><i>${symbol}</i></span><span class="pip"><i>${symbol}</i></span><span class="corner bottom"><b>${r}</b><i>${symbol}</i></span></span>`};
   const me=g.players.find(p=>p.id===g.selfId),others=g.players.filter(p=>p.id!==g.selfId);
   const positions={0:'bottom',1:'right',2:'top',3:'left'};
   const portraits={bottom:'/assets/masukazu.jpeg',left:'/assets/kiba.jpeg',top:'/assets/beat.jpeg',right:'/assets/yuumi.jpeg'};const namedPortraits={'ますかず':'/assets/masukazu.jpeg','牙':'/assets/kiba.jpeg','ビート':'/assets/beat.jpeg','ゆうみ':'/assets/yuumi.jpeg'};const avatarSrc=id=>'/assets/avatars/avatar-'+(Number.isInteger(id)&&id>=0&&id<=4?id:0)+'.jpg';const portraitFor=(p,place)=>namedPortraits[String(p?.name||'').trim()]||portraits[place]||avatarSrc(p?.avatarId);const ownAvatar=Number.isInteger(savedProfile().selected)?savedProfile().selected:0;
