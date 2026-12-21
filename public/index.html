@@ -767,6 +767,32 @@
  #stage .chathead,#stage .log,#stage .roster{font-size:clamp(6px,.95vw,9px)!important}
 }
 
+/* Ver.107: keep table controls horizontal and clear of the top avatar */
+#stage .opts{
+ position:absolute!important;left:auto!important;right:1.4%!important;top:6.1%!important;
+ width:27%!important;max-width:27%!important;height:6.5%!important;
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:center!important;justify-items:stretch!important;gap:3px!important;
+ white-space:nowrap!important;writing-mode:horizontal-tb!important;z-index:45!important;
+ overflow:visible!important;
+}
+#stage .opts>span:first-child{display:none!important}
+#stage .opts>span:nth-of-type(1),
+#stage .opts #localSoundToggle,
+#stage .opts>span:nth-of-type(2){
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;width:100%!important;height:72%!important;box-sizing:border-box!important;
+ padding:2px 3px!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;
+ font-size:clamp(6px,.82vw,10px)!important;line-height:1!important;
+ border:2px ridge #a98650!important;border-radius:3px!important;
+ background:linear-gradient(#fff0d0,#c5a777)!important;color:#342316!important;
+}
+#stage .opts #cpuLevelWrap{display:none!important}
+#stage .opts>span:last-child{display:flex!important}
+@media(max-width:700px){
+ #stage .opts{left:auto!important;right:1.4%!important;top:6.2%!important;width:27%!important;max-width:27%!important;height:6.3%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px!important}
+ #stage .opts>span:nth-of-type(1),#stage .opts #localSoundToggle,#stage .opts>span:nth-of-type(2){font-size:clamp(6px,1.05vw,8px)!important;padding:1px!important;border-width:1px!important}
+}
 /* Ver.106: ornate, legible playing cards on the local CPU table */
 #stage .mycard,#stage .card{padding:1.2%!important;overflow:hidden!important;border-radius:6px!important;background:linear-gradient(145deg,#fff 0%,#fffdf7 72%,#e8dfce 100%)!important}
 #stage .local-card-face{position:relative!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;color:#171717!important;background:linear-gradient(145deg,#fffefa,#f7f0e4)!important;border-radius:3px!important;box-shadow:inset 0 0 0 1px #d7c9ae!important;font-family:Georgia,'Times New Roman',serif!important}
