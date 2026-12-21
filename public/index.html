@@ -2954,4 +2954,32 @@ $('inviteBtn').onclick=()=>{
  #stage .roster{font-size:clamp(7px,1.35vw,9px)!important}
 }
 </style>
+<style id="local-table-avatar-final">
+/* Absolute portrait slot: prevent flex sizing from collapsing the avatar to a few pixels. */
+#stage .profile{position:absolute!important;display:block!important;overflow:hidden!important;box-sizing:border-box!important;padding:2px!important}
+#stage .profile .rank{position:absolute!important;left:2px!important;right:2px!important;top:2px!important;height:22%!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+#stage .profile .stats{position:absolute!important;left:2px!important;right:2px!important;top:24%!important;height:14%!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+#stage .profile .avatar{position:absolute!important;left:4px!important;right:4px!important;top:40%!important;bottom:23%!important;display:block!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;flex:none!important;margin:0!important;padding:0!important;overflow:hidden!important;border:3px ridge #d9b56d!important;background:#1a130d!important;z-index:3!important}
+#stage .profile .avatar img.avatarPortrait{position:absolute!important;display:block!important;visibility:visible!important;opacity:1!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center 25%!important;z-index:4!important}
+#stage .profile .avatar:after{display:none!important}
+#stage .profile .name{position:absolute!important;left:2px!important;right:2px!important;bottom:12%!important;height:9%!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;white-space:nowrap!important}
+#stage .profile .remain{position:absolute!important;left:2px!important;right:2px!important;bottom:1px!important;height:10%!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;white-space:nowrap!important}
+#stage .profile.pt{left:56%!important;right:auto!important;top:6%!important;width:13%!important;height:33%!important}
+#stage .profile.pl{left:2%!important;right:auto!important;top:29%!important;width:13%!important;height:39%!important}
+#stage .profile.pr{left:auto!important;right:2%!important;top:29%!important;width:13%!important;height:39%!important}
+#stage .profile.pb{left:9%!important;right:auto!important;top:auto!important;bottom:16%!important;width:13%!important;height:33%!important}
+#stage .controls{position:absolute!important;left:auto!important;right:1.5%!important;top:auto!important;bottom:1%!important;width:22%!important;height:29%!important;z-index:30!important}
+#stage .controls #play,#stage .controls #pass{display:block!important;width:100%!important}
+@media(max-width:700px){
+ #stage .profile.pt{left:56%!important;top:6%!important;width:13%!important;height:33%!important}
+ #stage .profile.pl{left:2%!important;top:29%!important;width:13%!important;height:39%!important}
+ #stage .profile.pr{right:2%!important;top:29%!important;width:13%!important;height:39%!important}
+ #stage .profile.pb{left:9%!important;bottom:16%!important;width:13%!important;height:33%!important}
+ #stage .profile .rank{font-size:clamp(8px,1.65vw,11px)!important;line-height:1!important}
+ #stage .profile .stats{font-size:clamp(6px,1.35vw,9px)!important;line-height:1!important}
+ #stage .profile .name,#stage .profile .remain{font-size:clamp(7px,1.45vw,10px)!important;line-height:1!important}
+ #stage .controls{right:1.5%!important;bottom:1%!important;width:22%!important;height:29%!important;padding:2%!important}
+ #stage .controls button{font-size:clamp(8px,1.7vw,12px)!important;padding:3px!important}
+}
+</style>
 </body></html>
