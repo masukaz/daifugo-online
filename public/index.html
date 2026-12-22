@@ -1039,6 +1039,28 @@
  #stage .mycard .local-pip{font-size:clamp(18px,3.7vw,27px)!important;line-height:1!important}
  #stage .mycard .local-ornate{font-size:10px!important}
 }
+
+/* Ver.116: court-card artwork and high-contrast traditional card finish */
+#stage .mycard,#stage .card{background:linear-gradient(135deg,#fff 0%,#fffdf5 48%,#e8dcc6 100%)!important;border:2px solid #fff8e8!important;box-shadow:0 3px 8px #00180f99,inset 0 0 0 1px #b99b68,inset 0 0 0 3px #fff!important}
+#stage .local-card-face{background:linear-gradient(135deg,#fffefa,#f4ead7)!important}
+#stage .local-pip-grid{inset:17% 10% 13%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
+#stage .local-pip{font-family:"Times New Roman",serif!important;font-size:clamp(15px,2.7vw,31px)!important;font-weight:900!important;text-shadow:none!important}
+#stage .local-corner{font-family:Georgia,serif!important;font-weight:900!important;text-shadow:0 1px #fff!important}
+#stage .court-art{position:absolute!important;inset:17% 12% 12%!important;display:flex!important;align-items:center!important;justify-content:center!important;border:2px double #ad8749!important;border-radius:4px!important;background:linear-gradient(135deg,#fff5dc,#ead7ad)!important;overflow:hidden!important}
+#stage .court-portrait{width:100%!important;height:100%!important;display:block!important}
+#stage .court-suit{position:absolute!important;right:2%!important;bottom:1%!important;font-size:clamp(10px,1.6vw,18px)!important;font-weight:900!important;text-shadow:0 1px #fff!important}
+#stage .joker-art{flex-direction:column!important;gap:3px!important;color:#6d3c23!important;font-family:Georgia,serif!important}
+#stage .joker-art b{font-size:clamp(25px,4vw,45px)!important;color:#a57a32!important}
+#stage .joker-art strong{font-size:clamp(8px,1.1vw,13px)!important;letter-spacing:.12em!important}
+#stage .joker-art small{font-size:clamp(6px,.8vw,10px)!important}
+@media(max-width:700px){
+ #stage .mycard{flex-basis:45px!important;width:45px!important;min-width:45px!important;max-width:45px!important;height:90%!important;margin-right:-7px!important;padding:2px!important}
+ #stage .local-corner{font-size:14px!important;line-height:.95!important}
+ #stage .local-corner i{font-size:12px!important}
+ #stage .local-pip{font-size:clamp(18px,4vw,26px)!important}
+ #stage .court-art{inset:18% 10% 12%!important}
+ #stage .profile .avatar img.avatarPortrait{object-fit:cover!important;object-position:center 22%!important}
+}
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
@@ -1247,8 +1269,31 @@ function premiumLocalCard(c){
  const rank=v===11?'J':v===12?'Q':v===13?'K':v===14?'A':v===16?'JOKER':String(c.n);
  const suit=c.s,color=red?'red':'black';
  const corner=`<span class="local-corner"><b>${rank}</b><i>${suit}</i></span><span class="local-corner local-corner-bottom"><b>${rank}</b><i>${suit}</i></span>`;
- if(v===16)return `<span class="local-card-face premium-face joker-face">${corner}<span class="local-ornate"><b>★</b><strong>JOKER</strong><small>WILD CARD</small></span></span>`;
- if(v>=11&&v<=13)return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-ornate"><b>${v===13?'♛':v===12?'♕':'⚔'}</b><i>${suit}</i><strong>${v===13?'KING':v===12?'QUEEN':'JACK'}</strong></span></span>`;
+ if(v===16)return `<span class="local-card-face premium-face joker-face">${corner}<span class="court-art joker-art"><b>✦</b><strong>JOKER</strong><small>WILD CARD</small><i>${suit}</i></span></span>`;
+ if(v>=11&&v<=13){
+  const label=v===13?'KING':v===12?'QUEEN':'JACK';
+  const crown=v===13?'♛':v===12?'♕':'♜';
+  const face=`<svg class="court-portrait" viewBox="0 0 100 150" role="img" aria-label="${label}">
+   <defs><linearGradient id="courtGold" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".5" stop-color="#bd8a36"/><stop offset="1" stop-color="#fff0b5"/></linearGradient></defs>
+   <rect x="3" y="3" width="94" height="144" rx="7" fill="#f7ecd0" stroke="#9b7134" stroke-width="3"/>
+   <path d="M8 8H92V72H8Z" fill="${red?'#a51e32':'#182c46'}" opacity=".12"/>
+   <path d="M8 76H92V142H8Z" fill="${red?'#a51e32':'#182c46'}" opacity=".10"/>
+   <path d="M15 12L50 22 85 12 78 60 50 72 22 60Z" fill="url(#courtGold)" stroke="#805523" stroke-width="2"/>
+   <path d="M26 48Q20 25 50 25Q80 25 74 48L68 66H32Z" fill="${red?'#a51e32':'#203451'}" stroke="#50331e" stroke-width="2"/>
+   <ellipse cx="50" cy="52" rx="19" ry="24" fill="#f0c99b" stroke="#67472e" stroke-width="2"/>
+   <path d="M31 45Q27 22 50 20Q73 22 69 45L62 37 54 41 42 36Z" fill="#38241d" stroke="#241b18" stroke-width="2"/>
+   <path d="M38 51h8m8 0h8" stroke="#39251e" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="42" cy="51" r="2" fill="#211a17"/><circle cx="58" cy="51" r="2" fill="#211a17"/>
+   <path d="M44 64Q50 68 56 64" fill="none" stroke="#8b3f35" stroke-width="2"/>
+   <path d="M20 86L50 73 80 86 88 137H12Z" fill="${red?'#b32138':'#263d5a'}" stroke="#75502d" stroke-width="3"/>
+   <path d="M50 78L40 105 50 132 60 105Z" fill="#fff0ce" stroke="#9b7134" stroke-width="2"/>
+   <path d="M20 91L36 101M80 91L64 101" stroke="url(#courtGold)" stroke-width="5"/>
+   <text x="50" y="119" text-anchor="middle" font-size="19" fill="#f7d78d">${crown}</text>
+   <path d="M9 73H91" stroke="#9b7134" stroke-width="2"/>
+   <text x="50" y="141" text-anchor="middle" font-size="8" font-weight="bold" fill="#5a3c22">${label}</text>
+  </svg>`;
+  return `<span class="local-card-face premium-face ${color}">${corner}<span class="court-art">${face}<span class="court-suit">${suit}</span></span></span>`;
+ }
  if(v===14)return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-ace">${suit}</span></span>`;
  const positions={2:[8],3:[3,8,13],4:[1,3,13,15],5:[1,3,8,13,15],6:[1,3,6,10,13,15],7:[1,3,6,8,10,13,15],8:[1,3,6,7,9,10,13,15],9:[1,3,5,7,8,9,11,13,15],10:[1,3,5,7,9,11,13,15,2,14]};
  const pips=(positions[v]||[8]).map(n=>{const row=Math.ceil(n/3),col=(n-1)%3+1;return `<i class="local-pip ${row>=4?'flip':''}" style="grid-column:${col};grid-row:${row}">${suit}</i>`}).join('');
