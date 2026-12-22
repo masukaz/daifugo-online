@@ -3412,6 +3412,63 @@ $('inviteBtn').onclick=()=>{
     #onlineGamePanel .court-card-art{inset:15% 8% 10%!important;width:84%!important;height:75%!important}
     #onlineGamePanel .card-face .pip-symbol{font-size:clamp(12px,3vw,17px)!important}
   }
+
+  /* Final reference-fit pass: override the older narrow-screen rules above. */
+  @media(max-width:700px){
+    #onlineGamePanel .tablegrid{
+      grid-template-columns:minmax(76px,17%) minmax(0,1fr) minmax(76px,17%)!important;
+      grid-template-rows:minmax(112px,25%) minmax(0,1fr) minmax(112px,25%)!important;
+      gap:4px!important;padding:4px 1.2%!important;
+    }
+    #onlineGamePanel .seat{
+      width:100%!important;max-width:174px!important;max-height:none!important;
+      padding:3px!important;border-width:4px!important;overflow:visible!important;
+    }
+    #onlineGamePanel .seat img{
+      width:calc(100% - 4px)!important;height:clamp(68px,13vh,94px)!important;
+      min-height:68px!important;max-height:none!important;object-fit:contain!important;
+      margin:2px auto!important;border-width:3px!important;
+    }
+    #onlineGamePanel .seat.top img{height:clamp(62px,11vh,84px)!important}
+    #onlineGamePanel .seat-rank{font-size:clamp(8px,1.2vw,11px)!important}
+    #onlineGamePanel .seat b{font-size:clamp(10px,1.5vw,13px)!important}
+    #onlineGamePanel .seat span{font-size:clamp(9px,1.3vw,11px)!important}
+    #onlineGamePanel #onlineOwnHand{
+      width:calc(100% - 132px)!important;max-width:calc(100% - 132px)!important;
+      padding:10px 4px 3px!important;gap:0!important;
+    }
+    #onlineGamePanel #onlineOwnHand .playingcard{
+      flex:0 0 clamp(34px,8.5vw,44px)!important;
+      width:clamp(34px,8.5vw,44px)!important;
+      height:clamp(50px,10vh,68px)!important;margin-left:-9px!important;
+    }
+    #onlineGamePanel #onlineOwnHand .playingcard:first-child{margin-left:0!important}
+    #onlineGamePanel .actions{
+      right:1%!important;bottom:17.8%!important;top:auto!important;left:auto!important;
+      width:clamp(124px,33vw,154px)!important;
+      min-height:clamp(98px,17vh,124px)!important;
+      padding:25px 6px 6px!important;border-width:5px!important;gap:3px!important;
+    }
+    #onlineGamePanel .actions:before{font-size:clamp(10px,2.7vw,13px)!important;top:4px!important}
+    #onlineGamePanel .actions #onlinePlayBtn:after{font-size:clamp(10px,2.5vw,12px)!important}
+    #onlineGamePanel .actions button{font-size:clamp(9px,2.3vw,11px)!important;padding:4px!important}
+    #onlineGamePanel .online-footer{grid-template-columns:minmax(0,1fr) minmax(104px,28%)!important}
+    #onlineGamePanel .online-footer .chatlog{height:clamp(48px,10vh,72px)!important}
+    #onlineGamePanel .rankbox{font-size:clamp(9px,2.3vw,12px)!important}
+    #onlineGamePanel .card-face .pip-symbol{font-size:clamp(12px,3vw,18px)!important}
+    #onlineGamePanel .court-card-art{inset:14% 9% 10%!important;width:82%!important;height:76%!important}
+  }
+  @media(max-width:700px) and (orientation:landscape){
+    #onlineGamePanel .tablegrid{
+      grid-template-columns:minmax(92px,15%) minmax(0,1fr) minmax(92px,15%)!important;
+      grid-template-rows:minmax(94px,22%) minmax(0,1fr) minmax(94px,22%)!important;
+    }
+    #onlineGamePanel .seat img{height:clamp(56px,19vh,82px)!important;min-height:56px!important}
+    #onlineGamePanel .seat.top img{height:clamp(52px,17vh,72px)!important}
+    #onlineGamePanel .actions{bottom:16.5%!important;width:clamp(118px,25vw,142px)!important;min-height:clamp(86px,27vh,108px)!important}
+    #onlineGamePanel #onlineOwnHand .playingcard{height:clamp(42px,16vh,58px)!important}
+    #onlineGamePanel .online-footer .chatlog{height:clamp(40px,12vh,56px)!important}
+  }
 </style><div class="board"><div class="topline" aria-label="ゲームメニュー">
   <button id="onlineGameStartBtn" type="button" disabled aria-label="ゲーム開始・対局中">ゲーム開始</button>
   <button id="onlineGameLobbyBtn" type="button">ロビーに戻る</button>
