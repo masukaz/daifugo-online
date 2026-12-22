@@ -14,7 +14,7 @@ fs.mkdirSync(out, { recursive: true });
     for (const viewport of [{width:390,height:844,name:'iphone-390x844'},{width:430,height:932,name:'iphone-430x932'}]) {
       const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       const errors = [];
-      page.on('pageerror', e => errors.push(e.message));
+      page.on('pageerror', e => errors.push(e.stack || e.message));
       await page.goto(base, { waitUntil: 'networkidle', timeout: 30000 });
       await page.screenshot({ path: path.join(out, engine+'-'+viewport.name+'-lobby.png'), fullPage: true });
       await page.locator('#start').click();
