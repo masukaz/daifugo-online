@@ -1370,6 +1370,8 @@ function clearField(leader){
  log('*** 場が流れました。'+names[leader]+' から再開します。');render();status();
 }
 function start(){
+ // The server connection box belongs to the lobby, not over the live CPU game board.
+ const connectionPanel=$('onlineConnectPanel');if(connectionPanel)connectionPanel.style.display='none';
  stopCpuLoop();stopTurnClock();
  const d=shuffle(deck());
  // 54枚を全員に配り切る（14/14/13/13枚）
@@ -1677,8 +1679,8 @@ function renderRooms(){
   card.append(title,meta,rule,host,btn);list.appendChild(card);
  });
 }
-$('openLobby').onclick=()=>{$('lobbyOverlay').style.display='block';renderRooms()};
-$('closeLobby').onclick=()=>{$('lobbyOverlay').style.display='none'};
+$('openLobby').onclick=()=>{$('lobbyOverlay').style.display='block';const panel=$('onlineConnectPanel');if(panel)panel.style.display='block';renderRooms()};
+$('closeLobby').onclick=()=>{$('lobbyOverlay').style.display='none';const panel=$('onlineConnectPanel');if(panel&&started)panel.style.display='none'};
 $('newRoom').onclick=()=>{$('roomForm').style.display='block';$('roomName').focus()};
 $('cancelRoom').onclick=()=>{$('roomForm').style.display='none'};
 $('createRoom').onclick=()=>{
