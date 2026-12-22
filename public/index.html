@@ -3693,4 +3693,44 @@ $('inviteBtn').onclick=()=>{
  #stage .myhand .mycard:active{filter:brightness(1.08)}
 }
 </style>
+
+<style>
+/* Ver.120: two-row, non-overlapping 14-card hand for touch play. */
+@media(max-width:700px){
+ #stage .myhand{
+  left:1%!important;right:25%!important;width:74%!important;
+  bottom:16.8%!important;height:23%!important;
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  gap:3px!important;padding:2px!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+  z-index:7!important;touch-action:manipulation!important;
+ }
+ #stage .myhand .mycard{
+  display:block!important;position:relative!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:100%!important;min-height:0!important;flex:none!important;
+  margin:0!important;padding:2px!important;overflow:hidden!important;
+  border:2px solid #fff4d9!important;border-radius:5px!important;
+  background:linear-gradient(145deg,#fff 0%,#fffdf5 55%,#e8dcc6 100%)!important;
+  box-sizing:border-box!important;cursor:pointer!important;
+  pointer-events:auto!important;touch-action:manipulation!important;
+ }
+ #stage .myhand .mycard.sel{
+  z-index:30!important;transform:translateY(-5px)!important;
+  outline:2px solid #e4bb59!important;box-shadow:0 0 0 2px #6b4b20!important;
+ }
+ #stage .myhand .local-card-face,#stage .myhand .court-card-img{width:100%!important;height:100%!important}
+ #stage .myhand .local-corner{font-size:clamp(9px,2.5vw,12px)!important;line-height:.95!important;left:3%!important;top:2%!important}
+ #stage .myhand .local-corner i{font-size:clamp(9px,2.4vw,12px)!important;font-style:normal!important}
+ #stage .myhand .local-corner-bottom{left:auto!important;right:3%!important;top:auto!important;bottom:2%!important}
+ #stage .myhand .local-pip-grid{inset:18% 4% 15%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
+ #stage .myhand .local-pip{font-family:Arial,sans-serif!important;font-size:clamp(12px,3.8vw,17px)!important;font-weight:900!important;line-height:1!important;text-shadow:none!important}
+ #stage .myhand .local-ace{font-size:clamp(22px,6vw,32px)!important}
+ #stage .myhand .court-card-img{object-fit:fill!important}
+ #stage .controls{right:1%!important;bottom:39%!important;width:23%!important;height:25%!important;z-index:5!important}
+ #stage .status{left:3%!important;width:70%!important;bottom:40%!important;z-index:6!important}
+ #stage .chatbar{z-index:8!important}
+}
+</style>
 </body></html>
