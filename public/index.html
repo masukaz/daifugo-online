@@ -3678,23 +3678,23 @@ $('inviteBtn').onclick=()=>{
  #stage .profile .name,#stage .profile .remain{font-size:clamp(8px,1.7vw,11px)!important;flex:0 0 9%!important;min-height:0!important;padding:1px!important}
  #stage .playarea{left:29%!important;top:35%!important;width:42%!important;height:35%!important;z-index:2!important}
  #stage #hand.myhand{
-  position:absolute!important;left:17%!important;right:22%!important;width:61%!important;
-  top:auto!important;bottom:16%!important;height:23%!important;
-  display:flex!important;flex-flow:row nowrap!important;align-items:flex-end!important;
-  justify-content:flex-start!important;gap:2px!important;padding:3px 4px 4px!important;
-  overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+  position:absolute!important;left:19%!important;right:3%!important;width:78%!important;
+  top:auto!important;bottom:16%!important;height:22%!important;
+  display:grid!important;grid-template-columns:repeat(14,minmax(0,1fr))!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  align-items:stretch!important;justify-content:stretch!important;
+  gap:1px!important;padding:3px 2px!important;
+  overflow:hidden!important;white-space:normal!important;
   box-sizing:border-box!important;z-index:24!important;
-  -webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;
  }
  #stage #hand.myhand .mycard{
-  display:flex!important;flex:0 0 56px!important;width:56px!important;
-  min-width:56px!important;max-width:56px!important;height:96%!important;
-  margin:0!important;padding:3px!important;position:relative!important;
+  display:flex!important;flex:initial!important;width:100%!important;
+  min-width:0!important;max-width:none!important;height:100%!important;
+  margin:0!important;padding:2px 1px!important;position:relative!important;
   overflow:hidden!important;box-sizing:border-box!important;
-  background:#fffdf7!important;color:#171717!important;border:2px solid #ead8b6!important;
-  border-radius:6px!important;cursor:pointer!important;touch-action:manipulation!important;
+  background:#fffdf7!important;color:#171717!important;border:1px solid #ead8b6!important;
+  border-radius:4px!important;cursor:pointer!important;touch-action:manipulation!important;
  }
- #stage #hand.myhand .mycard:last-child{margin-right:0!important}
  #stage #hand.myhand .mycard.sel{
   z-index:40!important;transform:translateY(-10px)!important;
   outline:2px solid #e4bd69!important;box-shadow:0 5px 12px #00180f99!important;
@@ -3719,8 +3719,8 @@ $('inviteBtn').onclick=()=>{
  #stage #hand.myhand .local-ace{font-size:clamp(24px,6vw,38px)!important;font-variant-emoji:text!important}
  #stage .controls{
   position:absolute!important;left:auto!important;right:1.5%!important;
-  top:auto!important;bottom:16%!important;width:19%!important;max-width:19%!important;
-  height:28%!important;min-width:0!important;padding:2%!important;
+  top:43%!important;bottom:auto!important;width:19%!important;max-width:19%!important;
+  height:21%!important;min-width:0!important;padding:2%!important;
   display:flex!important;flex-direction:column!important;justify-content:space-around!important;
   align-items:stretch!important;gap:3px!important;box-sizing:border-box!important;
   border-width:5px!important;z-index:30!important;overflow:hidden!important;
