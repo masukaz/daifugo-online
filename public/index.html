@@ -990,6 +990,29 @@
  #stage .opts>span:not(#cpuLevelWrap),#stage .opts>#localSoundToggle{font-size:clamp(6px,1.05vw,8px)!important}
  #stage .profile.pt{left:54.5%!important;width:13.5%!important}
 }
+
+/* Ver.114: keep every card in a large hand visible and clear of the action dial on iPhone. */
+@media(max-width:700px){
+ #stage .myhand{
+  left:27%!important;right:25%!important;width:48%!important;
+  bottom:16.5%!important;height:22%!important;
+  overflow:hidden!important;align-items:flex-end!important;
+  justify-content:flex-start!important;gap:0!important;
+  padding:0 1px 2px!important;box-sizing:border-box!important;
+ }
+ #stage .mycard{
+  flex:0 0 10.5%!important;width:10.5%!important;
+  min-width:0!important;max-width:none!important;
+  height:88%!important;margin-right:-2.8%!important;
+  padding:2px 1px!important;overflow:hidden!important;
+  border-width:2px!important;border-radius:4px!important;
+ }
+ #stage .mycard .local-corner{font-size:clamp(10px,2.1vw,15px)!important;line-height:1!important}
+ #stage .mycard .local-corner i{font-size:clamp(9px,1.9vw,13px)!important;line-height:1!important}
+ #stage .mycard .local-pip{font-size:clamp(16px,3.1vw,23px)!important;line-height:1!important}
+ #stage .mycard .local-pip small{font-size:clamp(8px,1.5vw,11px)!important}
+ #stage .controls{right:1%!important;width:23%!important;z-index:32!important}
+}
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
