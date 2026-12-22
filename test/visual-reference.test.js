@@ -244,7 +244,7 @@ test('ローカルプレイヤーは固定名より選択済みアバターを�
  assert.ok(ownAvatarIndex>=0,'選択済みアバターIDが定義されている');
  assert.ok(html.includes('const portraitFor=(p,place)=>{'),'名前別の既定画像とアバター選択を統合した表示関数がある');
  assert.ok(html.includes("avatarSrc(ownAvatar)")||html.includes('avatarSrc(p.avatarId)'),'自分と相手のアバターIDから画像を選ぶ');
- assert.ok(html.includes("namedPortraits[String(p?.name||'').trim()]"),'相手プレイヤーの既定ポートレート割当は維持する');
+ assert.ok(html.includes("namedPortraits[playerName]"),'相手プレイヤーの名前に対応した既定ポートレート割当は維持する');
  for(let i=0;i<5;i++)assert.ok(fs.existsSync(path.join(__dirname,`../public/assets/avatars/avatar-${i}.jpg`)));
 });
 
