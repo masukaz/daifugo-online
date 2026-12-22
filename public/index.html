@@ -1066,6 +1066,25 @@
 #stage .court-card-shell{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
 #stage .court-card-img{display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;border:0!important;border-radius:4px!important;user-select:none!important;-webkit-user-drag:none!important}
 #stage .mycard.court-card-shell.sel{outline:3px solid #e6c36b!important;outline-offset:-2px!important;transform:translateY(-15%)!important}
+
+/* Ver. next — enlarge portrait area inside each player plaque.
+   Keep the four seat positions and the table layout unchanged. */
+#stage .profile .rank{height:10%!important;flex:0 0 10%!important;padding:1px!important}
+#stage .profile .stats{height:8%!important;flex:0 0 8%!important;padding:1px!important}
+#stage .profile .avatar{
+  display:block!important;position:relative!important;
+  flex:1 1 0!important;height:auto!important;min-height:0!important;
+  margin:2px!important;overflow:hidden!important;
+}
+#stage .profile .avatar img.avatarPortrait{
+  position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;
+  object-fit:cover!important;object-position:center 24%!important;
+}
+#stage .profile .name{height:9%!important;flex:0 0 9%!important;padding:1px!important}
+#stage .profile .remain{height:9%!important;flex:0 0 9%!important;padding:1px!important}
+
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
