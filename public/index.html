@@ -1291,7 +1291,7 @@ function log(s){const e=$('log');e.innerHTML+='<br>'+safe(s);e.scrollTop=e.scrol
 function premiumLocalCard(c){
  const red=['♥','♦'].includes(c.s),v=c.v;
  const rank=v===11?'J':v===12?'Q':v===13?'K':v===14?'A':v===16?'JOKER':String(c.n);
- const suit=c.s,suitText=suit+'\\uFE0E',color=red?'red':'black';
+ const suit=c.s,suitText=suit+'\uFE0E',color=red?'red':'black';
  const corner=`<span class="local-corner"><b>${rank}</b><i>${suitText}</i></span><span class="local-corner local-corner-bottom"><b>${rank}</b><i>${suitText}</i></span>`;
  if(v===16)return `<span class="local-card-face premium-face joker-face">${corner}<span class="court-art joker-art"><b>✦</b><strong>JOKER</strong><small>WILD CARD</small><i>${suitText}</i></span></span>`;
  if(v>=11&&v<=13){
