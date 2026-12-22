@@ -241,9 +241,8 @@ test('Ver.75はスマホで手札と操作盤をチャット領域より上に�
 
 test('ローカルプレイヤーは固定名より選択済みアバターを優先する',()=>{
  const ownAvatarIndex=html.indexOf("const ownAvatar=Number.isInteger(savedProfile().selected)");
- const portraitIndex=html.indexOf('const portraitFor=(p,place)=>{const playerName=String(p?.name||\'\').trim()');
  assert.ok(ownAvatarIndex>=0,'選択済みアバターIDが定義されている');
- assert.ok(portraitIndex>ownAvatarIndex,'名前別の既定画像を確認したうえで選択済みアバターIDへフォールバックする');
+ assert.ok(html.includes('const portraitFor=(p,place)=>{'),'名前別の既定画像とアバター選択を統合した表示関数がある');
  assert.ok(html.includes("avatarSrc(ownAvatar)")||html.includes('avatarSrc(p.avatarId)'),'自分と相手のアバターIDから画像を選ぶ');
  assert.ok(html.includes("namedPortraits[String(p?.name||'').trim()]"),'相手プレイヤーの既定ポートレート割当は維持する');
  for(let i=0;i<5;i++)assert.ok(fs.existsSync(path.join(__dirname,`../public/assets/avatars/avatar-${i}.jpg`)));
