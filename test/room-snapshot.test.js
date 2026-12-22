@@ -85,3 +85,14 @@ test('復元時もCPU席は接続済みの自動プレイヤーとして維持�
  assert.equal(restored.players.get('cpu-1').connected,true);
  assert.equal(restored.players.get('cpu-1').disconnectedAt,null);
 });
+
+
+test('CPU手番タイマーを含む部屋でも循環参照を保存しない',()=>{
+ const timer={_idlePrev:null};
+ timer._idlePrev=timer;
+ const room={code:'789012',name:'CPU対局',status:'playing',maxPlayers:4,cpuTimer:timer,
+  players:new Map([['human',{id:'human',seat:0,connected:true}],['cpu',{id:'cpu',seat:1,isCpu:true,connected:true}]])};
+ const rows=RoomSnapshot.serializeRooms(new Map([[room.code,room]]),5000);
+ assert.equal(Object.hasOwn(rows[0],'cpuTimer'),false);
+ assert.doesNotThrow(()=>Snapshot.encode(rows));
+});
