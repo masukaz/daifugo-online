@@ -1013,6 +1013,32 @@
  #stage .mycard .local-pip small{font-size:clamp(8px,1.5vw,11px)!important}
  #stage .controls{right:1%!important;width:23%!important;z-index:32!important}
 }
+
+/* Ver.115: classic playing-card proportions on mobile; swipe the hand instead of crushing every card. */
+@media(max-width:700px){
+ #stage .myhand{
+  left:21%!important;right:24%!important;width:55%!important;
+  bottom:16.5%!important;height:22%!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  display:flex!important;flex-wrap:nowrap!important;
+  align-items:flex-end!important;justify-content:flex-start!important;
+  gap:0!important;padding:0 4px 3px!important;
+  scrollbar-width:thin;scrollbar-color:#c6a46b #173d2a;
+  -webkit-overflow-scrolling:touch!important;
+ }
+ #stage .mycard{
+  flex:0 0 43px!important;width:43px!important;
+  min-width:43px!important;max-width:43px!important;
+  height:88%!important;margin-right:-7px!important;
+  padding:2px!important;overflow:hidden!important;
+ }
+ #stage .mycard .local-card-face{width:100%!important;height:100%!important}
+ #stage .mycard .local-corner{font-size:15px!important;line-height:.95!important}
+ #stage .mycard .local-corner i{font-size:13px!important}
+ #stage .mycard .local-pip-grid{inset:18% 9% 8%!important}
+ #stage .mycard .local-pip{font-size:clamp(18px,3.7vw,27px)!important;line-height:1!important}
+ #stage .mycard .local-ornate{font-size:10px!important}
+}
 </style><body>
 <style>
 #avatarModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);padding:16px;overflow:auto;color:#f8e8c9}
