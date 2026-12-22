@@ -3469,6 +3469,204 @@ $('inviteBtn').onclick=()=>{
     #onlineGamePanel #onlineOwnHand .playingcard{height:clamp(42px,16vh,58px)!important}
     #onlineGamePanel .online-footer .chatlog{height:clamp(40px,12vh,56px)!important}
   }
+
+/* FINAL REFERENCE LOCK — coordinates follow the user's 1170x827 screenshot. */
+#onlineGamePanel{
+ position:fixed!important;inset:0!important;overflow:hidden!important;
+ padding:0!important;border:0!important;background:#07502e!important;
+}
+#onlineGamePanel .board{
+ position:relative!important;width:100%!important;height:100%!important;
+ min-height:0!important;display:block!important;overflow:hidden!important;
+ background:radial-gradient(ellipse at 50% 48%,#13834a 0%,#08703d 72%,#064b2c 100%)!important;
+}
+#onlineGamePanel:before{
+ position:fixed!important;inset:0!important;z-index:40!important;pointer-events:none!important;
+ border:9px ridge #9b7447!important;
+ box-shadow:inset 0 0 0 3px #d3b27a,inset 0 0 0 7px #392014!important;
+}
+#onlineGamePanel .topline{
+ position:absolute!important;left:0!important;top:0!important;width:100%!important;height:5.5%!important;
+ min-height:0!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:.45%!important;padding:.25%!important;box-sizing:border-box!important;
+ background:linear-gradient(#8a6039,#50321d 48%,#29180f)!important;
+ border-bottom:5px ridge #b48a54!important;z-index:22!important;
+}
+#onlineGamePanel .topline button{
+ width:100%!important;min-width:0!important;height:100%!important;padding:0 3px!important;
+ border:3px ridge #c09b61!important;border-radius:2px!important;
+ background:linear-gradient(#fff8e5,#e2c99a 48%,#ad8955)!important;
+ color:#2d1d11!important;font:bold clamp(10px,1.65vw,21px) Meiryo,sans-serif!important;
+ white-space:nowrap!important;box-shadow:inset 0 1px #fff,0 2px 2px #160d08!important;
+}
+#onlineGamePanel .table-statusbar{
+ position:absolute!important;top:5.7%!important;right:1.2%!important;z-index:24!important;
+ display:flex!important;gap:5px!important;height:6%!important;
+}
+#onlineGamePanel .table-statusbar button{
+ padding:3px 10px!important;border:3px ridge #b48d53!important;border-radius:2px!important;
+ background:linear-gradient(#fff1cf,#b28a51)!important;color:#25170e!important;
+ font:bold clamp(9px,1.2vw,15px) Meiryo,sans-serif!important;
+}
+#onlineGamePanel .tablegrid{
+ position:absolute!important;left:0!important;top:5.5%!important;width:100%!important;height:78.5%!important;
+ min-height:0!important;padding:0!important;display:block!important;overflow:hidden!important;
+}
+#onlineGamePanel .seat{
+ position:absolute!important;display:flex!important;flex-direction:column!important;
+ box-sizing:border-box!important;width:13%!important;height:38%!important;max-width:none!important;max-height:none!important;
+ min-width:0!important;min-height:0!important;padding:3px!important;overflow:hidden!important;
+ border:5px ridge #b88d4b!important;border-radius:2px!important;
+ background:linear-gradient(135deg,#5a3b22,#24170f 52%,#51331d)!important;
+ color:#fff0d0!important;box-shadow:inset 0 0 0 2px #e1c17c,0 3px 8px #00180f99!important;
+}
+#onlineGamePanel .seat.top{left:56.0%!important;right:auto!important;top:0!important;width:12.5%!important;height:33%!important}
+#onlineGamePanel .seat.left{left:2.2%!important;right:auto!important;top:26%!important;width:13.2%!important;height:38%!important}
+#onlineGamePanel .seat.right{left:auto!important;right:2.2%!important;top:31%!important;width:12.8%!important;height:37.5%!important}
+#onlineGamePanel .seat.bottom{left:9.5%!important;right:auto!important;top:65%!important;bottom:auto!important;width:13.2%!important;height:35%!important}
+#onlineGamePanel .seat .rank-ribbon{
+ flex:0 0 auto!important;margin:0!important;padding:2px!important;
+ border:3px ridge #e2c17b!important;border-radius:2px!important;
+ background:linear-gradient(#f4d98d,#a96d24 55%,#61370f)!important;
+ color:#fff4d0!important;text-align:center!important;font:bold clamp(13px,1.65vw,21px) Georgia,serif!important;
+}
+#onlineGamePanel .seat .seat-rank{
+ flex:0 0 auto!important;padding:2px 0!important;text-align:center!important;
+ color:#fff0ca!important;font: bold clamp(9px,1.05vw,13px) Meiryo,sans-serif!important;
+}
+#onlineGamePanel .seat img{
+ display:block!important;flex:1 1 auto!important;min-height:0!important;min-width:0!important;
+ width:100%!important;height:auto!important;max-height:none!important;object-fit:cover!important;
+ object-position:center 25%!important;margin:1px auto!important;padding:0!important;
+ border:3px ridge #c9a66c!important;background:#173b2a!important;box-sizing:border-box!important;
+}
+#onlineGamePanel .seat b{
+ flex:0 0 auto!important;display:block!important;overflow:hidden!important;
+ font:bold clamp(10px,1.2vw,15px) Meiryo,sans-serif!important;text-align:center!important;
+}
+#onlineGamePanel .seat span{
+ flex:0 0 auto!important;display:block!important;padding:2px!important;
+ border:2px ridge #b58b4b!important;background:linear-gradient(#4b3420,#21150e)!important;
+ color:#fff0d0!important;font:bold clamp(9px,1.05vw,13px) Meiryo,sans-serif!important;
+}
+#onlineGamePanel .opponent-cardbacks{position:absolute!important;display:flex!important;z-index:1!important;pointer-events:none!important}
+#onlineGamePanel .opponent-cardbacks i{
+ display:block!important;flex:0 0 auto!important;width:clamp(32px,4.2vw,49px)!important;
+ height:clamp(47px,14vh,67px)!important;margin-left:-17px!important;
+ border:3px solid #f4e7d1!important;border-radius:2px!important;
+ background:repeating-linear-gradient(45deg,#fff3 0 2px,transparent 2px 5px),radial-gradient(ellipse,#f4aaaa 0 25%,#c52c3a 27% 62%,#a8172c 64%)!important;
+ box-shadow:0 1px 4px #0008!important;
+}
+#onlineGamePanel .seat.top .opponent-cardbacks{left:-158%!important;top:12%!important;width:140%!important}
+#onlineGamePanel .seat.left .opponent-cardbacks{left:118%!important;right:auto!important;top:10%!important;width:85%!important}
+#onlineGamePanel .seat.right .opponent-cardbacks{left:auto!important;right:112%!important;top:8%!important;width:85%!important}
+#onlineGamePanel .centerfelt{
+ position:absolute!important;left:33.2%!important;top:34.5%!important;width:33.6%!important;height:37%!important;
+ min-height:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ border:3px solid rgba(213,222,174,.55)!important;border-radius:20px!important;
+ background:radial-gradient(ellipse,#16834b,#0d6038)!important;box-shadow:inset 0 0 22px #064023!important;
+}
+#onlineGamePanel .centerfelt small{font-size:clamp(8px,1vw,12px)!important;color:#d9e5c6!important}
+#onlineGamePanel .fieldcards{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-height:0!important}
+#onlineGamePanel .fieldcard{display:block!important;width:clamp(52px,8.2vw,96px)!important;height:clamp(76px,17vh,122px)!important;padding:0!important;background:transparent!important;border:0!important;text-shadow:none!important}
+#onlineGamePanel .card-face{width:100%!important;height:100%!important;background:#fffdf5!important;border:1px solid #d5c9ae!important;border-radius:4px!important}
+#onlineGamePanel .handarea{
+ position:absolute!important;left:0!important;top:63.7%!important;width:100%!important;height:20.3%!important;
+ min-height:0!important;max-height:none!important;flex:none!important;overflow:visible!important;
+ padding:0!important;background:transparent!important;border:0!important;z-index:14!important;
+}
+#onlineGamePanel .handtitle{display:none!important}
+#onlineGamePanel #onlineOwnHand{
+ position:absolute!important;left:27%!important;top:0!important;bottom:0!important;
+ width:48%!important;max-width:48%!important;height:100%!important;
+ display:flex!important;flex-wrap:nowrap!important;align-items:flex-end!important;justify-content:flex-start!important;
+ overflow-x:auto!important;overflow-y:hidden!important;padding:0 4px 2px!important;gap:0!important;
+}
+#onlineGamePanel #onlineOwnHand .playingcard{
+ flex:0 0 clamp(56px,9.3vw,110px)!important;width:clamp(56px,9.3vw,110px)!important;
+ height:clamp(84px,17vh,142px)!important;margin-left:-12px!important;padding:0!important;
+ border:1px solid #b9aa8d!important;border-radius:4px!important;background:#fffdf5!important;
+ box-shadow:0 3px 8px #00180f99!important;overflow:hidden!important;
+}
+#onlineGamePanel #onlineOwnHand .playingcard:first-child{margin-left:0!important}
+#onlineGamePanel .actions{
+ position:absolute!important;left:auto!important;right:.5%!important;top:0!important;bottom:0!important;
+ width:23%!important;height:100%!important;min-height:0!important;max-height:none!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-around!important;
+ gap:3px!important;padding:5% 2.5% 2%!important;box-sizing:border-box!important;
+ border:9px ridge #b28a52!important;border-radius:50%!important;
+ background:radial-gradient(ellipse at 50% 25%,#d7b56a 0%,#8b642e 50%,#382317 100%)!important;
+ box-shadow:0 4px 8px #160c06,inset 0 0 0 3px #e0bd78,inset 0 0 14px #1b1008!important;
+}
+#onlineGamePanel .actions:before{content:none!important}
+#onlineGamePanel .actions .online-countdown{
+ position:static!important;display:block!important;width:100%!important;
+ padding:5px 2px!important;border:2px ridge #b49a67!important;border-radius:20px!important;
+ background:#52623b!important;color:#fff0ca!important;font:bold clamp(10px,1.2vw,15px) Meiryo,sans-serif!important;
+}
+#onlineGamePanel .actions button{
+ display:block!important;width:100%!important;min-width:0!important;margin:0!important;
+ padding:4px 2px!important;border:3px ridge #d0ae6b!important;border-radius:28px!important;
+ background:linear-gradient(#fff0c9,#b58b4c 55%,#6c4828)!important;color:#2b1a0e!important;
+ font:bold clamp(10px,1.25vw,15px) Meiryo,sans-serif!important;white-space:nowrap!important;
+}
+#onlineGamePanel .actions #onlinePassBtn{background:linear-gradient(#8a6a46,#392619)!important;color:#fff0cf!important}
+#onlineGamePanel .actions #onlineSortBtn,#onlineGamePanel .actions #onlineSoundBtn{display:none!important}
+#onlineGamePanel .notice{display:none!important}
+#onlineGamePanel .online-footer{
+ position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:84.1%!important;
+ width:100%!important;height:15.9%!important;min-height:0!important;max-height:none!important;flex:none!important;
+ display:grid!important;grid-template-columns:minmax(0,1fr) 25%!important;gap:8px!important;
+ padding:4px 1%!important;box-sizing:border-box!important;
+ background:linear-gradient(#755332,#49301d 28%,#24160e)!important;border-top:6px ridge #c3a16b!important;
+}
+#onlineGamePanel .chat-column{min-width:0!important;display:flex!important;flex-direction:column!important;gap:3px!important}
+#onlineGamePanel .chat-heading{flex:0 0 auto!important;display:flex!important;gap:16px!important;color:#fff0d0!important;font:bold clamp(9px,1.15vw,13px) Meiryo,sans-serif!important}
+#onlineGamePanel .online-footer .chatlog{
+ flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow:auto!important;
+ padding:5px!important;background:#f8f6ef!important;color:#171717!important;
+ border:2px inset #c2b69e!important;font:clamp(9px,1.1vw,13px)/1.35 Meiryo,sans-serif!important;
+}
+#onlineGamePanel .match-chat-compose{display:none!important}
+#onlineGamePanel .rankbox{
+ min-width:0!important;overflow:hidden!important;padding:4px!important;
+ background:#f8f6ef!important;color:#171717!important;border:2px inset #c2b69e!important;
+ font:clamp(9px,1.1vw,13px) Meiryo,sans-serif!important;
+}
+#onlineGamePanel .rankbox-head,#onlineGamePanel .rankline{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:8px!important;
+}
+#onlineGamePanel .rankbox-rows{overflow:auto!important}
+#onlineGamePanel .table-event{z-index:6!important}
+@media(max-width:700px) and (orientation:landscape){
+ #onlineGamePanel .topline{border-bottom-width:3px!important}
+ #onlineGamePanel .topline button{font-size:clamp(9px,1.8vw,14px)!important;border-width:2px!important}
+ #onlineGamePanel .seat{border-width:3px!important;padding:2px!important}
+ #onlineGamePanel .seat .rank-ribbon{font-size:clamp(9px,1.8vw,13px)!important}
+ #onlineGamePanel .seat .seat-rank,#onlineGamePanel .seat span{font-size:clamp(7px,1.3vw,9px)!important}
+ #onlineGamePanel .seat b{font-size:clamp(8px,1.4vw,10px)!important}
+ #onlineGamePanel .seat img{border-width:2px!important}
+ #onlineGamePanel .actions{border-width:5px!important;padding:4% 2% 1.5%!important}
+ #onlineGamePanel .actions button{font-size:clamp(8px,1.5vw,11px)!important}
+ #onlineGamePanel .online-footer{border-top-width:3px!important}
+}
+@media(max-width:700px) and (orientation:portrait){
+ #onlineGamePanel .board{width:100vw!important;height:100dvh!important}
+ #onlineGamePanel .tablegrid{top:5.5%!important;height:78.5%!important}
+ #onlineGamePanel .seat.top{left:44%!important;width:18%!important;height:27%!important}
+ #onlineGamePanel .seat.left{left:1%!important;top:29%!important;width:17%!important;height:34%!important}
+ #onlineGamePanel .seat.right{right:1%!important;top:29%!important;width:17%!important;height:34%!important}
+ #onlineGamePanel .seat.bottom{left:2%!important;top:67%!important;width:17%!important;height:32%!important}
+ #onlineGamePanel .centerfelt{left:20%!important;top:36%!important;width:60%!important;height:32%!important}
+ #onlineGamePanel .handarea{top:64%!important;height:20.1%!important}
+ #onlineGamePanel #onlineOwnHand{left:20%!important;width:58%!important;max-width:58%!important}
+ #onlineGamePanel #onlineOwnHand .playingcard{flex-basis:clamp(31px,8vw,42px)!important;width:clamp(31px,8vw,42px)!important;height:clamp(48px,11vh,70px)!important;margin-left:-8px!important}
+ #onlineGamePanel .actions{right:1%!important;width:22%!important;border-width:4px!important;padding:4% 1.5%!important}
+ #onlineGamePanel .actions button{font-size:clamp(7px,2.1vw,10px)!important}
+ #onlineGamePanel .actions .online-countdown{font-size:clamp(7px,2vw,10px)!important}
+ #onlineGamePanel .online-footer{grid-template-columns:minmax(0,1fr) 27%!important;gap:3px!important;padding:3px!important}
+ #onlineGamePanel .chat-heading,#onlineGamePanel .online-footer .chatlog,#onlineGamePanel .rankbox{font-size:clamp(7px,1.9vw,10px)!important}
+}
 </style><div class="board"><div class="topline" aria-label="ゲームメニュー">
   <button id="onlineGameStartBtn" type="button" disabled aria-label="ゲーム開始・対局中">ゲーム開始</button>
   <button id="onlineGameLobbyBtn" type="button">ロビーに戻る</button>
