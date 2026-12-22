@@ -1801,7 +1801,7 @@ $('inviteBtn').onclick=()=>{
    const red=['H','D'].includes(c.suit),symbol=suit[c.suit],r=rank(c.value);
    const base=`<span class="corner"><b>${r}</b><i>${symbol}</i></span><span class="corner bottom"><b>${r}</b><i>${symbol}</i></span>`;
    if(c.suit==='J'||c.value===16){const jokerCorners=`<span class="corner"><b>★</b><i>J</i></span><span class="corner bottom"><b>★</b><i>J</i></span>`;return `<span class="card-face joker-face">${jokerCorners}<span class="face-art"><b>✦</b><i>JOKER</i><small>WILD CARD</small></span></span>`;}
-   if(c.value>=11&&c.value<=13){const emblem=c.value===13?'♛':c.value===12?'♕':'⚔';const label=c.value===13?'KING':c.value===12?'QUEEN':'JACK';return `<span class="card-face ${red?'red':''} face-card">${base}<span class="face-art"><b>${emblem}</b><i>${symbol}</i><small>${label}</small></span></span>`;}
+   if(c.value>=11&&c.value<=13){const label=c.value===13?'king':c.value===12?'queen':'jack';const suitFile=({S:'spades',H:'hearts',D:'diamonds',C:'clubs'})[c.suit]||'spades';return `<span class="card-face ${red?'red':''} face-card">${base}<img class="court-card-art" src="/assets/cards/${label}-${suitFile}.svg" alt="${label} of ${suitFile}" loading="eager"></span>`;}
    if(c.value===1)return `<span class="card-face ${red?'red':''} ace-face">${base}<span class="ace-pip">${symbol}</span></span>`;
    const layouts={2:[2,14],3:[2,8,14],4:[1,3,13,15],5:[1,3,8,13,15],6:[1,3,6,10,13,15],7:[1,3,6,8,10,13,15],8:[1,3,6,7,9,10,13,15],9:[1,3,5,7,8,9,11,13,15],10:[1,3,5,7,9,11,13,15,2,14]};
    const pips=(layouts[c.value]||[8]).map(pos=>{const row=Math.ceil(pos/3),col=(pos-1)%3+1;return `<i class="pip-symbol ${row>=4?'inverted':''}" style="grid-column:${col};grid-row:${row}">${symbol}</i>`}).join('');
@@ -1809,7 +1809,7 @@ $('inviteBtn').onclick=()=>{
   };
   const me=g.players.find(p=>p.id===g.selfId),others=g.players.filter(p=>p.id!==g.selfId);
   const positions={0:'bottom',1:'right',2:'top',3:'left'};
-  const portraits={bottom:'/assets/masukazu.jpeg',left:'/assets/kiba.jpeg',top:'/assets/beat.jpeg',right:'/assets/yuumi.jpeg'};const namedPortraits={'ますかず':'/assets/masukazu.jpeg','牙':'/assets/kiba.jpeg','ビート':'/assets/beat.jpeg','ゆうみ':'/assets/yuumi.jpeg'};const avatarSrc=id=>'/assets/avatars/avatar-'+(Number.isInteger(id)&&id>=0&&id<=4?id:0)+'.jpg';const ownAvatar=Number.isInteger(savedProfile().selected)?savedProfile().selected:0;const portraitFor=(p,place)=>Number.isInteger(p?.avatarId)?avatarSrc(p.avatarId):(place==='bottom'?avatarSrc(ownAvatar):(namedPortraits[String(p?.name||'').trim()]||portraits[place]||avatarSrc(0)));
+  const portraits={bottom:'/assets/masukazu.jpeg',left:'/assets/kiba.jpeg',top:'/assets/beat.jpeg',right:'/assets/yuumi.jpeg'};const namedPortraits={'ますかず':'/assets/masukazu.jpeg','牙':'/assets/kiba.jpeg','ビート':'/assets/beat.jpeg','ゆうみ':'/assets/yuumi.jpeg'};const avatarSrc=id=>'/assets/avatars/avatar-'+(Number.isInteger(id)&&id>=0&&id<=4?id:0)+'.jpg';const ownAvatar=Number.isInteger(savedProfile().selected)?savedProfile().selected:0;const portraitFor=(p,place)=>{const playerName=String(p?.name||'').trim();if(namedPortraits[playerName])return namedPortraits[playerName];if(place==='bottom'&&playerName==='ますかず')return portraits.bottom;return Number.isInteger(p?.avatarId)?avatarSrc(p.avatarId):(place==='bottom'?avatarSrc(ownAvatar):(portraits[place]||avatarSrc(0)));};
   const seatHtml=others.map(p=>{const rel=(p.seat-me.seat+4)%4,place=positions[rel]||'top';return `<div class="seat ${place} ${p.id===g.turnPlayerId?'active':''}" style="grid-area:${place}"><div class="rank-ribbon">${p.rank?({1:'大富豪',2:'富豪',3:'貧民',4:'大貧民'}[p.rank]||'順位確定'):(['大富豪','富豪','貧民','大貧民'][(p.seat+4)%4])}</div><div class="seat-rank">${p.rank?p.rank+'位':p.id===g.turnPlayerId?'手番中':'対局中'}（${p.roundPoints>0?'+':''}${p.roundPoints||0}）合計${p.score||0}</div><img src="${portraitFor(p,place)}" onerror="this.onerror=null;this.src='${avatarSrc(p.avatarId)}'" alt="${escapeText(p.name)}のアバター"><b>${escapeText(p.name)}${p.cpu?' <small style=\"display:inline-block;margin-left:4px;padding:1px 4px;border-radius:4px;background:#d8bd83;color:#2b1d11;font-size:9px;vertical-align:middle\">CPU</small>':''}</b><span>残り ${p.cardCount} 枚</span><div class="opponent-cardbacks" aria-hidden="true">${Array.from({length:Math.min(7,Math.max(0,p.cardCount||0))},(_,i)=>`<i style="--card-index:${i}"></i>`).join('')}</div></div>`}).join('')+`<div class="seat bottom ${g.selfId===g.turnPlayerId?'active':''}" style="grid-area:bottom"><div class="rank-ribbon">${me?.rank?({1:"大富豪",2:"富豪",3:"貧民",4:"大貧民"}[me.rank]||"順位確定"):"あなた"}</div><div class="seat-rank">${me?.rank?me.rank+'位':g.isMyTurn?'あなたの番':'参加中'}（${me?.roundPoints>0?'+':''}${me?.roundPoints||0}）合計${me?.score||0}</div><img src="${portraitFor(me,'bottom')}" onerror="this.onerror=null;this.src='${avatarSrc(ownAvatar)}'" alt="あなたのアバター"><b>${escapeText(me?.name||'あなた')}</b><span>残り ${g.hand.length} 枚</span></div>`;
   const field=g.field?g.field.cards.map(c=>`<span class="fieldcard">${cardFace(c)}</span>`).join(''):'<span class="emptyfield">場は空です</span>';
   const latestEvent=(g.history||[]).slice(-1)[0]||'';
@@ -3205,6 +3205,71 @@ $('inviteBtn').onclick=()=>{
     }
     #onlineGamePanel #onlineOwnHand .playingcard:first-child{margin-left:0!important}
     #onlineGamePanel .handarea{overflow:visible!important}
+  }
+
+  /* Ver.120 — reference artwork pass: named player portraits and real court-card illustrations. */
+  #onlineGamePanel .seat{
+    border:5px ridge #b88d4b!important;
+    background:linear-gradient(135deg,#5a3b22 0%,#24170f 48%,#51331d 100%)!important;
+    box-shadow:inset 0 0 0 2px #e1c17c,inset 0 0 0 5px #422719,0 3px 8px #00180f99!important;
+  }
+  #onlineGamePanel .seat img{
+    display:block!important;width:calc(100% - 8px)!important;
+    height:clamp(76px,10.5vh,112px)!important;min-height:76px!important;
+    object-fit:contain!important;object-position:center center!important;
+    background:#183b2a!important;border:4px ridge #c9a66c!important;
+    padding:1px!important;box-sizing:border-box!important;
+  }
+  #onlineGamePanel .seat.top img{height:clamp(76px,10vh,104px)!important}
+  #onlineGamePanel .seat.left img,#onlineGamePanel .seat.right img{height:clamp(82px,11vh,116px)!important}
+  #onlineGamePanel .seat.bottom img{height:clamp(82px,11vh,116px)!important}
+  #onlineGamePanel .rank-ribbon{
+    border:3px ridge #e2c17b!important;
+    background:linear-gradient(#f4d98d,#a96d24 55%,#61370f)!important;
+    box-shadow:inset 0 1px 3px #fff9,0 2px 3px #0009!important;
+    text-align:center!important;letter-spacing:.04em!important;
+  }
+  #onlineGamePanel .card-face{position:relative!important;background:#fffdf5!important}
+  #onlineGamePanel .card-face .corner{
+    position:absolute!important;left:4%!important;top:2%!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    z-index:3!important;line-height:.9!important;font-weight:900!important;
+  }
+  #onlineGamePanel .card-face .corner.bottom{
+    left:auto!important;right:4%!important;top:auto!important;bottom:2%!important;
+    transform:rotate(180deg)!important;
+  }
+  #onlineGamePanel .card-face .corner b{font-size:clamp(10px,1.4vw,17px)!important}
+  #onlineGamePanel .card-face .corner i{font-style:normal!important;font-size:clamp(9px,1.2vw,15px)!important}
+  #onlineGamePanel .card-face .pip-grid{
+    position:absolute!important;inset:17% 15% 14%!important;
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:repeat(5,minmax(0,1fr))!important;
+    align-items:center!important;justify-items:center!important;
+  }
+  #onlineGamePanel .card-face .pip-symbol{
+    display:block!important;font-family:Georgia,'Times New Roman',serif!important;
+    font-size:clamp(13px,2.1vw,26px)!important;line-height:1!important;
+    font-style:normal!important;font-weight:700!important;
+  }
+  #onlineGamePanel .card-face .pip-symbol.inverted{transform:rotate(180deg)!important}
+  #onlineGamePanel .card-face.red{color:#bd1830!important}
+  #onlineGamePanel .court-card-art{
+    position:absolute!important;inset:15% 12% 12%!important;
+    display:block!important;width:76%!important;height:73%!important;
+    object-fit:contain!important;object-position:center!important;
+    background:#fffdf5!important;border:0!important;
+  }
+  @media(max-width:700px){
+    #onlineGamePanel .seat img{
+      width:calc(100% - 8px)!important;height:clamp(70px,10vh,88px)!important;
+      min-height:70px!important;object-fit:contain!important;
+    }
+    #onlineGamePanel .seat.top img{height:clamp(68px,9vh,82px)!important}
+    #onlineGamePanel .seat.left img,#onlineGamePanel .seat.right img,
+    #onlineGamePanel .seat.bottom img{height:clamp(72px,10vh,90px)!important}
+    #onlineGamePanel .card-face .pip-symbol{font-size:clamp(12px,2.5vw,19px)!important}
+    #onlineGamePanel .court-card-art{inset:15% 10% 11%!important;width:80%!important;height:74%!important}
   }
 </style><div class="board"><div class="topline" aria-label="ゲームメニュー">
   <button id="onlineGameStartBtn" type="button" disabled aria-label="ゲーム開始・対局中">ゲーム開始</button>
