@@ -3655,4 +3655,42 @@ $('inviteBtn').onclick=()=>{
  #stage .profile .remain{height:8%!important;flex:0 0 8%!important;font-size:clamp(7px,1.15vw,9px)!important}
 }
 </style>
+
+<style>
+/* Ver.119: make the local CPU hand fully visible and reliably tappable on phones. */
+@media(max-width:700px){
+ #stage .myhand{
+  left:1%!important;right:25%!important;width:74%!important;
+  bottom:16.8%!important;height:23%!important;
+  display:flex!important;flex-wrap:nowrap!important;align-items:flex-end!important;
+  justify-content:flex-start!important;gap:0!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  padding:0 2px 3px!important;box-sizing:border-box!important;
+  z-index:7!important;-webkit-overflow-scrolling:touch!important;
+  touch-action:pan-x!important;scrollbar-width:thin;
+ }
+ #stage .myhand .mycard{
+  flex:0 0 43px!important;width:43px!important;min-width:43px!important;max-width:43px!important;
+  height:92%!important;margin-right:-26px!important;padding:2px!important;
+  position:relative!important;overflow:hidden!important;box-sizing:border-box!important;
+  cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important;
+  border:2px solid #fff4d9!important;border-radius:5px!important;
+  background:linear-gradient(145deg,#fff 0%,#fffdf5 55%,#e8dcc6 100%)!important;
+ }
+ #stage .myhand .mycard:last-child{margin-right:0!important}
+ #stage .myhand .mycard.sel{z-index:30!important;transform:translateY(-13%)!important;outline:2px solid #e4bb59!important}
+ #stage .myhand .local-card-face{width:100%!important;height:100%!important}
+ #stage .myhand .local-corner{font-size:12px!important;line-height:.95!important;left:3%!important;top:2%!important}
+ #stage .myhand .local-corner i{font-size:12px!important;font-style:normal!important}
+ #stage .myhand .local-corner-bottom{left:auto!important;right:3%!important;top:auto!important;bottom:2%!important}
+ #stage .myhand .local-pip-grid{inset:18% 5% 15%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
+ #stage .myhand .local-pip{font-family:Arial,sans-serif!important;font-size:16px!important;font-weight:900!important;line-height:1!important;text-shadow:none!important}
+ #stage .myhand .local-ace{font-size:31px!important}
+ #stage .myhand .court-card-img{width:100%!important;height:100%!important;object-fit:fill!important}
+ #stage .controls{right:1%!important;bottom:39%!important;width:23%!important;height:25%!important;z-index:5!important}
+ #stage .status{left:26%!important;width:47%!important;bottom:16.5%!important;z-index:6!important}
+ #stage .chatbar{z-index:8!important}
+ #stage .myhand .mycard:active{filter:brightness(1.08)}
+}
+</style>
 </body></html>
