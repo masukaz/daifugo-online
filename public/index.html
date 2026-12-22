@@ -3733,4 +3733,54 @@ $('inviteBtn').onclick=()=>{
  #stage .chatbar{z-index:8!important}
 }
 </style>
+
+<style>
+/* Ver.121: restore a usable single-row swipeable hand; undo broken 7x2 grid. */
+@media(max-width:700px){
+ #stage #hand.myhand{
+  position:absolute!important;left:23%!important;right:24%!important;width:53%!important;
+  bottom:16.7%!important;height:22.5%!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:flex-end!important;justify-content:flex-start!important;
+  gap:0!important;padding:2px 4px 4px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  box-sizing:border-box!important;z-index:20!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;
+  scrollbar-width:thin;scrollbar-color:#c6a46b #173d2a;
+ }
+ #stage #hand.myhand .mycard{
+  position:relative!important;display:flex!important;flex:0 0 58px!important;
+  width:58px!important;min-width:58px!important;max-width:58px!important;
+  height:94%!important;min-height:0!important;margin:0 -25px 0 0!important;
+  padding:3px!important;overflow:hidden!important;box-sizing:border-box!important;
+  border:2px solid #fff1d3!important;border-radius:6px!important;
+  background:linear-gradient(145deg,#fff 0%,#fffdf7 68%,#e8dfce 100%)!important;
+  color:#171717!important;cursor:pointer!important;pointer-events:auto!important;
+  touch-action:manipulation!important;
+ }
+ #stage #hand.myhand .mycard:last-child{margin-right:0!important}
+ #stage #hand.myhand .mycard.sel{
+  z-index:40!important;transform:translateY(-12px)!important;
+  outline:2px solid #e4bd69!important;
+  box-shadow:0 8px 14px #00180f99,0 0 0 2px #6b4b20!important;
+ }
+ #stage #hand.myhand .local-card-face,
+ #stage #hand.myhand .court-card-img{
+  display:block!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;object-fit:fill!important;
+ }
+ #stage #hand.myhand .local-corner{
+  font-size:14px!important;line-height:.95!important;left:3%!important;top:2%!important
+ }
+ #stage #hand.myhand .local-corner i{font-size:12px!important;font-style:normal!important}
+ #stage #hand.myhand .local-corner-bottom{left:auto!important;right:3%!important;top:auto!important;bottom:2%!important}
+ #stage #hand.myhand .local-pip-grid{inset:19% 7% 16%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
+ #stage #hand.myhand .local-pip{font-family:Georgia,'Times New Roman',serif!important;font-size:19px!important;font-weight:900!important;line-height:1!important;text-shadow:none!important}
+ #stage #hand.myhand .local-ace{font-size:38px!important}
+ #stage #hand.myhand .local-ornate{inset:18% 10%!important}
+ #stage .profile.pb{left:6%!important;width:16%!important;bottom:16.5%!important;height:25%!important}
+ #stage .controls{right:1%!important;width:22%!important;height:27%!important;z-index:12!important}
+ #stage .status{left:25%!important;width:49%!important;bottom:15.9%!important;z-index:13!important}
+}
+</style>
 </body></html>
