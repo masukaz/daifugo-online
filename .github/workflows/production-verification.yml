@@ -21,3 +21,37 @@ jobs:
         run: npm run test:all
       - name: Verify production HTTP, WebSocket, four-player game, chat, avatars, CPU, and reconnect
         run: npm run smoke -- https://daifugo-online-az1c.onrender.com
+
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install app and browser test dependencies
+        run: |
+          npm install
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Start local game server
+        run: |
+          npm start > /tmp/daifugo-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:10000/health >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/daifugo-server.log
+          exit 1
+      - name: Capture iPhone-sized game screens and inspect layout
+        run: node scripts/visual-snapshot.js
+      - name: Upload browser screenshots and layout metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-game-visual-snapshots
+          path: visual-artifacts/
+          if-no-files-found: warn
