@@ -3487,10 +3487,28 @@ $('inviteBtn').onclick=()=>{
  position:relative!important;display:block!important;overflow:hidden!important;
  background:radial-gradient(ellipse at 50% 48%,#13834a 0%,#08703d 72%,#064b2c 100%)!important;
 }
-#onlineGamePanel:before{
- position:fixed!important;inset:0!important;z-index:40!important;pointer-events:none!important;
- border:9px ridge #9b7447!important;
+#onlineGamePanel:before{content:none!important}
+#onlineGamePanel .board:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background:
+  radial-gradient(circle at 1.8% 4%,#b98a50 0 1.2%,#4a2c18 1.35% 1.7%,transparent 1.85%),
+  radial-gradient(circle at 98.2% 4%,#b98a50 0 1.2%,#4a2c18 1.35% 1.7%,transparent 1.85%),
+  repeating-linear-gradient(7deg,#ffffff08 0 2px,#0000000a 2px 5px,transparent 5px 13px),
+  linear-gradient(90deg,#28170d,#8a6036 2%,#4b2d19 4%,#6b4829 50%,#4b2d19 96%,#8a6036 98%,#28170d)!important;
+ border:9px ridge #9b7447!important;box-sizing:border-box!important;
  box-shadow:inset 0 0 0 3px #d3b27a,inset 0 0 0 7px #392014!important;
+}
+#onlineGamePanel .board:after{
+ content:""!important;position:absolute!important;left:2.2%!important;right:2.2%!important;
+ top:5.5%!important;bottom:15.9%!important;z-index:0!important;pointer-events:none!important;
+ border:2px solid #b28a56!important;border-radius:3px!important;
+ background:
+  radial-gradient(ellipse at 3% 3%,#d1b77b22 0 5%,transparent 5.5%),
+  radial-gradient(ellipse at 97% 3%,#d1b77b22 0 5%,transparent 5.5%),
+  radial-gradient(ellipse at 3% 97%,#d1b77b22 0 5%,transparent 5.5%),
+  radial-gradient(ellipse at 97% 97%,#d1b77b22 0 5%,transparent 5.5%),
+  radial-gradient(ellipse at 50% 45%,#16814a 0%,#0b6538 78%,#07502f 100%)!important;
+ box-shadow:inset 0 0 0 2px #e0c99455,inset 0 0 35px #00351e88!important;
 }
 #onlineGamePanel .topline{
  position:absolute!important;left:0!important;top:0!important;width:100%!important;height:5.5%!important;
