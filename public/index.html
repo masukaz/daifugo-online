@@ -1782,6 +1782,18 @@ $('inviteBtn').onclick=()=>{
    });
   }catch(e){}
  }
+ // iOS Safari requires AudioContext to be resumed directly from a user gesture.
+ // Unlock the online game's audio on the first tap, before turn/play events arrive.
+ const unlockOnlineAudio=()=>{
+  if(!onlineSoundOn)return;
+  try{
+   const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+   onlineAudio=onlineAudio||new Ctx();
+   if(onlineAudio.state==='suspended')onlineAudio.resume();
+  }catch(e){}
+ };
+ document.addEventListener('pointerdown',unlockOnlineAudio,{passive:true});
+ document.addEventListener('touchstart',unlockOnlineAudio,{passive:true});
  const onlineChatHistory=[];
  function renderGame(g){
   // サーバーからの最新状態を受け取った時点で、前の操作要求は確定したものとして解除する。
