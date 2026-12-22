@@ -1437,7 +1437,7 @@ function clearField(leader){
 }
 function start(){
  // The server connection box belongs to the lobby, not over the live CPU game board.
- const connectionPanel=document.getElementById('onlineConnectPanel');if(connectionPanel)connectionPanel.style.display='none';
+ if(typeof document!=='undefined'){const connectionPanel=document.getElementById('onlineConnectPanel');if(connectionPanel)connectionPanel.style.display='none';}
  stopCpuLoop();stopTurnClock();
  const d=shuffle(deck());
  // 54枚を全員に配り切る（14/14/13/13枚）
