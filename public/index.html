@@ -4169,5 +4169,43 @@ $('inviteBtn').onclick=()=>{
 }
 </style>
 <link rel="stylesheet" href="/mobile-layout.css?v=1">
+<style id="mobile-playing-card-fix">
+@media (max-width:700px) and (orientation:portrait) {
+  #stage #hand.myhand {
+    height:6.2%!important; bottom:16%!important;
+    grid-template-columns:repeat(14,minmax(0,1fr))!important;
+    align-items:stretch!important; gap:2px!important; padding:2px!important;
+  }
+  #stage #hand.myhand .mycard {
+    width:100%!important; height:100%!important; min-height:0!important;
+    max-height:none!important; aspect-ratio:2.5 / 3.5!important;
+    padding:2px!important; border-width:1px!important; border-radius:4px!important;
+  }
+  #stage #hand.myhand .local-card-face,
+  #stage #hand.myhand .court-card-img {
+    display:block!important; width:100%!important; height:100%!important;
+    min-width:0!important; min-height:0!important;
+    object-position:center!important;
+  }
+  #stage #hand.myhand .local-card-face { overflow:hidden!important; }
+  #stage #hand.myhand .court-card-img { object-fit:fill!important; background:#fffdf7!important; }
+  #stage #hand.myhand .local-pip-grid {
+    inset:17% 10% 13%!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:repeat(5,minmax(0,1fr))!important;
+  }
+  #stage #hand.myhand .local-pip {
+    font-family:Arial,"Helvetica Neue",sans-serif!important;
+    font-size:clamp(9px,2.5vw,16px)!important;
+    font-variant-emoji:text!important; line-height:1!important;
+  }
+  #stage #hand.myhand .local-corner {
+    font-family:Arial,"Helvetica Neue",sans-serif!important;
+    font-size:clamp(8px,2.1vw,12px)!important; line-height:.95!important;
+  }
+  #stage #hand.myhand .local-corner i {
+    font-size:1em!important; font-style:normal!important; font-variant-emoji:text!important;
+  }
+}
 
 </body></html>
