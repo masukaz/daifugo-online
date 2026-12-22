@@ -302,3 +302,11 @@ test('iPhone縦向きでも参考画像の横長ボードを隠さず、強制�
  assert.match(html,/width:min\(100vw,\s*141\.4752dvh,\s*1170px\)!important/);
  assert.match(html,/aspect-ratio:1170 \/ 827!important/);
 });
+
+
+test('iPhone縦向きでもCPU盤とオンライン盤を画面高いっぱいに表示し、横長盤を縮小表示しない',()=>{
+ assert.match(html,/@media\(max-width:700px\) and \(orientation:portrait\)\{[\s\S]*?#stage\{[\s\S]*?height:100dvh!important;[\s\S]*?aspect-ratio:auto!important/);
+ assert.match(html,/#onlineGamePanel \.board\{[\s\S]*?width:100vw!important;height:100dvh!important;[\s\S]*?aspect-ratio:auto!important/);
+ assert.match(html,/#onlineGamePanel \.seat\.top\{[\s\S]*?width:26%!important/);
+ assert.match(html,/#onlineGamePanel \.seat\.bottom\{[\s\S]*?width:26%!important/);
+});
