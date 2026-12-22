@@ -3639,247 +3639,117 @@ $('inviteBtn').onclick=()=>{
 
 </script>
 \n
-<style>
-/* Ver.118: iPhone CPU table portrait-first player plaques. */
-@media(max-width:700px){
- #stage .profile.pt{left:52%!important;top:5.8%!important;width:17%!important;height:31%!important}
- #stage .profile.pl{left:1%!important;top:25%!important;width:18.5%!important;height:33%!important}
- #stage .profile.pr{right:1%!important;top:27%!important;width:18.5%!important;height:33%!important}
- #stage .profile.pb{left:7%!important;bottom:15.5%!important;width:18.5%!important;height:31%!important}
- #stage .profile{padding:2px!important;border-width:3px!important}
- #stage .profile .rank{height:8%!important;flex:0 0 8%!important;font-size:clamp(8px,1.45vw,11px)!important}
- #stage .profile .stats{height:7%!important;flex:0 0 7%!important;font-size:clamp(7px,1.15vw,9px)!important}
- #stage .profile .avatar{flex:1 1 0!important;min-height:0!important;height:auto!important;margin:2px!important;overflow:hidden!important}
- #stage .profile .avatar img.avatarPortrait{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 20%!important;transform:scale(1.08)!important}
- #stage .profile .name{height:8%!important;flex:0 0 8%!important;font-size:clamp(9px,1.55vw,12px)!important}
- #stage .profile .remain{height:8%!important;flex:0 0 8%!important;font-size:clamp(7px,1.15vw,9px)!important}
-}
-</style>
 
 <style>
-/* Ver.119: make the local CPU hand fully visible and reliably tappable on phones. */
+/* Ver.123: single authoritative mobile layout; replaces conflicting Ver.118-122 overrides. */
 @media(max-width:700px){
- #stage .myhand{
-  left:1%!important;right:25%!important;width:74%!important;
-  bottom:16.8%!important;height:23%!important;
-  display:flex!important;flex-wrap:nowrap!important;align-items:flex-end!important;
-  justify-content:flex-start!important;gap:0!important;
-  overflow-x:auto!important;overflow-y:hidden!important;
-  padding:0 2px 3px!important;box-sizing:border-box!important;
-  z-index:7!important;-webkit-overflow-scrolling:touch!important;
-  touch-action:pan-x!important;scrollbar-width:thin;
- }
- #stage .myhand .mycard{
-  flex:0 0 43px!important;width:43px!important;min-width:43px!important;max-width:43px!important;
-  height:92%!important;margin-right:-26px!important;padding:2px!important;
-  position:relative!important;overflow:hidden!important;box-sizing:border-box!important;
-  cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important;
-  border:2px solid #fff4d9!important;border-radius:5px!important;
-  background:linear-gradient(145deg,#fff 0%,#fffdf5 55%,#e8dcc6 100%)!important;
- }
- #stage .myhand .mycard:last-child{margin-right:0!important}
- #stage .myhand .mycard.sel{z-index:30!important;transform:translateY(-13%)!important;outline:2px solid #e4bb59!important}
- #stage .myhand .local-card-face{width:100%!important;height:100%!important}
- #stage .myhand .local-corner{font-size:12px!important;line-height:.95!important;left:3%!important;top:2%!important}
- #stage .myhand .local-corner i{font-size:12px!important;font-style:normal!important}
- #stage .myhand .local-corner-bottom{left:auto!important;right:3%!important;top:auto!important;bottom:2%!important}
- #stage .myhand .local-pip-grid{inset:18% 5% 15%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
- #stage .myhand .local-pip{font-family:Arial,sans-serif!important;font-size:16px!important;font-weight:900!important;line-height:1!important;text-shadow:none!important}
- #stage .myhand .local-ace{font-size:31px!important}
- #stage .myhand .court-card-img{width:100%!important;height:100%!important;object-fit:fill!important}
- #stage .controls{right:1%!important;bottom:39%!important;width:23%!important;height:25%!important;z-index:5!important}
- #stage .status{left:26%!important;width:47%!important;bottom:16.5%!important;z-index:6!important}
- #stage .chatbar{z-index:8!important}
- #stage .myhand .mycard:active{filter:brightness(1.08)}
-}
-</style>
-
-<style>
-/* Ver.120: two-row, non-overlapping 14-card hand for touch play. */
-@media(max-width:700px){
- #stage .myhand{
-  left:1%!important;right:25%!important;width:74%!important;
-  bottom:16.8%!important;height:23%!important;
-  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
-  grid-template-rows:repeat(2,minmax(0,1fr))!important;
-  gap:3px!important;padding:2px!important;
+ body{padding:0!important}
+ #stage{
+  width:100%!important;max-width:100vw!important;
+  margin:0!important;border-width:3px!important;
   overflow:hidden!important;box-sizing:border-box!important;
-  z-index:7!important;touch-action:manipulation!important;
  }
- #stage .myhand .mycard{
-  display:block!important;position:relative!important;
-  width:100%!important;min-width:0!important;max-width:none!important;
-  height:100%!important;min-height:0!important;flex:none!important;
-  margin:0!important;padding:2px!important;overflow:hidden!important;
-  border:2px solid #fff4d9!important;border-radius:5px!important;
-  background:linear-gradient(145deg,#fff 0%,#fffdf5 55%,#e8dcc6 100%)!important;
-  box-sizing:border-box!important;cursor:pointer!important;
-  pointer-events:auto!important;touch-action:manipulation!important;
+ #stage .top{height:7%!important}
+ #stage .profile{
+  box-sizing:border-box!important;padding:2px!important;
+  border-width:3px!important;z-index:16!important;
+  display:flex!important;flex-direction:column!important;
  }
- #stage .myhand .mycard.sel{
-  z-index:30!important;transform:translateY(-5px)!important;
-  outline:2px solid #e4bb59!important;box-shadow:0 0 0 2px #6b4b20!important;
+ #stage .profile.pt{
+  left:41.5%!important;right:auto!important;top:7%!important;
+  width:17%!important;height:27%!important;
  }
- #stage .myhand .local-card-face,#stage .myhand .court-card-img{width:100%!important;height:100%!important}
- #stage .myhand .local-corner{font-size:clamp(9px,2.5vw,12px)!important;line-height:.95!important;left:3%!important;top:2%!important}
- #stage .myhand .local-corner i{font-size:clamp(9px,2.4vw,12px)!important;font-style:normal!important}
- #stage .myhand .local-corner-bottom{left:auto!important;right:3%!important;top:auto!important;bottom:2%!important}
- #stage .myhand .local-pip-grid{inset:18% 4% 15%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
- #stage .myhand .local-pip{font-family:Arial,sans-serif!important;font-size:clamp(12px,3.8vw,17px)!important;font-weight:900!important;line-height:1!important;text-shadow:none!important}
- #stage .myhand .local-ace{font-size:clamp(22px,6vw,32px)!important}
- #stage .myhand .court-card-img{object-fit:fill!important}
- #stage .controls{right:1%!important;bottom:39%!important;width:23%!important;height:25%!important;z-index:5!important}
- #stage .status{left:3%!important;width:70%!important;bottom:40%!important;z-index:6!important}
- #stage .chatbar{z-index:8!important}
-}
-</style>
-
-<style>
-/* Ver.121: restore a usable single-row swipeable hand; undo broken 7x2 grid. */
-@media(max-width:700px){
+ #stage .profile.pl{
+  left:1.5%!important;right:auto!important;top:27%!important;
+  width:17%!important;height:29%!important;
+ }
+ #stage .profile.pr{
+  left:auto!important;right:1.5%!important;top:27%!important;
+  width:17%!important;height:29%!important;
+ }
+ #stage .profile.pb{
+  left:1.5%!important;right:auto!important;top:auto!important;
+  bottom:16%!important;width:17%!important;height:26%!important;
+ }
+ #stage .profile .rank{font-size:clamp(8px,2.1vw,13px)!important;flex:0 0 13%!important;min-height:0!important}
+ #stage .profile .stats{font-size:clamp(7px,1.6vw,10px)!important;flex:0 0 9%!important;min-height:0!important}
+ #stage .profile .avatar{flex:1 1 auto!important;min-height:0!important;height:auto!important;margin:2px!important;overflow:hidden!important}
+ #stage .profile .avatar img.avatarPortrait{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 25%!important}
+ #stage .profile .name,#stage .profile .remain{font-size:clamp(8px,1.7vw,11px)!important;flex:0 0 9%!important;min-height:0!important;padding:1px!important}
+ #stage .playarea{left:29%!important;top:35%!important;width:42%!important;height:35%!important;z-index:2!important}
  #stage #hand.myhand{
-  position:absolute!important;left:23%!important;right:24%!important;width:53%!important;
-  bottom:16.7%!important;height:22.5%!important;
-  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-  align-items:flex-end!important;justify-content:flex-start!important;
-  gap:0!important;padding:2px 4px 4px!important;
-  overflow-x:auto!important;overflow-y:hidden!important;
-  box-sizing:border-box!important;z-index:20!important;
+  position:absolute!important;left:19%!important;right:22%!important;width:59%!important;
+  top:auto!important;bottom:16%!important;height:23%!important;
+  display:flex!important;flex-flow:row nowrap!important;align-items:flex-end!important;
+  justify-content:flex-start!important;gap:0!important;padding:3px 4px 4px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+  box-sizing:border-box!important;z-index:24!important;
   -webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;
-  scrollbar-width:thin;scrollbar-color:#c6a46b #173d2a;
  }
  #stage #hand.myhand .mycard{
-  position:relative!important;display:flex!important;flex:0 0 58px!important;
-  width:58px!important;min-width:58px!important;max-width:58px!important;
-  height:94%!important;min-height:0!important;margin:0 -25px 0 0!important;
-  padding:3px!important;overflow:hidden!important;box-sizing:border-box!important;
-  border:2px solid #fff1d3!important;border-radius:6px!important;
-  background:linear-gradient(145deg,#fff 0%,#fffdf7 68%,#e8dfce 100%)!important;
-  color:#171717!important;cursor:pointer!important;pointer-events:auto!important;
-  touch-action:manipulation!important;
+  display:flex!important;flex:0 0 52px!important;width:52px!important;
+  min-width:52px!important;max-width:52px!important;height:96%!important;
+  margin:0 -21px 0 0!important;padding:3px!important;position:relative!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+  background:#fffdf7!important;color:#171717!important;border:2px solid #ead8b6!important;
+  border-radius:6px!important;cursor:pointer!important;touch-action:manipulation!important;
  }
  #stage #hand.myhand .mycard:last-child{margin-right:0!important}
  #stage #hand.myhand .mycard.sel{
-  z-index:40!important;transform:translateY(-12px)!important;
-  outline:2px solid #e4bd69!important;
-  box-shadow:0 8px 14px #00180f99,0 0 0 2px #6b4b20!important;
+  z-index:40!important;transform:translateY(-10px)!important;
+  outline:2px solid #e4bd69!important;box-shadow:0 5px 12px #00180f99!important;
  }
- #stage #hand.myhand .local-card-face,
- #stage #hand.myhand .court-card-img{
+ #stage #hand.myhand .local-card-face,#stage #hand.myhand .court-card-img{
   display:block!important;width:100%!important;height:100%!important;
   min-width:0!important;min-height:0!important;object-fit:fill!important;
  }
- #stage #hand.myhand .local-corner{
-  font-size:14px!important;line-height:.95!important;left:3%!important;top:2%!important
+ #stage #hand.myhand .local-pip{
+  font-family:Arial,"Helvetica Neue",sans-serif!important;
+  font-variant-emoji:text!important;font-size:clamp(13px,3.4vw,19px)!important;
+  font-weight:700!important;line-height:1!important;text-shadow:none!important;
  }
- #stage #hand.myhand .local-corner i{font-size:12px!important;font-style:normal!important}
- #stage #hand.myhand .local-corner-bottom{left:auto!important;right:3%!important;top:auto!important;bottom:2%!important}
- #stage #hand.myhand .local-pip-grid{inset:19% 7% 16%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
- #stage #hand.myhand .local-pip{font-family:Georgia,'Times New Roman',serif!important;font-size:19px!important;font-weight:900!important;line-height:1!important;text-shadow:none!important}
- #stage #hand.myhand .local-ace{font-size:38px!important}
- #stage #hand.myhand .local-ornate{inset:18% 10%!important}
- #stage .profile.pb{left:6%!important;width:16%!important;bottom:16.5%!important;height:25%!important}
- #stage .controls{right:1%!important;width:22%!important;height:27%!important;z-index:12!important}
- #stage .status{left:25%!important;width:49%!important;bottom:15.9%!important;z-index:13!important}
-}
-</style>
-
-<style>
-/* Ver.122: final mobile geometry override for the actual local CPU board. */
-@media(max-width:700px){
- #stage{width:100%!important;max-width:100vw!important;overflow:hidden!important;box-sizing:border-box!important}
+ #stage #hand.myhand .local-corner{
+  font-family:Arial,"Helvetica Neue",sans-serif!important;
+  font-size:clamp(10px,2.5vw,14px)!important;line-height:.95!important;
+ }
+ #stage #hand.myhand .local-corner i{
+  font-size:1em!important;font-style:normal!important;
+  font-variant-emoji:text!important;
+ }
+ #stage #hand.myhand .local-ace{font-size:clamp(24px,6vw,38px)!important;font-variant-emoji:text!important}
  #stage .controls{
-  position:absolute!important;right:2%!important;left:auto!important;
-  bottom:18%!important;width:21%!important;max-width:21%!important;
-  height:auto!important;min-width:0!important;box-sizing:border-box!important;
-  display:flex!important;flex-direction:column!important;align-items:stretch!important;
-  gap:5px!important;z-index:30!important;overflow:visible!important;
+  position:absolute!important;left:auto!important;right:1.5%!important;
+  top:auto!important;bottom:16%!important;width:19%!important;max-width:19%!important;
+  height:28%!important;min-width:0!important;padding:2%!important;
+  display:flex!important;flex-direction:column!important;justify-content:space-around!important;
+  align-items:stretch!important;gap:3px!important;box-sizing:border-box!important;
+  border-width:5px!important;z-index:30!important;overflow:hidden!important;
  }
  #stage .controls button{
   position:relative!important;left:auto!important;right:auto!important;
   width:100%!important;min-width:0!important;max-width:100%!important;
-  box-sizing:border-box!important;white-space:normal!important;
-  font-size:clamp(11px,2.3vw,16px)!important;padding:7px 2px!important;
+  padding:5px 2px!important;font-size:clamp(10px,2.2vw,14px)!important;
+  line-height:1.15!important;white-space:normal!important;box-sizing:border-box!important;
  }
- #stage .controls .timer,#stage .controls .autopass{
-  position:relative!important;left:auto!important;right:auto!important;
-  width:100%!important;min-width:0!important;max-width:100%!important;
-  box-sizing:border-box!important;text-align:center!important;
-  font-size:clamp(9px,1.8vw,12px)!important;
+ #stage .controls .timer{
+  position:relative!important;width:100%!important;min-width:0!important;
+  padding:2px!important;font-size:clamp(8px,1.8vw,11px)!important;
+  white-space:nowrap!important;box-sizing:border-box!important;
  }
  #stage .controls .autopass{
-  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-  justify-content:center!important;align-items:center!important;gap:2px!important;
+  position:relative!important;width:100%!important;min-width:0!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;gap:2px!important;font-size:clamp(7px,1.5vw,10px)!important;
  }
- #stage .controls .autopass button{width:38%!important;flex:1 1 0!important}
- #stage #hand.myhand{
-  left:20%!important;right:25%!important;width:55%!important;
-  bottom:17%!important;height:22%!important;
-  display:flex!important;flex-flow:row nowrap!important;
-  overflow-x:auto!important;overflow-y:hidden!important;
-  justify-content:flex-start!important;align-items:flex-end!important;
-  z-index:24!important;box-sizing:border-box!important;
- }
- #stage #hand.myhand .mycard{
-  flex:0 0 47px!important;width:47px!important;min-width:47px!important;
-  max-width:47px!important;height:96%!important;
-  margin:0 -17px 0 0!important;box-sizing:border-box!important;
-  overflow:hidden!important;position:relative!important;
- }
- #stage #hand.myhand .mycard:last-child{margin-right:0!important}
- #stage #hand.myhand .local-card-face,#stage #hand.myhand .court-card-img{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:fill!important;min-width:0!important;min-height:0!important;
- }
- #stage #hand.myhand .local-pip{font-size:15px!important;line-height:1!important}
- #stage #hand.myhand .local-corner{font-size:11px!important;line-height:1!important}
- #stage .profile.pb{
-  left:2%!important;right:auto!important;width:17%!important;
-  bottom:17%!important;height:26%!important;z-index:18!important;
- }
- #stage .profile.pt{left:42%!important;right:auto!important;width:17%!important}
- #stage .profile.pl{left:2%!important;width:17%!important}
- #stage .profile.pr{right:2%!important;width:17%!important}
+ #stage .controls .autopass button{width:42%!important;flex:1 1 0!important;padding:3px 1px!important}
  #stage .status{
-  left:20%!important;right:24%!important;width:56%!important;
-  bottom:17%!important;z-index:19!important;box-sizing:border-box!important;
+  left:19%!important;right:22%!important;width:59%!important;
+  top:auto!important;bottom:14.8%!important;z-index:22!important;
+  font-size:clamp(8px,1.8vw,11px)!important;
  }
-}
-</style>
-
-<style>
-/* Ver.122: render suit glyphs as text on iOS and separate hand from controls. */
-@media(max-width:700px){
- #stage .myhand,#stage #hand.myhand{
-  left:22%!important;right:25%!important;width:53%!important;
-  bottom:16.5%!important;height:23%!important;
-  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-  align-items:flex-end!important;gap:0!important;overflow-x:auto!important;overflow-y:hidden!important;
-  padding:2px 4px 4px!important;box-sizing:border-box!important;
-  -webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;
-  z-index:18!important;
- }
- #stage .myhand .mycard,#stage #hand.myhand .mycard{
-  flex:0 0 58px!important;width:58px!important;min-width:58px!important;max-width:58px!important;
-  height:94%!important;margin:0 -27px 0 0!important;padding:3px!important;
-  display:flex!important;position:relative!important;overflow:hidden!important;
-  box-sizing:border-box!important;background:#fffdf7!important;color:#171717!important;
- }
- #stage .myhand .mycard:last-child,#stage #hand.myhand .mycard:last-child{margin-right:0!important}
- #stage .local-pip,#stage .local-corner i,#stage .local-ace{
-  font-family:Arial,"Helvetica Neue",sans-serif!important;
-  font-variant-emoji:text!important;font-weight:700!important;
-  text-shadow:none!important;
- }
- #stage .local-pip{font-size:clamp(13px,3vw,19px)!important;line-height:1!important}
- #stage .local-corner{font-family:Arial,sans-serif!important;font-size:13px!important}
- #stage .local-corner i{font-size:12px!important;font-style:normal!important}
- #stage .controls{
-  right:2%!important;left:auto!important;width:20%!important;height:25%!important;
-  bottom:2%!important;padding:2%!important;z-index:22!important;
- }
- #stage .controls button{font-size:clamp(10px,2.4vw,15px)!important;padding:3%!important}
- #stage .controls .timer{font-size:clamp(8px,1.9vw,12px)!important;white-space:nowrap!important}
+ #stage .chatbar{left:0!important;right:0!important;bottom:0!important;height:14.5%!important;z-index:35!important}
+ #stage #handTools{display:none!important}
+ #stage .backstack{z-index:4!important}
 }
 </style>
 </body></html>
