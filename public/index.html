@@ -3075,6 +3075,37 @@ $('inviteBtn').onclick=()=>{
     #stage .profile .stats{font-size:clamp(6px,1.6vw,9px)!important}
     #stage .profile .name,#stage .profile .remain{font-size:clamp(7px,1.8vw,10px)!important}
   }
+
+/* Ver. next — portrait-first player plaques (final cascade override) */
+#stage .profile .rank{
+  height:9%!important;flex:0 0 9%!important;
+  min-height:0!important;padding:1px 0!important;
+}
+#stage .profile .stats{
+  height:7%!important;flex:0 0 7%!important;
+  min-height:0!important;padding:1px 0!important;
+}
+#stage .profile .avatar{
+  display:block!important;position:relative!important;
+  flex:1 1 0!important;height:auto!important;
+  min-height:0!important;min-width:0!important;
+  margin:2px!important;overflow:hidden!important;
+}
+#stage .profile .avatar img.avatarPortrait{
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;
+  object-fit:cover!important;object-position:center 22%!important;
+}
+#stage .profile .name{
+  height:8%!important;flex:0 0 8%!important;
+  min-height:0!important;padding:1px 0!important;
+}
+#stage .profile .remain{
+  height:8%!important;flex:0 0 8%!important;
+  min-height:0!important;padding:1px 0!important;
+}
+
 </style><div class="board"><div class="topline" aria-label="ゲームメニュー">
   <button id="onlineGameStartBtn" type="button" disabled aria-label="ゲーム開始・対局中">ゲーム開始</button>
   <button id="onlineGameLobbyBtn" type="button">ロビーに戻る</button>
