@@ -3165,6 +3165,47 @@ $('inviteBtn').onclick=()=>{
   #stage .controls{right:.8%!important;width:22%!important}
 }
 
+
+  /* Ver.119 — fix the ONLINE table rendered on iPhone (not the local CPU board). */
+  #onlineGamePanel .seat img{
+    object-fit:contain!important;object-position:center center!important;
+    background:#e8d7b5!important;
+  }
+  #onlineGamePanel .actions{
+    bottom:calc(17% + 18% + 8px)!important;
+    right:1%!important;z-index:9!important;
+  }
+  #onlineGamePanel #onlineOwnHand{
+    padding-right:5px!important;overflow-x:auto!important;overflow-y:hidden!important;
+    scroll-padding-right:12px!important;
+  }
+  #onlineGamePanel #onlineOwnHand .playingcard{
+    flex:0 0 42px!important;width:42px!important;height:62px!important;
+    margin-left:-8px!important;overflow:hidden!important;
+  }
+  #onlineGamePanel #onlineOwnHand .playingcard:first-child{margin-left:0!important}
+  @media(max-width:700px){
+    #onlineGamePanel .seat img{
+      width:calc(100% - 6px)!important;height:clamp(48px,8vh,62px)!important;
+      object-fit:contain!important;object-position:center center!important;
+      background:#e8d7b5!important;margin:2px auto!important;
+    }
+    #onlineGamePanel .actions{
+      bottom:calc(18% + 18% + 8px)!important;
+      right:1%!important;width:clamp(118px,25vw,148px)!important;
+      min-height:clamp(88px,12vh,108px)!important;
+      padding:24px 7px 7px!important;gap:3px!important;
+    }
+    #onlineGamePanel .actions .online-countdown{font-size:10px!important;padding:2px!important}
+    #onlineGamePanel #onlineOwnHand .playingcard{
+      flex-basis:clamp(39px,6vw,43px)!important;
+      width:clamp(39px,6vw,43px)!important;
+      height:clamp(57px,8vh,64px)!important;
+      margin-left:-8px!important;
+    }
+    #onlineGamePanel #onlineOwnHand .playingcard:first-child{margin-left:0!important}
+    #onlineGamePanel .handarea{overflow:visible!important}
+  }
 </style><div class="board"><div class="topline" aria-label="ゲームメニュー">
   <button id="onlineGameStartBtn" type="button" disabled aria-label="ゲーム開始・対局中">ゲーム開始</button>
   <button id="onlineGameLobbyBtn" type="button">ロビーに戻る</button>
