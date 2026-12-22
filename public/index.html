@@ -3106,6 +3106,65 @@ $('inviteBtn').onclick=()=>{
   min-height:0!important;padding:1px 0!important;
 }
 
+
+/* Ver.118 — iPhone final visibility pass: full portraits, readable cards, clear hand. */
+#stage .profile .avatar{
+  flex:1 1 0!important;min-height:0!important;
+  background:linear-gradient(135deg,#e9dcc3,#c9b58e)!important;
+}
+#stage .profile .avatar img.avatarPortrait{
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:linear-gradient(135deg,#e9dcc3,#c9b58e)!important;
+}
+/* Keep all thirteen cards inside the hand lane, clear of the oval action console. */
+#stage .myhand{
+  left:25%!important;right:auto!important;width:50%!important;
+  bottom:16.5%!important;height:22%!important;
+  overflow:hidden!important;justify-content:flex-start!important;
+  padding:0 2px!important;z-index:16!important;
+}
+#stage .mycard{
+  flex:0 0 clamp(30px,5.05vw,36px)!important;
+  width:clamp(30px,5.05vw,36px)!important;
+  min-width:clamp(30px,5.05vw,36px)!important;
+  max-width:clamp(30px,5.05vw,36px)!important;
+  height:88%!important;margin-right:clamp(-11px,-1.55vw,-9px)!important;
+  padding:1px!important;overflow:hidden!important;
+}
+#stage .mycard:last-child{margin-right:0!important}
+#stage .mycard .local-pip-grid{inset:19% 12% 14%!important}
+#stage .mycard .local-pip{
+  font-size:clamp(11px,1.95vw,14px)!important;
+  line-height:1!important;font-weight:800!important;
+}
+#stage .mycard .local-corner{
+  top:2%!important;left:4%!important;font-size:clamp(9px,1.45vw,11px)!important;
+  line-height:.92!important;
+}
+#stage .mycard .local-corner i{font-size:.82em!important}
+#stage .mycard .local-corner-bottom{top:auto!important;left:auto!important;right:4%!important;bottom:2%!important}
+#stage .mycard .local-ace{font-size:clamp(24px,4vw,30px)!important}
+#stage .mycard .local-ornate{inset:18% 12% 12%!important}
+#stage .controls{
+  right:1%!important;left:auto!important;width:22%!important;
+  z-index:32!important;
+}
+@media(max-width:700px){
+  #stage .profile .avatar{min-height:0!important;flex:1 1 0!important}
+  #stage .profile .avatar img.avatarPortrait{object-fit:contain!important;object-position:center center!important}
+  #stage .myhand{left:24%!important;width:51%!important;right:auto!important;overflow:hidden!important}
+  #stage .mycard{
+    flex-basis:clamp(29px,5vw,35px)!important;
+    width:clamp(29px,5vw,35px)!important;
+    min-width:clamp(29px,5vw,35px)!important;
+    max-width:clamp(29px,5vw,35px)!important;
+    margin-right:clamp(-11px,-1.5vw,-8px)!important;
+  }
+  #stage .mycard .local-pip{font-size:clamp(10px,1.9vw,13px)!important}
+  #stage .controls{right:.8%!important;width:22%!important}
+}
+
 </style><div class="board"><div class="topline" aria-label="ゲームメニュー">
   <button id="onlineGameStartBtn" type="button" disabled aria-label="ゲーム開始・対局中">ゲーム開始</button>
   <button id="onlineGameLobbyBtn" type="button">ロビーに戻る</button>
