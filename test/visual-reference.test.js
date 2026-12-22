@@ -313,7 +313,7 @@ test('iPhone縦向きでもCPU盤とオンライン盤を画面高いっぱい�
 
 
 test('CPU対局中はオンライン接続パネルを盤面に重ねず、ロビーでのみ表示する',()=>{
- assert.match(html,/function start\(\)\{[\s\S]*?connectionPanel=\$\('onlineConnectPanel'\);if\(connectionPanel\)connectionPanel\.style\.display='none'/);
+ assert.match(html,/function start\(\)\{[\s\S]*?if\(typeof document!=='undefined'\)\{const connectionPanel=document\.getElementById\('onlineConnectPanel'\);if\(connectionPanel\)connectionPanel\.style\.display='none'/);
  assert.match(html,/\$\('openLobby'\)\.onclick=\(\)=>\{\$\('lobbyOverlay'\)\.style\.display='block';const panel=\$\('onlineConnectPanel'\);if\(panel\)panel\.style\.display='block'/);
- assert.match(html,/\$\('closeLobby'\)\.onclick=\(\)=>\{\$\('lobbyOverlay'\)\.style\.display='none';const panel=\$\('onlineConnectPanel'\);if\(panel&&started\)panel\.style\.display='none'/);
+ assert.match(html,/\$\('closeLobby'\)\.onclick=\(\)=>\{\$\('lobbyOverlay'\)\.style\.display='none';const panel=\$\('onlineConnectPanel'\);if\(panel\)panel\.style\.display='none'/);
 });
