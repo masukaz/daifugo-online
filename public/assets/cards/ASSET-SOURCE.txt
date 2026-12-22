@@ -1,0 +1,3 @@
+Court-card artwork source: OpenDecks Public Domain / CC0 Playing Cards
+Repository: https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards
+License: CC0 1.0 / public domain. The card SVGs are stored locally for reliable rendering.
