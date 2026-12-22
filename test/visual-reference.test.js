@@ -295,3 +295,10 @@ test('CPUローカル卓の4席すべてに実画像アバターと表示領域�
  assert.ok(html.includes('object-fit:cover!important;'),'肖像画像のトリミング設定');
  assert.ok(html.includes('#stage .profile .avatar{'),'肖像の表示領域');
  assert.ok(html.includes('position:relative!important;flex:1 1 auto!important;'),'肖像領域の高さ確保');
+
+test('iPhone縦向きでも参考画像の横長ボードを隠さず、強制回転メッセージを出さない',()=>{
+ assert.doesNotMatch(html,/画面を横向きにしてください/);
+ assert.doesNotMatch(html,/#onlineGamePanel \.board\{visibility:hidden!important\}/);
+ assert.match(html,/width:min\(100vw,\s*141\.4752dvh,\s*1170px\)!important/);
+ assert.match(html,/aspect-ratio:1170 \/ 827!important/);
+});
