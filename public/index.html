@@ -4054,4 +4054,39 @@ $('inviteBtn').onclick=()=>{
  #stage .backstack{z-index:4!important}
 }
 </style>
+
+<style>
+/* Ver.125: restore real playing-card proportions on portrait iPhones.
+   The previous 14-column grid stretched each card to the full 22vh hand row. */
+@media(max-width:700px) and (orientation:portrait){
+ #stage #hand.myhand{
+  left:2%!important;right:2%!important;width:96%!important;
+  top:auto!important;bottom:16%!important;height:116px!important;
+  display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:0!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  padding:3px 4px 5px!important;box-sizing:border-box!important;
+  -webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important;
+  z-index:24!important;
+ }
+ #stage #hand.myhand .mycard{
+  flex:0 0 68px!important;width:68px!important;min-width:68px!important;
+  max-width:68px!important;height:108px!important;min-height:108px!important;
+  margin:0 0 0 -23px!important;padding:2px!important;
+  display:block!important;overflow:hidden!important;
+  box-sizing:border-box!important;
+ }
+ #stage #hand.myhand .mycard:first-child{margin-left:0!important}
+ #stage #hand.myhand .mycard .local-card-face,
+ #stage #hand.myhand .mycard .court-card-img{
+  display:block!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;object-fit:fill!important;
+ }
+ #stage #hand.myhand .mycard .local-pip-grid{inset:17% 10% 13%!important}
+ #stage #hand.myhand .mycard .local-pip{font-size:clamp(16px,3.2vw,22px)!important}
+ #stage #hand.myhand .mycard .local-corner{font-size:13px!important}
+ #stage #hand.myhand .mycard .local-corner i{font-size:11px!important}
+}
+</style>
+
 </body></html>
