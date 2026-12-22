@@ -22,7 +22,7 @@ function restoreRooms(rows, now = Date.now()) {
   const restored = new Map();
   for (const raw of rows) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
-    if (typeof raw.code !== 'string' || !/^\\d{6}$/.test(raw.code)) continue;
+    if (typeof raw.code !== 'string' || !/^\d{6}$/.test(raw.code)) continue;
     if (!Array.isArray(raw.players) || raw.players.length > 4) continue;
     if (raw.players.some(p => !p || typeof p !== 'object' ||
       typeof p.id !== 'string' || !p.id || !Number.isInteger(p.seat) ||
