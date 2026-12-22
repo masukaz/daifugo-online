@@ -1,15 +1,20 @@
 'use strict';
 
 function serializeRooms(rooms, now = Date.now()) {
-  return [...rooms.values()].map(room => ({
-    ...room,
-    players: [...room.players.values()].map(player => ({
-      ...player,
-      ws: null,
-      connected: false,
-      disconnectedAt: player.connected ? now : (player.disconnectedAt || now)
-    }))
-  }));
+  return [...rooms.values()].map(room => {
+    // Runtime timers are process-local handles and cannot be JSON-snapshotted.
+    // In particular, CPU turn timers contain circular Node.js timer references.
+    const { cpuTimer, ...persistedRoom } = room;
+    return {
+      ...persistedRoom,
+      players: [...room.players.values()].map(player => ({
+        ...player,
+        ws: null,
+        connected: false,
+        disconnectedAt: player.connected ? now : (player.disconnectedAt || now)
+      }))
+    };
+  });
 }
 
 function restoreRooms(rows, now = Date.now()) {
@@ -17,7 +22,7 @@ function restoreRooms(rows, now = Date.now()) {
   const restored = new Map();
   for (const raw of rows) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
-    if (typeof raw.code !== 'string' || !/^\d{6}$/.test(raw.code)) continue;
+    if (typeof raw.code !== 'string' || !/^\\d{6}$/.test(raw.code)) continue;
     if (!Array.isArray(raw.players) || raw.players.length > 4) continue;
     if (raw.players.some(p => !p || typeof p !== 'object' ||
       typeof p.id !== 'string' || !p.id || !Number.isInteger(p.seat) ||
