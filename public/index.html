@@ -1729,8 +1729,9 @@ render();
  modal.querySelector('#pickName').value=saved.name||'あなた';
  grid.children[selected].click();
  function apply(){
-  const seats=[...document.querySelectorAll('.profile .avatar')];
-  if(seats[0]){let im=seats[0].querySelector('img.avatarPortrait');if(!im){im=document.createElement('img');im.className='avatarPortrait';seats[0].appendChild(im)}im.src=portraits[selected];}
+  // The avatar picker belongs only to the local player. Never overwrite CPU/opponent seats.
+  const ownSeat=document.querySelector('#stage .profile.pb .avatar');
+  if(ownSeat){let im=ownSeat.querySelector('img.avatarPortrait');if(!im){im=document.createElement('img');im.className='avatarPortrait';ownSeat.appendChild(im)}im.src=portraits[selected];}
   const nm=modal.querySelector('#pickName').value.trim()||'あなた';
   const name=document.querySelector('.pb .name');if(name)name.textContent=nm;
   const onlineName=document.getElementById('onlinePlayerName');if(onlineName)onlineName.value=nm;
