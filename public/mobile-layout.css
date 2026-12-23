@@ -170,3 +170,57 @@
   #stage #hand.myhand .local-ace .suit-mark{width:46%!important;height:46%!important}
   #stage #hand.myhand .court-card-img{object-fit:contain!important}
 }
+
+
+/* Mobile refinement: keep the action dial clear of the right avatar and enlarge the local seat. */
+@media (max-width:700px) and (orientation:portrait){
+  #stage .controls{
+    top:53%!important;right:2%!important;left:auto!important;
+    width:18%!important;max-width:18%!important;height:19%!important;
+    z-index:32!important;
+  }
+  #stage .profile.pb{
+    left:39%!important;right:auto!important;bottom:32%!important;
+    width:22%!important;height:15%!important;z-index:18!important;
+  }
+  #stage .profile.pb .rank{flex-basis:13%!important}
+  #stage .profile.pb .stats{flex-basis:9%!important}
+  #stage .profile.pb .name,#stage .profile.pb .remain{flex-basis:9%!important}
+  #stage .profile.pb .avatar{margin:2px!important}
+  #stage #hand.myhand{
+    bottom:16%!important;height:16%!important;
+    overflow:visible!important;
+  }
+  #stage #hand.myhand .mycard{
+    border:1.5px solid #b9a47e!important;
+    border-radius:5px!important;
+    background:linear-gradient(155deg,#fffefa 0%,#f8f2e4 58%,#e9dec8 100%)!important;
+    box-shadow:0 2px 5px #00180f88,inset 0 0 0 1px #fff!important;
+  }
+  #stage #hand.myhand .mycard .local-card-face,
+  #stage #hand.myhand .mycard .court-card-img{
+    object-fit:contain!important;
+  }
+  #stage #hand.myhand .local-pip-grid{
+    inset:17% 12% 14%!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:repeat(5,minmax(0,1fr))!important;
+  }
+  #stage #hand.myhand .local-pip .suit-mark{
+    width:68%!important;height:68%!important;
+  }
+  #stage #hand.myhand .local-pip.flip .suit-mark{transform:rotate(180deg)!important}
+  #stage #hand.myhand .local-corner{
+    font-size:clamp(10px,2.5vw,14px)!important;
+    line-height:.9!important;
+  }
+  #stage #hand.myhand .local-corner .suit-mark{
+    width:.82em!important;height:.82em!important;
+  }
+  #stage #hand.myhand .local-corner-bottom{
+    transform:rotate(180deg)!important;
+  }
+  #stage #hand.myhand .local-ace .suit-mark{
+    width:52%!important;height:52%!important;
+  }
+}
