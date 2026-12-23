@@ -1,116 +1,165 @@
-/* Clean mobile board layout. This stylesheet is intentionally loaded last.
-   Desktop styles and game logic are untouched. */
+/* Mobile portrait layout — single source of truth.
+   Desktop board and game logic remain unchanged. */
 @media (max-width:700px) and (orientation:portrait) {
-  html, body { margin:0!important; padding:0!important; width:100%!important; overflow-x:hidden!important; }
+  :root { color-scheme: light; }
+  html, body {
+    width:100%!important; height:100%!important; margin:0!important; padding:0!important;
+    overflow:hidden!important; overscroll-behavior:none;
+  }
+  body { background:#20150e!important; }
   #stage {
     position:relative!important; width:100vw!important; max-width:100vw!important;
-    height:100dvh!important; min-height:650px!important; margin:0!important;
-    aspect-ratio:auto!important; box-sizing:border-box!important; overflow:hidden!important;
+    height:100dvh!important; min-height:0!important; margin:0!important;
+    aspect-ratio:auto!important; overflow:hidden!important; border:3px ridge #a17a49!important;
+    box-sizing:border-box!important;
   }
-  #stage .top { left:0!important; top:0!important; width:100%!important; height:7.2%!important; padding:2px!important; gap:2px!important; }
-  #stage .top button { min-width:0!important; padding:2px!important; font-size:clamp(9px,2.7vw,13px)!important; white-space:nowrap!important; }
 
-  /* Player panels share one layout: label, rank, large portrait, name, cards remaining. */
+  /* Header */
+  #stage>.top {
+    left:0!important; top:0!important; width:100%!important; height:7.2%!important;
+    display:flex!important; gap:2px!important; padding:2px!important;
+  }
+  #stage>.top button {
+    min-width:0!important; padding:2px 1px!important;
+    font-size:clamp(8px,2.35vw,12px)!important; white-space:nowrap!important;
+  }
+  #stage .opts { top:7.3%!important; right:1%!important; gap:3px!important; }
+  #stage .opts>span { padding:2px 5px!important; font-size:clamp(7px,1.8vw,9px)!important; }
+
+  /* Four player panels: all portrait images remain fully visible. */
   #stage .profile {
     position:absolute!important; display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:20px 16px minmax(0,1fr) 18px 18px!important;
-    gap:2px!important; box-sizing:border-box!important; padding:4px!important;
-    min-width:0!important; min-height:0!important; overflow:hidden!important;
+    grid-template-rows:17px 15px minmax(0,1fr) 17px 17px!important;
+    gap:2px!important; min-width:0!important; min-height:0!important;
+    padding:3px!important; overflow:hidden!important; box-sizing:border-box!important;
     z-index:18!important; text-align:center!important;
   }
-  #stage .profile .rank,#stage .profile .stats,#stage .profile .name,#stage .profile .remain {
+  #stage .profile .rank,
+  #stage .profile .stats,
+  #stage .profile .name,
+  #stage .profile .remain {
     display:flex!important; align-items:center!important; justify-content:center!important;
     min-width:0!important; min-height:0!important; height:auto!important;
     margin:0!important; padding:1px!important; overflow:hidden!important;
-    white-space:nowrap!important; line-height:1.05!important; box-sizing:border-box!important;
+    white-space:nowrap!important; line-height:1.05!important;
+    font-size:clamp(7px,1.9vw,10px)!important;
   }
   #stage .profile .avatar {
-    display:block!important; position:relative!important; grid-row:3!important;
+    display:block!important; grid-row:3!important; position:relative!important;
     width:100%!important; height:100%!important; min-width:0!important; min-height:0!important;
-    margin:0!important; padding:0!important; overflow:hidden!important; box-sizing:border-box!important;
-    border:3px ridge #c8a66b!important; background:#17100b!important;
+    margin:0!important; padding:0!important; overflow:hidden!important;
+    border:2px ridge #c8a66b!important; background:#17100b!important;
   }
   #stage .profile .avatar img.avatarPortrait {
-    position:absolute!important; inset:0!important; display:block!important;
-    width:100%!important; height:100%!important; min-width:100%!important; min-height:100%!important;
-    max-width:none!important; max-height:none!important; object-fit:contain!important;
-    object-position:center center!important; opacity:1!important; visibility:visible!important; z-index:2!important;
+    display:block!important; position:absolute!important; inset:0!important;
+    width:100%!important; height:100%!important; min-width:0!important; min-height:0!important;
+    max-width:100%!important; max-height:100%!important;
+    object-fit:cover!important; object-position:center 28%!important;
+    opacity:1!important; visibility:visible!important; z-index:2!important;
   }
-  #stage .profile.pt { left:36%!important; right:auto!important; top:7.5%!important; width:28%!important; height:20%!important; }
-  #stage .profile.pl { left:1%!important; right:auto!important; top:31%!important; width:22%!important; height:29%!important; }
-  #stage .profile.pr { left:auto!important; right:1%!important; top:31%!important; width:22%!important; height:29%!important; }
-  #stage .profile.pb { left:35%!important; right:auto!important; top:auto!important; bottom:2%!important; width:30%!important; height:18%!important; }
+  #stage .profile.pt {
+    left:38%!important; right:auto!important; top:8%!important;
+    width:24%!important; height:18%!important;
+  }
+  #stage .profile.pt .avatar img.avatarPortrait { object-position:center 22%!important; }
+  #stage .profile.pl {
+    left:1.5%!important; right:auto!important; top:30%!important;
+    width:22%!important; height:27%!important;
+  }
+  #stage .profile.pr {
+    left:auto!important; right:1.5%!important; top:30%!important;
+    width:22%!important; height:27%!important;
+  }
+  #stage .profile.pb {
+    left:37%!important; right:auto!important; top:auto!important;
+    bottom:15%!important; width:26%!important; height:15%!important;
+    z-index:20!important;
+  }
 
-  /* Clear central playing surface; played cards are square. */
-  #stage .playarea { left:24%!important; top:29%!important; width:52%!important; height:28%!important; z-index:3!important; }
-  #stage .field { inset:18% 8% 7%!important; display:flex!important; align-items:center!important; justify-content:center!important; gap:5px!important; }
-  #stage .field .card { width:23%!important; height:auto!important; aspect-ratio:1/1!important; flex:0 0 23%!important; max-width:76px!important; }
+  /* Central table */
+  #stage .playarea {
+    left:25%!important; top:31%!important; width:50%!important;
+    height:27%!important; z-index:3!important;
+  }
+  #stage .field {
+    inset:18% 6% 7%!important; display:flex!important;
+    align-items:center!important; justify-content:center!important; gap:4px!important;
+  }
+  #stage .field .card {
+    width:23%!important; height:auto!important; aspect-ratio:1/1!important;
+    flex:0 0 23%!important; max-width:76px!important;
+  }
 
-  /* Player's hand sits below the table, above the local portrait. */
+  /* Hand is deliberately confined to the left 76% so it never covers
+     the oval action panel on the right. The local player panel stays below it. */
   #stage #hand.myhand {
-    position:absolute!important; left:2%!important; right:2%!important; width:96%!important;
-    top:auto!important; bottom:21%!important; height:15%!important;
-    display:flex!important; flex-flow:row nowrap!important; align-items:flex-end!important;
-    justify-content:flex-start!important; gap:0!important; padding:0 2px 3px!important;
-    overflow-x:auto!important; overflow-y:hidden!important; white-space:nowrap!important;
-    box-sizing:border-box!important; z-index:24!important; -webkit-overflow-scrolling:touch!important;
+    position:absolute!important; left:1.5%!important; right:auto!important; width:76%!important;
+    top:auto!important; bottom:31.5%!important; height:12%!important;
+    display:flex!important; flex-flow:row nowrap!important; align-items:stretch!important;
+    justify-content:flex-start!important; gap:0!important; padding:2px!important;
+    overflow-x:auto!important; overflow-y:hidden!important; box-sizing:border-box!important;
+    z-index:24!important; -webkit-overflow-scrolling:touch!important;
   }
   #stage #hand.myhand .mycard {
-    display:block!important; position:relative!important; flex:0 0 13.33%!important;
-    width:13.33%!important; min-width:0!important; max-width:none!important;
-    height:100%!important; min-height:0!important; margin:0 -6.66% 0 0!important;
-    padding:2px!important; overflow:hidden!important; box-sizing:border-box!important;
-    border:1px solid #bda77f!important; border-radius:5px!important;
-    background:linear-gradient(145deg,#fffefa,#f4ead7)!important;
+    display:block!important; position:relative!important;
+    flex:0 0 40px!important; width:40px!important; min-width:40px!important;
+    max-width:40px!important; height:100%!important; min-height:0!important;
+    margin:0 0 0 -21px!important; padding:2px!important; overflow:hidden!important;
+    box-sizing:border-box!important; border-radius:5px!important;
   }
-  #stage #hand.myhand .mycard:last-child { margin-right:0!important; }
-  #stage #hand.myhand .mycard.sel { z-index:40!important; transform:translateY(-9px)!important; outline:2px solid #e4bd69!important; }
-  #stage #hand.myhand .local-card-face,#stage #hand.myhand .court-card-img {
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+  #stage #hand.myhand .mycard.sel {
+    z-index:40!important; transform:translateY(-7px)!important;
+    outline:2px solid #e4bd69!important;
+  }
+  #stage #hand.myhand .mycard .local-card-face,
+  #stage #hand.myhand .mycard .court-card-img {
     display:block!important; width:100%!important; height:100%!important;
     min-width:0!important; min-height:0!important; object-fit:contain!important;
   }
 
+  /* Oval action panel: isolated in the right-side lane. */
   #stage .controls {
     position:absolute!important; left:auto!important; right:1.5%!important;
-    top:51%!important; bottom:auto!important; width:19%!important; max-width:19%!important;
-    height:21%!important; min-width:0!important; padding:2%!important;
+    top:50%!important; bottom:auto!important; width:19%!important; max-width:19%!important;
+    height:22%!important; min-width:0!important; padding:2%!important;
     display:flex!important; flex-direction:column!important; justify-content:space-around!important;
     align-items:stretch!important; gap:3px!important; box-sizing:border-box!important;
     z-index:32!important; overflow:hidden!important;
   }
-  #stage .controls button { width:100%!important; min-width:0!important; max-width:100%!important; padding:4px 1px!important; font-size:clamp(9px,2.2vw,12px)!important; line-height:1.1!important; white-space:normal!important; }
-  #stage .controls .timer { width:100%!important; min-width:0!important; padding:2px!important; font-size:clamp(8px,1.8vw,10px)!important; white-space:nowrap!important; }
-  #stage .controls .autopass { width:100%!important; display:flex!important; flex-direction:row!important; align-items:center!important; justify-content:center!important; gap:2px!important; font-size:clamp(7px,1.5vw,9px)!important; }
-  #stage .controls .autopass button { width:42%!important; flex:1 1 0!important; padding:3px 1px!important; }
-  #stage .status { left:20%!important; right:22%!important; width:58%!important; bottom:14.8%!important; z-index:22!important; }
-  #stage .chatbar { left:0!important; right:0!important; bottom:0!important; height:14.5%!important; z-index:35!important; }
+  #stage .controls button {
+    width:100%!important; min-width:0!important; max-width:100%!important;
+    padding:4px 1px!important; font-size:clamp(8px,2vw,11px)!important;
+    line-height:1.1!important; white-space:normal!important;
+  }
+  #stage .controls .timer {
+    width:100%!important; min-width:0!important; padding:2px!important;
+    font-size:clamp(7px,1.65vw,9px)!important; white-space:nowrap!important;
+  }
+  #stage .controls .autopass {
+    width:100%!important; display:flex!important; flex-direction:column!important;
+    align-items:stretch!important; justify-content:center!important; gap:2px!important;
+    font-size:clamp(7px,1.5vw,9px)!important;
+  }
+  #stage .controls .autopass button { width:100%!important; padding:3px 1px!important; }
+
+  #stage .status {
+    left:19%!important; right:21%!important; width:60%!important;
+    bottom:14.8%!important; z-index:22!important;
+  }
+  #stage .chatbar {
+    left:0!important; right:0!important; bottom:0!important;
+    height:14.5%!important; padding:3px!important; gap:3px!important;
+    border-top-width:3px!important; z-index:35!important;
+  }
+  #stage .chathead { font-size:clamp(8px,1.9vw,10px)!important; line-height:1.1!important; }
+  #stage .chatbody { gap:3px!important; }
+  #stage .log,#stage .roster {
+    min-width:0!important; font-size:clamp(7px,1.8vw,9px)!important; line-height:1.2!important;
+  }
+  #stage .roster { width:28%!important; }
   #stage #handTools { display:none!important; }
-}
-
-
-/* Avatar visibility correction: portrait photos must fill their frames.
-   Keep the local seat above the chat footer and separate the hand row. */
-@media (max-width:700px) and (orientation:portrait) {
-  #stage .profile .avatar img.avatarPortrait {
-    object-fit:cover!important;
-    object-position:center 28%!important;
-  }
-  #stage .profile.pt .avatar img.avatarPortrait {
-    object-position:center 24%!important;
-  }
-  #stage .profile.pb {
-    left:35%!important;
-    right:auto!important;
-    top:auto!important;
-    bottom:15%!important;
-    width:30%!important;
-    height:16%!important;
-    z-index:20!important;
-  }
-  #stage #hand.myhand {
-    bottom:30%!important;
-    height:12%!important;
-    z-index:24!important;
-  }
+  #chatrow { max-width:100%!important; margin:4px!important; gap:4px!important; }
+  #chatrow input { min-width:0!important; padding:7px!important; }
 }
