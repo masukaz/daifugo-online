@@ -1400,6 +1400,7 @@ function render(){
    e.className='mycard'+(c.sel?' sel':'')+((c.v>=11&&c.v<=13)?' court-card-shell':'');
    e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
    e.innerHTML=premiumLocalCard(c);
+   e.style.zIndex=String(10+playerHand.indexOf(c));
    e.onclick=()=>{if(!started||done||turn!==0)return;c.sel=!c.sel;render()};
    h.appendChild(e);
   });
