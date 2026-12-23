@@ -2040,7 +2040,7 @@ $('inviteBtn').onclick=()=>{
   <button id="onlineGameAvatarBtn" type="button">アバター設定</button>
 </div>
   <div class="table-statusbar" aria-label="テーブル設定">
-    <button id="onlineVisibilityBtn" type="button">公開 ▼</button>
+    <button id="onlineVisibilityBtn" type="button">${g.privacy==='private'?'非公開 ▼':'公開 ▼'}</button>
     <button id="onlineSoundStatusBtn" type="button">音あり</button>
     <button id="onlineSettingsCheckBtn" type="button">設定を確認</button>
   </div>
