@@ -165,34 +165,38 @@
 }
 
 
-/* Desktop: fit the complete legacy match board into one viewport. */
+/* Desktop: pin the board to the viewport; wheel/touch scrolling must not move it. */
 @media (min-width:701px) {
   html, body {
-    width:100%!important;
-    height:100%!important;
+    position:fixed!important;
+    inset:0!important;
+    width:100vw!important;
+    height:100vh!important;
+    height:100dvh!important;
     min-height:0!important;
     margin:0!important;
+    padding:0!important;
     overflow:hidden!important;
     overscroll-behavior:none!important;
+    touch-action:pan-x pan-y!important;
   }
   body {
-    padding:8px!important;
     display:flex!important;
-    flex-direction:column!important;
     align-items:center!important;
-    justify-content:flex-start!important;
+    justify-content:center!important;
     box-sizing:border-box!important;
   }
   #stage {
-    width:min(calc(100vw - 16px), calc((100dvh - 16px) * 1.164179))!important;
-    height:calc(100dvh - 16px)!important;
+    position:relative!important;
+    width:min(100vw, calc(100dvh * 1.164179))!important;
+    height:min(100dvh, calc(100vw / 1.164179))!important;
     max-width:none!important;
     min-height:0!important;
-    margin:0 auto!important;
-    aspect-ratio:auto!important;
+    margin:0!important;
+    aspect-ratio:1170 / 1005!important;
     flex:0 0 auto!important;
+    overflow:hidden!important;
   }
-  /* Chat input and records are already represented inside the game board. */
   #chatrow, #recordPanel {
     display:none!important;
   }
