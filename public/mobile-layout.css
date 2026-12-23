@@ -237,3 +237,67 @@
     display:none!important;
   }
 }
+
+
+/* Final mobile polish: restore readable gold/brown frame and compact auto-pass. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage .profile {
+    background:linear-gradient(90deg,#4a2c19,#c49a60 16%,#f1dfb9 48%,#9b7040 84%,#3b2417)!important;
+    border:3px ridge #c9a66c!important;
+    box-shadow:0 2px 6px #120a05!important;
+  }
+  #stage .profile .rank {
+    background:linear-gradient(#634333,#2b1a14)!important;
+    color:#fff0d8!important;
+    border:2px ridge #b38a54!important;
+  }
+  #stage .profile .stats {
+    background:linear-gradient(#8b6849,#513522)!important;
+    color:#fff0d1!important;
+  }
+  #stage .profile .name {
+    background:linear-gradient(#634333,#2b1a14)!important;
+    color:#fff0d8!important;
+    border:2px ridge #b38a54!important;
+  }
+  #stage .profile .remain {
+    background:linear-gradient(#eee0c5,#c4a77b)!important;
+    color:#49301e!important;
+    border:2px ridge #a78657!important;
+  }
+  #stage .controls {
+    border:6px ridge #b38a54!important;
+    background:radial-gradient(ellipse,#78603a,#382518 70%)!important;
+    box-shadow:0 3px 8px #120a05!important;
+  }
+  #stage .controls>button {
+    border:3px ridge #c7a66c!important;
+    background:linear-gradient(#c49a4f,#64421e)!important;
+    color:#fff4d6!important;
+    border-radius:30px!important;
+    font-weight:bold!important;
+  }
+  #stage .controls .autopass {
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    align-items:center!important;
+    justify-items:stretch!important;
+    gap:2px!important;
+    width:100%!important;
+    color:#fff0d1!important;
+    font-size:clamp(6px,1.45vw,8px)!important;
+    line-height:1.05!important;
+  }
+  #stage .controls .autopass button {
+    width:100%!important;
+    min-width:0!important;
+    padding:3px 1px!important;
+    font-size:clamp(7px,1.65vw,9px)!important;
+    border-radius:8px!important;
+  }
+  #stage .controls .autopass button.active {
+    background:linear-gradient(#e2c27c,#8b632e)!important;
+    color:#26170d!important;
+    outline:1px solid #f4dda6!important;
+  }
+}
