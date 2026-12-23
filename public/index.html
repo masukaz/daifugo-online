@@ -2618,3 +2618,37 @@ $('inviteBtn').onclick=()=>{
   }
 }
 </style>
+
+<style>
+/* Ver.126: fit the complete hand beside the oval controls on portrait phones.
+   Keep the reference-board controls clear of the cards at 390px viewport width. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage #hand.myhand {
+    left:1.5%!important; right:auto!important; width:76%!important;
+    bottom:16%!important; height:116px!important;
+    display:flex!important; flex-flow:row nowrap!important;
+    align-items:stretch!important; justify-content:flex-start!important;
+    gap:0!important; overflow:hidden!important;
+    padding:3px 2px 5px!important; box-sizing:border-box!important;
+    z-index:24!important;
+  }
+  #stage #hand.myhand .mycard {
+    flex:0 0 40px!important; width:40px!important; min-width:40px!important;
+    max-width:40px!important; height:108px!important; min-height:108px!important;
+    margin:0 0 0 -21px!important; padding:2px!important;
+    display:block!important; overflow:hidden!important; box-sizing:border-box!important;
+  }
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+  #stage #hand.myhand .mycard .local-card-face,
+  #stage #hand.myhand .mycard .court-card-img {
+    width:100%!important; height:100%!important;
+    object-fit:fill!important;
+  }
+  #stage .controls {
+    left:auto!important; right:1.5%!important;
+    top:52%!important; bottom:auto!important;
+    width:19%!important; max-width:19%!important;
+    height:21%!important; z-index:30!important;
+  }
+}
+</style>
