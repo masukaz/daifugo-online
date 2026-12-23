@@ -87,3 +87,30 @@
   #stage .chatbar { left:0!important; right:0!important; bottom:0!important; height:14.5%!important; z-index:35!important; }
   #stage #handTools { display:none!important; }
 }
+
+
+/* Avatar visibility correction: portrait photos must fill their frames.
+   Keep the local seat above the chat footer and separate the hand row. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage .profile .avatar img.avatarPortrait {
+    object-fit:cover!important;
+    object-position:center 28%!important;
+  }
+  #stage .profile.pt .avatar img.avatarPortrait {
+    object-position:center 24%!important;
+  }
+  #stage .profile.pb {
+    left:35%!important;
+    right:auto!important;
+    top:auto!important;
+    bottom:15%!important;
+    width:30%!important;
+    height:16%!important;
+    z-index:20!important;
+  }
+  #stage #hand.myhand {
+    bottom:30%!important;
+    height:12%!important;
+    z-index:24!important;
+  }
+}
