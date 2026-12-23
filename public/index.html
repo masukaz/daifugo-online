@@ -2653,3 +2653,43 @@ $('inviteBtn').onclick=()=>{
 }
 </style>
 <link rel="stylesheet" href="/mobile-layout.css?v=3">
+
+<style>
+/* Ver.127: reference-board controls, card layers and touch-safe finishing rules. */
+#onlineGamePanel .topline button{flex:1 1 0!important}
+#onlineGamePanel .actions{border-radius:48% / 42%!important}
+#onlineGamePanel .actions #onlinePlayBtn{order:1!important}
+#onlineGamePanel .actions .online-countdown{order:2!important;position:relative!important;top:auto!important}
+#onlineGamePanel .actions #onlineAutoBtn{order:3!important}
+#onlineGamePanel .actions #onlinePassBtn{order:4!important}
+#onlineGamePanel .fieldcard .card-face{width:100%;height:100%;display:block}
+#onlineGamePanel .fieldcard{display:flex!important;align-items:stretch!important;overflow:hidden!important}
+#onlineGamePanel .seat .rank-ribbon{position:relative!important}
+#onlineGamePanel .seat .rank-ribbon:before{content:"◆";display:inline-block;margin-right:4px;color:#f7df9d;text-shadow:0 1px 2px #241307}
+#onlineGamePanel .seat.active:after{content:"";position:absolute;inset:-4px;border:2px solid #f5d782;border-radius:5px;box-shadow:0 0 12px #ffe29a;pointer-events:none}
+#onlineGamePanel #onlineOwnHand .playingcard{transform:rotate(var(--fan-angle,0deg))!important}
+#onlineGamePanel #onlineOwnHand .playingcard.selected{transform:translateY(-16px) rotate(var(--fan-angle,0deg))!important;z-index:20!important}
+#onlineGamePanel .table-statusbar button{min-height:34px!important}
+#onlineGamePanel .centerfelt .fieldcard{flex:0 0 clamp(48px,6.2vw,72px)!important}
+#onlineGamePanel #onlineOwnHand .playingcard:focus-visible{outline:3px solid #ffe08a!important;outline-offset:2px!important}
+#onlineGamePanel .online-footer .chatlog{scrollbar-color:#a47b43 #eee0c4;scrollbar-width:thin}
+#onlineGamePanel .rankline.self{font-weight:900!important}
+#onlineGamePanel .opponent-cardbacks i{position:relative!important}
+#onlineGamePanel .opponent-cardbacks i:before{content:"";position:absolute;inset:24%;border:1px solid #f9d8b8;border-radius:50%;background:radial-gradient(circle,#f9e5c6 0 12%,#b51d34 15% 70%,#861125 73%)}
+#onlineGamePanel .opponent-cardbacks i:after{content:"✥"!important;position:absolute;inset:0;display:grid;place-items:center;color:#fff0d9;font:bold 20px Georgia,serif;text-shadow:0 1px 3px #751020}
+@media(max-width:700px){
+ #stage .chatbar{padding-bottom:calc(3px + env(safe-area-inset-bottom))!important}
+ #onlineGamePanel .board{width:100vw!important;height:100dvh!important;aspect-ratio:auto!important}
+ #onlineGamePanel .board{padding-top:env(safe-area-inset-top)!important;padding-bottom:env(safe-area-inset-bottom)!important}
+ #onlineGamePanel .online-footer .match-chat-compose input{font-size:16px!important}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #stage .chatbar{height:18%!important}
+ #stage .profile{max-height:30%!important}
+ #stage .controls{height:25%!important}
+ #onlineGamePanel .board{height:100dvh!important;min-height:0!important}
+ #onlineGamePanel .seat img{height:clamp(30px,12vh,54px)!important}
+ #onlineGamePanel .actions{height:clamp(70px,28vh,112px)!important}
+ #onlineGamePanel .online-footer{min-height:64px!important}
+}
+</style>
