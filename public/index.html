@@ -1380,6 +1380,7 @@ function premiumLocalCard(c){
  return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-pip-grid">${pips}</span></span>`;
 }
 function render(){
+ const localHands=Array.isArray(hands)?hands:[],playerHand=Array.isArray(localHands[0])?localHands[0]:[];
  if(previousRanked){
   const roleByPlace=['大富豪','富豪','貧民','大貧民'];
   const profileForPlayer={0:'.pb',1:'.pl',2:'.pr',3:'.pt'};
@@ -1388,21 +1389,37 @@ function render(){
    if(box){const rank=box.querySelector('.rank');if(rank)rank.textContent=roleByPlace[place];}
   });
  }
- const h=$('hand');h.innerHTML='';const handCount=Math.max(1,hands[0].length),handWidth=Math.min(24,100/(.5*handCount+.5)),handStride=handCount>1?(100-handWidth)/(handCount-1):handWidth;h.style.setProperty('--hand-card-width',handWidth+'%');h.style.setProperty('--hand-overlap',Math.max(0,handWidth-handStride)+'%');
- hands[0].forEach(c=>{
-  const e=document.createElement('div');e.className='mycard'+(c.sel?' sel':'')+((c.v>=11&&c.v<=13)?' court-card-shell':'');e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
-  e.innerHTML=premiumLocalCard(c);
-  e.onclick=()=>{if(!started||done||turn!==0)return;c.sel=!c.sel;render()};h.appendChild(e);
- });
- for(let p=0;p<4;p++)$('n'+p).textContent='▣ 残り '+hands[p].length+' 枚';
- const selectedCount=hands[0].filter(c=>c.sel).length;
- $('selectionInfo').textContent='選択 '+selectedCount+'枚';
- $('ruleState').textContent=(rev?'革命中 ':'')+(elevenBack?'Jバック中 ':'')+(lockSuit?'縛り '+lockSuit:'')||'通常';$('roundState').textContent='第'+Math.max(1,round)+'回戦';
-
- for(let p=1;p<4;p++){const box=$('b'+p);box.innerHTML='';for(let i=0;i<Math.min(13,hands[p].length);i++){const x=document.createElement('i');x.className='back';x.style.transform=`translate(${i*2}px,${-i}px)`;box.appendChild(x)}}
- const f=$('field');f.innerHTML='';
- field.forEach(c=>{const e=document.createElement('div');e.className='card'+((c.v>=11&&c.v<=13)?' court-card-shell':'');e.innerHTML=premiumLocalCard(c);f.appendChild(e)});
- if(!field.length)f.innerHTML='<span style="color:#eee0c0;font-size:clamp(8px,1vw,12px)">カードが出る場所</span>';
+ const h=$('hand');
+ if(h){
+  h.innerHTML='';
+  const handCount=Math.max(1,playerHand.length),handWidth=Math.min(24,100/(.5*handCount+.5)),handStride=handCount>1?(100-handWidth)/(handCount-1):handWidth;
+  h.style.setProperty('--hand-card-width',handWidth+'%');
+  h.style.setProperty('--hand-overlap',Math.max(0,handWidth-handStride)+'%');
+  playerHand.forEach(c=>{
+   const e=document.createElement('div');
+   e.className='mycard'+(c.sel?' sel':'')+((c.v>=11&&c.v<=13)?' court-card-shell':'');
+   e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
+   e.innerHTML=premiumLocalCard(c);
+   e.onclick=()=>{if(!started||done||turn!==0)return;c.sel=!c.sel;render()};
+   h.appendChild(e);
+  });
+ }
+ for(let p=0;p<4;p++){
+  const playerCards=Array.isArray(localHands[p])?localHands[p]:[];
+  const count=$('n'+p);if(count)count.textContent='▣ 残り '+playerCards.length+' 枚';
+ }
+ const selectedCount=playerHand.filter(c=>c.sel).length;
+ const selectionInfo=$('selectionInfo');if(selectionInfo)selectionInfo.textContent='選択 '+selectedCount+'枚';
+ const ruleState=$('ruleState');if(ruleState)ruleState.textContent=(rev?'革命中 ':'')+(elevenBack?'Jバック中 ':'')+(lockSuit?'縛り '+lockSuit:'')||'通常';
+ const roundState=$('roundState');if(roundState)roundState.textContent='第'+Math.max(1,round)+'回戦';
+ for(let p=1;p<4;p++){
+  const box=$('b'+p);if(!box)continue;box.innerHTML='';
+  const playerCards=Array.isArray(localHands[p])?localHands[p]:[];
+  for(let i=0;i<Math.min(13,playerCards.length);i++){const x=document.createElement('i');x.className='back';x.style.transform=`translate(${i*2}px,${-i}px)`;box.appendChild(x)}
+ }
+ const f=$('field');if(!f)return;f.innerHTML='';
+ (Array.isArray(field)?field:[]).forEach(c=>{const e=document.createElement('div');e.className='card'+((c.v>=11&&c.v<=13)?' court-card-shell':'');e.innerHTML=premiumLocalCard(c);f.appendChild(e)});
+ if(!f.children.length)f.innerHTML='<span style="color:#eee0c0;font-size:clamp(8px,1vw,12px)">カードが出る場所</span>';
 }
 let turnSeconds=15,turnClock=null,autoPassEnabled=true;
 function stopTurnClock(){if(turnClock!==null){clearInterval(turnClock);turnClock=null}}
