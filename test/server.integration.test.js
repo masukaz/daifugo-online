@@ -265,7 +265,7 @@ test('複数テーブルを同時運用しても部屋・チャット・参加�
  for(let ri=0;ri<3;ri++){
   const group=[];
   for(let pi=0;pi<4;pi++){const peer=new Peer(url);peers.push(peer);group.push(peer);await peer.ready;await peer.next('hello');}
-  await group[0].send('create',{name:`Table ${ri+1}`,maxPlayers:4,playerName:`T${ri+1}-P1`});
+  await group[0].send('create',{name:`Table ${ri+1}`,privacy:'public',maxPlayers:4,playerName:`T${ri+1}-P1`});
   const created=await group[0].next('joined');
   for(let pi=1;pi<4;pi++){await group[pi].send('join',{code:created.room.code,playerName:`T${ri+1}-P${pi+1}`});await group[pi].next('joined');}
   tables.push({group,code:created.room.code});
@@ -319,7 +319,7 @@ test('有効な認証で古い接続を引き継ぎ、古い切断イベント�
  await until(()=>logs.includes('listening on'));
  const url=`ws://127.0.0.1:${port}`;
  const first=new Peer(url);peers.push(first);await first.ready;await first.next('hello');
- await first.send('create',{name:'Takeover',maxPlayers:4,playerName:'Owner'});
+ await first.send('create',{name:'Takeover',privacy:'public',maxPlayers:4,playerName:'Owner'});
  const joined=await first.next('joined');
  const second=new Peer(url);peers.push(second);await second.ready;await second.next('hello');
  await second.send('reconnect',{code:joined.room.code,playerId:joined.playerId,playerToken:joined.playerToken});
