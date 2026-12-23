@@ -4198,3 +4198,111 @@ $('inviteBtn').onclick=()=>{
 </style>
 </style>
 <link rel="stylesheet" href="/mobile-layout.css?v=2">
+
+
+<style>
+/* Final portrait-phone board pass: keep all four player portraits visible,
+   with the local seat above the chat footer and the hand in its own band. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage {
+    position:relative!important;
+    width:100vw!important; max-width:100vw!important;
+    height:100dvh!important; max-height:none!important;
+    margin:0!important; aspect-ratio:auto!important;
+    overflow:hidden!important; box-sizing:border-box!important;
+  }
+  #stage .top {
+    left:0!important; top:0!important; width:100%!important;
+    height:7.2%!important; padding:2px!important; gap:2px!important;
+  }
+  #stage .top button {
+    min-width:0!important; padding:2px!important;
+    font-size:clamp(9px,2.7vw,13px)!important;
+  }
+  #stage .profile {
+    position:absolute!important; display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:16px 14px minmax(0,1fr) 17px 17px!important;
+    gap:2px!important; padding:3px!important;
+    min-width:0!important; min-height:0!important;
+    box-sizing:border-box!important; overflow:hidden!important;
+    z-index:20!important;
+  }
+  #stage .profile .rank,
+  #stage .profile .stats,
+  #stage .profile .name,
+  #stage .profile .remain {
+    display:flex!important; align-items:center!important; justify-content:center!important;
+    min-width:0!important; min-height:0!important; height:auto!important;
+    margin:0!important; padding:1px!important; overflow:hidden!important;
+    white-space:nowrap!important; line-height:1.05!important;
+    font-size:clamp(8px,2vw,11px)!important;
+  }
+  #stage .profile .avatar {
+    display:block!important; position:relative!important; grid-row:3!important;
+    width:100%!important; height:100%!important; min-width:0!important; min-height:0!important;
+    margin:0!important; padding:0!important; overflow:hidden!important;
+    border:3px ridge #c8a66b!important; background:#17100b!important;
+  }
+  #stage .profile .avatar img.avatarPortrait {
+    position:absolute!important; inset:0!important; display:block!important;
+    width:100%!important; height:100%!important; min-width:100%!important; min-height:100%!important;
+    max-width:none!important; max-height:none!important;
+    object-fit:cover!important; object-position:center 28%!important;
+    opacity:1!important; visibility:visible!important; z-index:2!important;
+  }
+  #stage .profile.pt {
+    left:38%!important; right:auto!important; top:8%!important;
+    width:24%!important; height:18%!important;
+  }
+  #stage .profile.pt .avatar img.avatarPortrait { object-position:center 22%!important; }
+  #stage .profile.pl {
+    left:1.5%!important; right:auto!important; top:30%!important;
+    width:22%!important; height:26%!important;
+  }
+  #stage .profile.pr {
+    left:auto!important; right:1.5%!important; top:30%!important;
+    width:22%!important; height:26%!important;
+  }
+  #stage .profile.pb {
+    left:37%!important; right:auto!important; top:auto!important;
+    bottom:15%!important; width:26%!important; height:15%!important;
+    z-index:21!important;
+  }
+  #stage .playarea {
+    left:27%!important; top:34%!important; width:46%!important;
+    height:34%!important; z-index:3!important;
+  }
+  #stage #hand.myhand {
+    left:2%!important; right:2%!important; width:96%!important;
+    top:auto!important; bottom:30.5%!important; height:11%!important;
+    display:flex!important; flex-flow:row nowrap!important;
+    align-items:flex-end!important; justify-content:flex-start!important;
+    gap:0!important; padding:2px 4px!important;
+    overflow-x:auto!important; overflow-y:hidden!important;
+    box-sizing:border-box!important; z-index:24!important;
+  }
+  #stage #hand.myhand .mycard {
+    flex:0 0 13.33%!important; width:13.33%!important;
+    min-width:0!important; max-width:none!important; height:100%!important;
+    margin:0 -6.66% 0 0!important; padding:2px!important;
+    box-sizing:border-box!important; overflow:hidden!important;
+  }
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+  #stage #hand.myhand .mycard .local-card-face,
+  #stage #hand.myhand .mycard .court-card-img {
+    display:block!important; width:100%!important; height:100%!important;
+    min-width:0!important; min-height:0!important; object-fit:contain!important;
+  }
+  #stage .controls {
+    left:auto!important; right:1.5%!important; top:52%!important;
+    bottom:auto!important; width:21%!important; max-width:21%!important;
+    height:20%!important; z-index:30!important;
+  }
+  #stage .chatbar {
+    left:0!important; right:0!important; bottom:0!important;
+    height:14.5%!important; z-index:35!important;
+  }
+  #stage #handTools { display:none!important; }
+}
+</style>
