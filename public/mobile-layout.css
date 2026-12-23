@@ -163,3 +163,37 @@
   #chatrow { max-width:100%!important; margin:4px!important; gap:4px!important; }
   #chatrow input { min-width:0!important; padding:7px!important; }
 }
+
+
+/* Desktop: fit the complete legacy match board into one viewport. */
+@media (min-width:701px) {
+  html, body {
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    margin:0!important;
+    overflow:hidden!important;
+    overscroll-behavior:none!important;
+  }
+  body {
+    padding:8px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    box-sizing:border-box!important;
+  }
+  #stage {
+    width:min(calc(100vw - 16px), calc((100dvh - 16px) * 1.164179))!important;
+    height:calc(100dvh - 16px)!important;
+    max-width:none!important;
+    min-height:0!important;
+    margin:0 auto!important;
+    aspect-ratio:auto!important;
+    flex:0 0 auto!important;
+  }
+  /* Chat input and records are already represented inside the game board. */
+  #chatrow, #recordPanel {
+    display:none!important;
+  }
+}
