@@ -301,3 +301,33 @@
     outline:1px solid #f4dda6!important;
   }
 }
+
+
+/* Match top and bottom portrait artwork size to the side seats on phones. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage .profile.pt {
+    height:22%!important;
+    grid-template-rows:12px 13px minmax(0,1fr) 14px 14px!important;
+  }
+  #stage .profile.pb {
+    height:20%!important;
+    bottom:15%!important;
+    grid-template-rows:12px 13px minmax(0,1fr) 14px 14px!important;
+  }
+  #stage .profile.pt .avatar,
+  #stage .profile.pb .avatar {
+    grid-row:3!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  #stage .profile.pt .avatar img.avatarPortrait,
+  #stage .profile.pb .avatar img.avatarPortrait {
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center 28%!important;
+    transform:none!important;
+  }
+}
