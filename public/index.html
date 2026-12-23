@@ -1388,7 +1388,7 @@ function render(){
    if(box){const rank=box.querySelector('.rank');if(rank)rank.textContent=roleByPlace[place];}
   });
  }
- const h=$('hand');h.innerHTML='';h.style.setProperty('--hand-card-width','14%');h.style.setProperty('--hand-overlap',Math.max(0,14-100/Math.max(1,hands[0].length))+'%');
+ const h=$('hand');h.innerHTML='';const handCount=Math.max(1,hands[0].length),handWidth=Math.min(24,100/(.5*handCount+.5)),handStride=handCount>1?(100-handWidth)/(handCount-1):handWidth;h.style.setProperty('--hand-card-width',handWidth+'%');h.style.setProperty('--hand-overlap',Math.max(0,handWidth-handStride)+'%');
  hands[0].forEach(c=>{
   const e=document.createElement('div');e.className='mycard'+(c.sel?' sel':'')+((c.v>=11&&c.v<=13)?' court-card-shell':'');e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
   e.innerHTML=premiumLocalCard(c);
