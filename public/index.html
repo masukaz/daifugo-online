@@ -4306,3 +4306,22 @@ $('inviteBtn').onclick=()=>{
   #stage #handTools { display:none!important; }
 }
 </style>
+
+
+<style>
+/* Keep the hand clear of the oval action control on narrow portrait phones. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage #hand.myhand {
+    left:2%!important; right:auto!important; width:76%!important;
+    bottom:30.5%!important; height:11%!important;
+    overflow-x:auto!important; overflow-y:hidden!important;
+    z-index:24!important;
+  }
+  #stage #hand.myhand .mycard {
+    flex:0 0 13.33%!important; width:13.33%!important;
+    min-width:0!important; max-width:none!important;
+    margin:0 -6.66% 0 0!important;
+  }
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+}
+</style>
