@@ -283,12 +283,17 @@ test('相手のカード裏面は赤い幾何学模様と中央紋章で統一�
 });
 
 
-test('CPUローカル卓の4席すべてに実画像アバターと表示領域がある',()=>{
- const stage=html.slice(html.indexOf('<div id="stage">'),html.indexOf('</div>',html.indexOf('<div id="stage">'))+6);
- for(const seat of ['pt','pl','pr','pb']){
-  const re=new RegExp('<div class="profile '+seat+'">[\\s\\S]*?<img class="avatarPortrait" src="data:image/jpeg;base64,[A-Za-z0-9+/=]+"');
-  assert.match(html,re,seat+'席の埋め込みアバター画像');
+test('CPUローカル卓の4席に専用アバター画像を割り当て、本人の変更で相手画像を上書きしない',()=>{
+ const expected={pt:'/assets/beat.jpeg?v=3',pl:'/assets/kiba.jpeg?v=3',pr:'/assets/yuumi.jpeg?v=3',pb:'/assets/masukazu.jpeg?v=3'};
+ for(const [seat,src] of Object.entries(expected)){
+  const seatStart=html.indexOf('<div class="profile '+seat+'">');
+  assert.notEqual(seatStart,-1,seat+'席の存在');
+  const avatarEnd=html.indexOf('</div>',html.indexOf('<div class="avatar">',seatStart))+6;
+  const avatarMarkup=html.slice(seatStart,avatarEnd);
+  assert.ok(avatarMarkup.includes('src="'+src+'"'),seat+'席の専用アバター画像');
  }
+ assert.ok(html.includes("const ownSeat=document.querySelector('#stage .profile.pb .avatar')"));
+ assert.ok(!html.includes("const seats=[...document.querySelectorAll('.profile .avatar')]"));
 });
  assert.ok(html.includes('aspect-ratio:1170 / 825!important'),'1170x825の基準比率');
  assert.ok(html.includes('#stage .profile .avatar img.avatarPortrait{'),'肖像画像の専用ルール');
