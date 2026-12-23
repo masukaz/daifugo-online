@@ -1344,21 +1344,30 @@ function beats(a){
 }
 function safe(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function log(s){const e=$('log');e.innerHTML+='<br>'+safe(s);e.scrollTop=e.scrollHeight}
+function suitSvg(suit,extra=''){
+ const paths={
+  '♠':'M50 5 C42 18 13 35 13 57 C13 78 35 85 48 68 C46 82 41 88 32 91 L68 91 C59 88 54 82 52 68 C65 85 87 78 87 57 C87 35 58 18 50 5 Z',
+  '♥':'M50 88 L13 50 C-2 34 9 9 29 9 C40 9 47 16 50 26 C53 16 60 9 71 9 C91 9 102 34 87 50 Z',
+  '♦':'M50 4 L91 50 L50 96 L9 50 Z',
+  '♣':'M50 7 C34 7 25 27 37 40 C17 31 4 47 11 64 C18 81 38 80 47 64 C46 77 41 87 31 92 L69 92 C59 87 54 77 53 64 C62 80 82 81 89 64 C96 47 83 31 63 40 C75 27 66 7 50 7 Z'
+ };
+ return '<svg class="suit-mark '+extra+'" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="'+(paths[suit]||paths['♠'])+'" fill="currentColor"/></svg>';
+}
 function premiumLocalCard(c){
  const red=['♥','♦'].includes(c.s),v=c.v;
  const rank=v===11?'J':v===12?'Q':v===13?'K':v===14?'A':v===16?'JOKER':String(c.n);
- const suit=c.s,suitText=suit+'\uFE0E',color=red?'red':'black';
- const corner=`<span class="local-corner"><b>${rank}</b><i>${suitText}</i></span><span class="local-corner local-corner-bottom"><b>${rank}</b><i>${suitText}</i></span>`;
- if(v===16)return `<span class="local-card-face premium-face joker-face">${corner}<span class="court-art joker-art"><b>✦</b><strong>JOKER</strong><small>WILD CARD</small><i>${suitText}</i></span></span>`;
+ const suit=c.s,color=red?'red':'black',mark=suitSvg(suit);
+ const corner=`<span class="local-corner"><b>${rank}</b>${mark}</span><span class="local-corner local-corner-bottom"><b>${rank}</b>${mark}</span>`;
+ if(v===16)return `<span class="local-card-face premium-face joker-face">${corner}<span class="court-art joker-art"><b>✦</b><strong>JOKER</strong><small>WILD CARD</small>${mark}</span></span>`;
  if(v>=11&&v<=13){
   const faceRank=v===11?'jack':v===12?'queen':'king';
   const suitName={'♠':'spades','♥':'hearts','♦':'diamonds','♣':'clubs'}[suit];
   return `<img class="court-card-img" src="/assets/cards/${faceRank}-${suitName}.svg" alt="${rank} of ${suitName}" draggable="false">`;
  }
- if(v===14)return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-ace">${suitText}</span></span>`;
+ if(v===14)return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-ace">${mark}</span></span>`;
  const positions={
   2:[2,14],
-  3:[1,8,15],
+  3:[2,8,14],
   4:[1,3,13,15],
   5:[1,3,8,13,15],
   6:[1,3,7,9,13,15],
@@ -1367,7 +1376,7 @@ function premiumLocalCard(c){
   9:[1,3,4,6,7,9,10,12,13],
   10:[1,3,4,6,7,9,10,12,13,15]
  };
- const pips=(positions[v]||[8]).map(n=>{const row=Math.ceil(n/3),col=(n-1)%3+1;return `<i class="local-pip ${row>=4?'flip':''}" style="grid-column:${col};grid-row:${row}" >${suitText}</i>`}).join('');
+ const pips=(positions[v]||[8]).map(n=>{const row=Math.ceil(n/3),col=(n-1)%3+1;return `<i class="local-pip ${row>=4?'flip':''}" style="grid-column:${col};grid-row:${row}">${mark}</i>`}).join('');
  return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-pip-grid">${pips}</span></span>`;
 }
 function render(){
