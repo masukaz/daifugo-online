@@ -101,7 +101,7 @@ test('最終参考画像の4席配置と手札のフェルト上配置を維持�
 });
 test('最終参考画像の中央プレイ場と下部固定チャット領域を維持する',()=>{
  assert.match(html,/#onlineGamePanel \.centerfelt\{[\s\S]*?left:25%!important;top:34%!important;width:50%!important;height:25%!important/);
- assert.match(html,/#onlineGamePanel \.online-footer\{top:84\.1%!important;height:15\.9%!important/);
+ assert.match(html,/#onlineGamePanel \.online-footer\{flex-basis:16%!important;height:16%!important/);
 });
 
 test('手札はカードごとの扇状角度を持ち、選択時も角度を保つ',()=>{
@@ -128,7 +128,7 @@ test('4席のアバター・カード束・中央フェルトの個別寸法を�
 });
 test('右下の操作盤はプレイ・秒数・自動パス・パスの順に表示する',()=>{
  assert.ok(html.includes('.actions #onlinePlayBtn{order:1!important'));
- assert.ok(html.includes('.actions .online-countdown{position:relative!important;top:auto!important'));
+ assert.ok(html.includes('#onlineGamePanel .actions .online-countdown{order:2!important;position:relative!important;top:auto!important'));
  assert.ok(html.includes('.actions #onlineAutoBtn{order:3!important'));
  assert.ok(html.includes('.actions #onlinePassBtn{order:4!important'));
 });
