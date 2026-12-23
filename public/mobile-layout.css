@@ -98,3 +98,75 @@
   #stage .chatbar { left:0!important; right:0!important; bottom:0!important; height:14.5%!important; z-index:35!important; }
   #stage #handTools { display:none!important; }
 }
+
+
+/* Card-face rendering: vector suit marks are consistent across iOS and desktop. */
+#stage .suit-mark{
+  display:block!important;width:1em!important;height:1em!important;
+  flex:0 0 auto!important;overflow:visible!important;
+  color:inherit!important;fill:currentColor!important;
+}
+#stage .local-corner{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:1px!important;font-weight:900!important;
+}
+#stage .local-corner .suit-mark{width:.9em!important;height:.9em!important}
+#stage .local-corner-bottom .suit-mark{transform:none!important}
+#stage .local-pip-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(5,minmax(0,1fr))!important;
+  align-items:center!important;justify-items:center!important;
+}
+#stage .local-pip{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;font-style:normal!important;
+  line-height:1!important;text-shadow:none!important;
+}
+#stage .local-pip .suit-mark{width:72%!important;height:72%!important}
+#stage .local-ace .suit-mark{width:48%!important;height:48%!important}
+#stage .court-card-img{object-fit:contain!important;background:#fffdf7!important}
+
+/* On phones, show a fanned hand: readable corner indices and proper card proportions. */
+@media (max-width:700px) and (orientation:portrait){
+  #stage #hand.myhand{
+    left:2%!important;right:2%!important;width:96%!important;
+    bottom:16%!important;height:14%!important;
+    display:flex!important;flex-direction:row!important;align-items:flex-end!important;
+    justify-content:flex-start!important;gap:0!important;overflow:visible!important;
+    padding:0!important;white-space:nowrap!important;
+  }
+  #stage #hand.myhand .mycard{
+    display:block!important;position:relative!important;flex:0 0 var(--hand-card-width,13.33%)!important;
+    width:var(--hand-card-width,13.33%)!important;height:auto!important;max-height:100%!important;
+    aspect-ratio:5 / 7!important;min-width:0!important;min-height:0!important;
+    margin:0 calc(-1 * var(--hand-overlap,6.66%)) 0 0!important;
+    padding:2px!important;overflow:hidden!important;box-sizing:border-box!important;
+    border:1px solid #bda77f!important;border-radius:6px!important;
+    background:linear-gradient(145deg,#fffefa,#f4ead7)!important;
+    box-shadow:0 2px 5px #00180f88,inset 0 0 0 1px #fff!important;
+  }
+  #stage #hand.myhand .mycard:last-child{margin-right:0!important}
+  #stage #hand.myhand .mycard.sel{
+    z-index:40!important;transform:translateY(-9px)!important;
+    outline:2px solid #e4bd69!important;
+  }
+  #stage #hand.myhand .local-card-face,
+  #stage #hand.myhand .court-card-img{
+    display:block!important;width:100%!important;height:100%!important;
+    min-width:0!important;min-height:0!important;object-fit:contain!important;
+  }
+  #stage #hand.myhand .local-corner{
+    top:2%!important;left:4%!important;gap:0!important;
+    font-size:clamp(10px,2.8vw,16px)!important;line-height:.9!important;
+  }
+  #stage #hand.myhand .local-corner-bottom{
+    top:auto!important;left:auto!important;right:4%!important;bottom:2%!important;
+    transform:rotate(180deg)!important;
+  }
+  #stage #hand.myhand .local-corner .suit-mark{width:.9em!important;height:.9em!important}
+  #stage #hand.myhand .local-pip-grid{inset:17% 10% 13%!important}
+  #stage #hand.myhand .local-pip .suit-mark{width:76%!important;height:76%!important}
+  #stage #hand.myhand .local-ace{display:grid!important;place-items:center!important}
+  #stage #hand.myhand .local-ace .suit-mark{width:46%!important;height:46%!important}
+  #stage #hand.myhand .court-card-img{object-fit:contain!important}
+}
