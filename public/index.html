@@ -4325,3 +4325,47 @@ $('inviteBtn').onclick=()=>{
   #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
 }
 </style>
+
+<style>
+/* Portrait repair for the top and bottom CPU-board seats on portrait phones.
+   Give the artwork the available vertical space and show the complete source image. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage .profile.pt,
+  #stage .profile.pb {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:12% 11% minmax(0,1fr) 12% 12%!important;
+    align-content:stretch!important;
+    gap:2px!important;
+    overflow:hidden!important;
+  }
+  #stage .profile.pt .avatar,
+  #stage .profile.pb .avatar {
+    grid-row:3!important;
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  #stage .profile.pt .avatar img.avatarPortrait,
+  #stage .profile.pb .avatar img.avatarPortrait {
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+    transform:none!important;
+  }
+}
+</style>
