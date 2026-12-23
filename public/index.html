@@ -584,6 +584,16 @@
 }
 #onlineGamePanel .card-face{
  position:relative!important;isolation:isolate!important;
+ overflow:hidden!important;
+}
+#onlineGamePanel .card-face.face-card{display:block!important;width:100%!important;height:100%!important;}
+#onlineGamePanel .card-face .court-card-art{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:3px!important;
+}
+#onlineGamePanel .card-face.face-card .corner{z-index:2!important;}
  background:repeating-linear-gradient(135deg,#9d7b4308 0 5px,transparent 5px 10px)!important;
  border-radius:5px!important;
 }
