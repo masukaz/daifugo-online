@@ -4228,3 +4228,64 @@ $('inviteBtn').onclick=()=>{
   #stage #hand.myhand .mycard .local-corner i { font-size:1em!important; font-style:normal!important; }
 }
 </style>
+
+<style id="table-seat-card-layout-v3">
+/* Keep all four portraits outside the play surface and the hand below it. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage { position:relative!important; overflow:hidden!important; }
+  #stage .profile { z-index:12!important; padding:3px!important; }
+  #stage .profile.pt {
+    left:38%!important; right:auto!important; top:2%!important;
+    width:24%!important; height:17%!important;
+  }
+  #stage .profile.pl {
+    left:1%!important; right:auto!important; top:32%!important;
+    width:17%!important; height:23%!important;
+  }
+  #stage .profile.pr {
+    left:auto!important; right:1%!important; top:32%!important;
+    width:17%!important; height:23%!important;
+  }
+  #stage .profile.pb {
+    left:38%!important; right:auto!important; top:auto!important;
+    bottom:1%!important; width:24%!important; height:14%!important;
+  }
+  #stage .profile .avatar {
+    flex:1 1 auto!important; min-height:0!important; height:auto!important;
+    margin:2px!important; overflow:hidden!important;
+  }
+  #stage .profile .avatar img.avatarPortrait {
+    display:block!important; width:100%!important; height:100%!important;
+    object-fit:cover!important; object-position:center 25%!important;
+  }
+  #stage .profile .rank,#stage .profile .name,#stage .profile .remain {
+    flex:0 0 auto!important; min-height:0!important; line-height:1.05!important;
+  }
+  #stage .playarea {
+    left:20%!important; top:29%!important; width:60%!important; height:31%!important;
+    z-index:3!important;
+  }
+  #stage #hand.myhand {
+    position:absolute!important; left:4%!important; right:4%!important; width:92%!important;
+    top:auto!important; bottom:16%!important; height:17%!important;
+    display:flex!important; flex-flow:row nowrap!important; align-items:stretch!important;
+    justify-content:flex-start!important; gap:0!important; padding:3px 2px!important;
+    overflow-x:auto!important; overflow-y:hidden!important; white-space:nowrap!important;
+    box-sizing:border-box!important; z-index:24!important;
+  }
+  #stage #hand.myhand .mycard {
+    display:block!important; flex:0 0 56px!important; width:56px!important;
+    min-width:56px!important; max-width:56px!important; height:100%!important;
+    min-height:0!important; margin:0 0 0 -31px!important; padding:2px!important;
+    position:relative!important; overflow:hidden!important; box-sizing:border-box!important;
+    border-radius:5px!important;
+  }
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+  #stage #hand.myhand .mycard .local-card-face,
+  #stage #hand.myhand .mycard .court-card-img {
+    display:block!important; width:100%!important; height:100%!important;
+    min-width:0!important; min-height:0!important; object-fit:contain!important;
+  }
+  #stage #hand.myhand .mycard.sel { transform:translateY(-9px)!important; z-index:40!important; }
+}
+</style>
