@@ -96,7 +96,8 @@ test('順位交換が完了したら通常のカード操作に戻れる',()=>{
  assert.equal(next.pendingExchange,null);
  const starter=next.players[next.turn];
  const cardId=next.hands.get(starter).find(c=>c.id==='D3')?.id || next.hands.get(starter)[0].id;
- assert.doesNotThrow(()=>G.action(next,room,starter,{action:'play',cards:[cardId]}));
+ const transferCardId=next.hands.get(starter).find(c=>c.id!==cardId)?.id;
+ assert.doesNotThrow(()=>G.action(next,room,starter,{action:'play',cards:[cardId],transferCardId}));
 });
 
 test('手番プレイヤー切断時は接続中プレイヤーへ手番を移す',()=>{
