@@ -26,6 +26,10 @@ function legalPlays(hand, game) {
     const shape = Engine.classify(cards);
     if (!shape) return;
     if (game.field && !Engine.beats(cards, game.field, game.revolution !== game.elevenBack, game.suitLock)) return;
+    const remainingCount = hand.length - cards.length;
+    const transferCount = cards.some(c => c.value === 7) && remainingCount > 0 ? 1 : 0;
+    const discardCount = remainingCount > 0 ? cards.filter(c => c.value === 10).length : 0;
+    if (remainingCount < transferCount + discardCount) return;
     candidates.push(cards);
   };
   for (const c of hand) add([c]);
