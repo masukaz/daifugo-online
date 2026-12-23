@@ -4236,11 +4236,11 @@ $('inviteBtn').onclick=()=>{
   #stage .profile { z-index:12!important; padding:3px!important; }
   #stage .profile.pt {
     left:38%!important; right:auto!important; top:2%!important;
-    width:24%!important; height:17%!important;
+    width:29%!important; height:20%!important;
   }
   #stage .profile.pl {
     left:1%!important; right:auto!important; top:32%!important;
-    width:17%!important; height:23%!important;
+    width:21%!important; height:28%!important;
   }
   #stage .profile.pr {
     left:auto!important; right:1%!important; top:32%!important;
@@ -4256,7 +4256,7 @@ $('inviteBtn').onclick=()=>{
   }
   #stage .profile .avatar img.avatarPortrait {
     display:block!important; width:100%!important; height:100%!important;
-    object-fit:contain!important; object-position:center center!important;
+    object-fit:cover!important; object-position:center 28%!important;
   }
   #stage .profile .rank,#stage .profile .name,#stage .profile .remain {
     flex:0 0 auto!important; min-height:0!important; line-height:1.05!important;
@@ -4287,5 +4287,15 @@ $('inviteBtn').onclick=()=>{
     min-width:0!important; min-height:0!important; object-fit:contain!important;
   }
   #stage #hand.myhand .mycard.sel { transform:translateY(-9px)!important; z-index:40!important; }
+  /* Played cards in the central field are intentionally square, not tall. */
+  #stage .field .card {
+    width:24%!important; height:auto!important; aspect-ratio:1/1!important;
+    flex:0 0 24%!important; max-width:74px!important;
+  }
+  #stage .profile .avatar img.avatarPortrait {
+    background:#17100b!important;
+    border-radius:2px!important;
+  }
+
 }
 </style>
