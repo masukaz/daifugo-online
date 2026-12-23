@@ -204,6 +204,13 @@ test('iPhone Safari向けタッチ操作・セーフエリア・横向き低画�
  assert.match(html,/font-size:16px!important/);
 });
 
+test('新規オンラインルームは明示的に公開を選ばない限り非公開になる',()=>{
+ const server=fs.readFileSync(path.join(__dirname,'../server.js'),'utf8');
+ assert.ok(server.includes("privacy:m.privacy==='public'?'public':'private'"));
+ assert.ok(html.includes('<option value="非公開" selected>非公開（招待制）</option>'));
+ assert.ok(html.includes("g.privacy==='private'?'非公開 ▼':'公開 ▼'"));
+});
+
 test('オンラインロビーにCPU人数設定があり、ホストからサーバーへ反映できる',()=>{
  assert.ok(html.includes('id="onlineCpuCount"'));
  assert.ok(html.includes('id="onlineSetCpuBtn"'));
