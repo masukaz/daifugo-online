@@ -331,3 +331,37 @@
     transform:none!important;
   }
 }
+
+
+/* Equalize avatar image frames across all four seats on portrait phones. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage .profile.pt,
+  #stage .profile.pb {
+    width:22%!important;
+    height:27%!important;
+    grid-template-rows:17px 15px minmax(0,1fr) 17px 17px!important;
+    gap:2px!important;
+  }
+  #stage .profile.pt {
+    left:39%!important;
+    right:auto!important;
+    top:8%!important;
+  }
+  #stage .profile.pb {
+    left:39%!important;
+    right:auto!important;
+    bottom:15%!important;
+    top:auto!important;
+  }
+  #stage .profile.pt .avatar,
+  #stage .profile.pb .avatar {
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+  }
+  #stage .profile.pt .avatar img.avatarPortrait,
+  #stage .profile.pb .avatar img.avatarPortrait {
+    object-fit:cover!important;
+    object-position:center 28%!important;
+  }
+}
