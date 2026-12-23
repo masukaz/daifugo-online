@@ -224,3 +224,23 @@
     width:52%!important;height:52%!important;
   }
 }
+
+
+/* Player request: enlarge Masukazu's portrait area on phone without changing other seats. */
+@media (max-width:700px) and (orientation:portrait){
+  #stage .profile.pb{
+    left:38%!important;
+    bottom:30%!important;
+    width:24%!important;
+    height:19%!important;
+  }
+  #stage .profile.pb .avatar{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    margin:2px!important;
+  }
+  #stage .profile.pb .avatar img.avatarPortrait{
+    object-fit:contain!important;
+    object-position:center center!important;
+  }
+}
