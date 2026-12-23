@@ -62,6 +62,27 @@ test('CPUの7渡しは渡すカードを指定し、手札に残るカードか�
   assert.ok(!move.cards.includes(move.transferCardId));
 });
 
+test('CPUは残り札が足りず10捨てできない4枚組を選ばない', () => {
+  const r = room();
+  const g = Engine.start(r);
+  const id = g.players[g.turn];
+  const hand = [
+    { id:'S10', suit:'S', value:10 },
+    { id:'H10', suit:'H', value:10 },
+    { id:'D10', suit:'D', value:10 },
+    { id:'C10', suit:'C', value:10 },
+    { id:'H7', suit:'H', value:7 },
+    { id:'D4', suit:'D', value:4 }
+  ];
+  g.hands.set(id, hand);
+  g.field = { cards:[{id:'S9',suit:'S',value:9}], shape:Engine.classify([{id:'S9',suit:'S',value:9}]), playerId:'other' };
+  g.history.push('other：プレイ');
+  const move = CPU.chooseAction(g, r, id);
+  assert.equal(move.action, 'play');
+  assert.notEqual(move.cards.length, 4);
+  assert.doesNotThrow(() => Engine.action(g, r, id, move));
+});
+
 test('CPUの10捨ては10の枚数分だけ別の手札を指定する', () => {
   const r = room();
   const g = Engine.start(r);
