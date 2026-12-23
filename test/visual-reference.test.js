@@ -53,7 +53,7 @@ test('手札の並べ替えは数字とマークの両方で安定する',()=>{
 
 test('参考画像の公開・音あり・設定確認ボタンを表示する',()=>{
  for(const id of ['onlineVisibilityBtn','onlineSoundStatusBtn','onlineSettingsCheckBtn']) assert.ok(html.includes('id="'+id+'"'));
- assert.ok(html.includes('公開 ▼'));
+ assert.ok(html.includes("g.privacy==='private'?'非公開 ▼':'公開 ▼'"));
  assert.ok(html.includes('設定を確認'));
 });
 test('音ありボタンは効果音設定と同期する',()=>{
@@ -159,12 +159,13 @@ test('次ラウンド開始ボタンはホストかつラウンド終了時だ�
 
 test('累計ポイントと今回ポイントを別々に表示するUIデータを公開する',()=>{
  const engine=require('../game-engine');
- const room={players:new Map(['a','b','c','d'].map((id,i)=>[id,{id,name:id,seat:i,connected:true}]))};
+ const room={privacy:'private',players:new Map(['a','b','c','d'].map((id,i)=>[id,{id,name:id,seat:i,connected:true}]))};
  const g=engine.start(room);g.roundOver=true;g.previousRanking=['a','b','c','d'];
  const next=engine.beginNextRound(g,room);
  const state=engine.publicState(next,room);
  assert.ok(state.players.every(p=>typeof p.score==='number'));
  assert.ok(state.players.every(p=>typeof p.roundPoints==='number'));
+ assert.equal(state.privacy,'private');
 });
 
 
