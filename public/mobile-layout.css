@@ -244,3 +244,88 @@
     object-position:center center!important;
   }
 }
+
+
+/* Classic playing-card face, based on the supplied reference: clean white stock, standard indices and pips. */
+#stage .mycard,
+#stage .field .card{
+  background:#fff!important;
+  border:1.5px solid #d8d1c5!important;
+  border-radius:5px!important;
+  box-shadow:0 2px 5px #00281866,inset 0 0 0 1px #fff!important;
+  color:#111!important;
+}
+#stage .local-card-face{
+  background:#fff!important;
+  border:0!important;
+  border-radius:3px!important;
+  box-shadow:none!important;
+  color:#171717!important;
+}
+#stage .local-card-face.red{color:#d3263a!important}
+#stage .local-corner{
+  top:3%!important;left:5%!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;gap:0!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-weight:800!important;line-height:.88!important;
+  font-size:clamp(11px,1.8vw,21px)!important;
+}
+#stage .local-corner b{font-size:1.12em!important;font-weight:900!important}
+#stage .local-corner .suit-mark{width:.78em!important;height:.78em!important}
+#stage .local-corner-bottom{
+  top:auto!important;left:auto!important;
+  right:5%!important;bottom:3%!important;
+  transform:rotate(180deg)!important;
+}
+#stage .local-pip-grid{
+  position:absolute!important;inset:14% 13% 13%!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(5,minmax(0,1fr))!important;
+  align-items:center!important;justify-items:center!important;
+}
+#stage .local-pip{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;
+  font-size:clamp(13px,2.3vw,27px)!important;
+  line-height:1!important;text-shadow:none!important;
+}
+#stage .local-pip .suit-mark{width:72%!important;height:72%!important}
+#stage .local-pip.flip{transform:rotate(180deg)!important}
+#stage .local-ace{font-size:clamp(40px,6vw,72px)!important}
+#stage .local-ace .suit-mark{width:1em!important;height:1em!important}
+#stage .court-card-img{
+  object-fit:contain!important;
+  background:#fff!important;
+  border:0!important;
+  border-radius:3px!important;
+}
+#stage .joker-face .joker-art{
+  background:#fff!important;
+  border:1px solid #d8d1c5!important;
+  color:#bd263a!important;
+}
+
+/* Reference-style red card backs with a fine white inset and ornamental center. */
+#stage .back{
+  border:3px solid #fffaf0!important;
+  border-radius:4px!important;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 5px,#fff4eb 5px 6px,transparent 6px 11px),
+    repeating-linear-gradient(-45deg,#c94c55 0 5px,#f8e7dc 5px 6px,#c94c55 6px 11px)!important;
+  box-shadow:0 1px 3px #111,inset 0 0 0 2px #d65b62!important;
+}
+#stage .back:last-child:after{
+  inset:9%!important;
+  border:2px solid #fff2e4!important;
+  border-radius:3px!important;
+  background:
+    radial-gradient(ellipse at center,transparent 0 23%,#f7ddd0 24% 26%,transparent 27% 38%,#f7ddd0 39% 41%,transparent 42%),
+    repeating-radial-gradient(circle at center,#f5d7cb 0 1px,#c74b55 2px 4px)!important;
+}
+@media(max-width:700px) and (orientation:portrait){
+  #stage #hand.myhand .local-corner{font-size:clamp(10px,2.8vw,16px)!important}
+  #stage #hand.myhand .local-pip-grid{inset:15% 12% 13%!important}
+  #stage #hand.myhand .local-pip .suit-mark{width:70%!important;height:70%!important}
+}
