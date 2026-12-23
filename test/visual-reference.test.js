@@ -3,7 +3,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'../public/mobile-layout.css'),'utf8').replace(/\\s*([{}:;,])\\s*/g,'$1').replace(/\\s+/g,' ');
 test('オンライン対局画面に参考画像どおりの4つの実ボタンがある',()=>{
  for(const id of ['onlineGameStartBtn','onlineGameLobbyBtn','onlineGameInviteBtn','onlineGameAvatarBtn'])
   assert.ok(html.includes('id="'+id+'"'),id+' が見つからない');
