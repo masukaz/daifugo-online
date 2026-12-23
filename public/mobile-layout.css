@@ -122,7 +122,7 @@
   /* Oval action panel: isolated in the right-side lane. */
   #stage .controls {
     position:absolute!important; left:auto!important; right:1.5%!important;
-    top:50%!important; bottom:auto!important; width:19%!important; max-width:19%!important;
+    top:57%!important; bottom:auto!important; width:19%!important; max-width:19%!important;
     height:22%!important; min-width:0!important; padding:2%!important;
     display:flex!important; flex-direction:column!important; justify-content:space-around!important;
     align-items:stretch!important; gap:3px!important; box-sizing:border-box!important;
