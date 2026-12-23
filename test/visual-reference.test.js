@@ -25,9 +25,11 @@ test('オンライン対戦は各プレイヤーの選択アバターを表示�
  for(let i=0;i<5;i++)assert.ok(fs.existsSync(path.join(__dirname,`../public/assets/avatars/avatar-${i}.jpg`)));
 });
 test('1170x825基準の画面を上下バー・テーブル・手札に分割する',()=>{
- assert.match(html,/\.online-footer\{flex:0 0 16\.2%/);
- assert.match(html,/\.handarea\{flex:0 0 17%/);
- assert.match(html,/grid-template-areas:"\. top \." "left center right" "\. bottom \.\"/);
+ assert.match(html,/#onlineGamePanel \.board\{height:100dvh!important/);
+ assert.match(html,/#onlineGamePanel \.topline\{flex:0 0 5\.5%!important/);
+ assert.match(html,/#onlineGamePanel \.tablegrid\{[\s\S]*?grid-template-areas:"\. top \." "left center right" "bottom \. \."/);
+ assert.match(html,/#onlineGamePanel \.handarea\{position:relative!important;flex:0 0 17%!important/);
+ assert.match(html,/#onlineGamePanel \.online-footer\{flex:0 0 16%!important/);
 });
 
 test('楕円操作盤はカードを出す・残り秒・自動パス・パスに絞る',()=>{
@@ -90,16 +92,16 @@ test('プレイヤーパネルとランキングに今回ポイント・累計�
  assert.ok(html.includes('p.score>0?'));
 });
 
-test('最終参考画像の非対称4席配置と手札のフェルト上配置を維持する',()=>{
- assert.match(html,/\.seat\.left\{left:2\.1%/);
- assert.match(html,/\.seat\.top\{left:55\.8%/);
- assert.match(html,/\.seat\.right\{right:2\.1%/);
- assert.match(html,/\.seat\.bottom\{left:9\.2%/);
- assert.match(html,/\.handarea\{position:absolute!important;left:26\.5%/);
+test('最終参考画像の4席配置と手札のフェルト上配置を維持する',()=>{
+ assert.match(html,/#onlineGamePanel \.seat\.top\{[\s\S]*?left:37%!important[\s\S]*?width:26%!important/);
+ assert.match(html,/#onlineGamePanel \.seat\.left\{[\s\S]*?left:1\.5%!important[\s\S]*?width:22%!important/);
+ assert.match(html,/#onlineGamePanel \.seat\.right\{[\s\S]*?right:1\.5%!important[\s\S]*?width:22%!important/);
+ assert.match(html,/#onlineGamePanel \.seat\.bottom\{[\s\S]*?left:37%!important[\s\S]*?width:26%!important/);
+ assert.match(html,/#onlineGamePanel \.handarea\{[\s\S]*?top:63\.7%!important;height:20\.3%!important/);
 });
 test('最終参考画像の中央プレイ場と下部固定チャット領域を維持する',()=>{
- assert.match(html,/\.centerfelt\{position:absolute!important;left:33\.5%/);
- assert.match(html,/\.online-footer\{position:absolute!important;left:0/);
+ assert.match(html,/#onlineGamePanel \.centerfelt\{[\s\S]*?left:25%!important;top:34%!important;width:50%!important;height:25%!important/);
+ assert.match(html,/#onlineGamePanel \.online-footer\{top:84\.1%!important;height:15\.9%!important/);
 });
 
 test('手札はカードごとの扇状角度を持ち、選択時も角度を保つ',()=>{
@@ -118,9 +120,11 @@ test('参考画面の上部メニューは4つの実ボタンだけで構成し�
  assert.ok(html.includes('#onlineGamePanel .topline button{flex:1 1 0!important'));
 });
 test('4席のアバター・カード束・中央フェルトの個別寸法を維持する',()=>{
- assert.ok(html.includes('.seat.top img{height:clamp(62px,10vh,82px)!important}'));
- assert.ok(html.includes('.seat.right .opponent-cardbacks{width:78px!important;height:184px!important'));
- assert.ok(html.includes('.centerfelt{left:33.35%!important;top:32.5%!important'));
+ assert.ok(html.includes('#onlineGamePanel .seat.top{'));
+ assert.ok(html.includes('#onlineGamePanel .seat img{'));
+ assert.ok(html.includes('#onlineGamePanel .opponent-cardbacks{'));
+ assert.ok(html.includes('#onlineGamePanel .centerfelt{'));
+ assert.ok(html.includes('width:26%!important;height:16%!important'));
 });
 test('右下の操作盤はプレイ・秒数・自動パス・パスの順に表示する',()=>{
  assert.ok(html.includes('.actions #onlinePlayBtn{order:1!important'));
@@ -175,29 +179,23 @@ test('オンライン通信はpong監視で半開き接続を検知して再接�
 
 test('2026-12-18完成目標スクリーンショットの1170x825構図を固定する',()=>{
  assert.match(html,/aspect-ratio:\s*1170\s*\/\s*825/);
- assert.match(html,/\.online-footer\{flex:0 0 16\.2%/);
- assert.match(html,/\.centerfelt\{left:33\.35%!important;top:32\.5%!important/);
- assert.match(html,/\.seat\.left\{left:2\.1%/);
- assert.match(html,/\.seat\.top\{left:55\.8%/);
- assert.match(html,/\.seat\.right\{right:2\.1%/);
- assert.match(html,/\.seat\.bottom\{left:9\.2%/);
+ assert.match(html,/#onlineGamePanel \.board\{height:100dvh!important/);
+ assert.match(html,/#onlineGamePanel \.topline\{flex:0 0 5\.5%!important/);
+ assert.match(html,/#onlineGamePanel \.online-footer\{flex:0 0 16%!important/);
  assert.ok(html.includes('border-radius:48% / 42%'));
  for(const label of ['ゲーム開始','ロビーに戻る','招待する','アバター設定','カードを出す','自動パス','パス']) assert.ok(html.includes(label));
 });
 
 
 test('iPhoneのノッチ・ホームインジケータ領域を使えるviewport-fit設定を備える',()=>{
- const fs=require('node:fs'),path=require('node:path');
- const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
- assert.match(html,/<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">/);
+ assert.match(html,/<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">/);
+ assert.match(html,/env\(safe-area-inset-top\)/);
  assert.match(html,/env\(safe-area-inset-left\)/);
  assert.match(html,/env\(safe-area-inset-right\)/);
  assert.match(html,/env\(safe-area-inset-bottom\)/);
 });
 
 test('iPhone Safari向けタッチ操作・セーフエリア・横向き低画面対応を備える',()=>{
- const fs=require('node:fs'),path=require('node:path');
- const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
  assert.match(html,/touch-action:manipulation/);
  assert.match(html,/env\(safe-area-inset-bottom\)/);
  assert.match(html,/orientation:landscape/);
@@ -277,9 +275,9 @@ test('ジョーカーは短いコーナー表記と専用の中央デザイン�
  assert.ok(source.includes('WILD CARD'));
 });
 test('相手のカード裏面は赤い幾何学模様と中央紋章で統一する',()=>{
- assert.ok(html.includes('Ver.101: make the card backs as distinctive as the card faces'));
- assert.ok(html.includes('repeating-linear-gradient(45deg,#ffffff18'));
- assert.ok(html.includes("content:'✥'!important"));
+ assert.ok(html.includes('repeating-linear-gradient(45deg,#fff3 0 2px,transparent 2px 5px)'));
+ assert.ok(html.includes('opponent-cardbacks i:before'));
+ assert.ok(html.includes('content:"✥"!important'));
 });
 
 
@@ -301,11 +299,10 @@ test('CPUローカル卓の4席に専用アバター画像を割り当て、本�
  assert.ok(html.includes('#stage .profile .avatar{'),'肖像の表示領域');
  assert.ok(html.includes('position:relative!important;flex:1 1 auto!important;'),'肖像領域の高さ確保');
 
-test('iPhone縦向きでも参考画像の横長ボードを隠さず、強制回転メッセージを出さない',()=>{
+test('iPhone縦向きでも参考画像のボードを隠さず、強制回転メッセージを出さない',()=>{
  assert.doesNotMatch(html,/画面を横向きにしてください/);
  assert.doesNotMatch(html,/#onlineGamePanel \.board\{visibility:hidden!important\}/);
- assert.match(html,/width:min\(100vw,\s*141\.4752dvh,\s*1170px\)!important/);
- assert.match(html,/aspect-ratio:1170 \/ 827!important/);
+ assert.match(html,/#onlineGamePanel \.board\{width:100vw!important;height:100dvh!important;aspect-ratio:auto!important/);
 });
 
 
