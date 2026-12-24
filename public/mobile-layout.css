@@ -365,3 +365,41 @@
     object-position:center 28%!important;
   }
 }
+
+
+/* Ver.128: separate the hand from the local portrait and rebalance all four seats.
+   Keep the existing 390px hand/control lanes and chat footer intact. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage .profile.pt {
+    width:22%!important;
+    height:17%!important;
+    top:8%!important;
+    left:39%!important;
+    grid-template-rows:14px 12px minmax(0,1fr) 14px 14px!important;
+    gap:2px!important;
+  }
+  #stage .profile.pb {
+    width:22%!important;
+    height:15%!important;
+    bottom:15%!important;
+    left:39%!important;
+    top:auto!important;
+    grid-template-rows:13px 11px minmax(0,1fr) 13px 13px!important;
+    gap:2px!important;
+  }
+  #stage .profile.pl,
+  #stage .profile.pr {
+    height:23%!important;
+    grid-template-rows:15px 13px minmax(0,1fr) 15px 15px!important;
+    gap:2px!important;
+  }
+  #stage #hand.myhand {
+    bottom:31.5%!important;
+    height:12%!important;
+    z-index:24!important;
+  }
+  #stage #hand.myhand .mycard {
+    height:100%!important;
+    min-height:0!important;
+  }
+}
