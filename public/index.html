@@ -2859,4 +2859,40 @@ $('inviteBtn').onclick=()=>{
   }
   #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
 }
+
+/* Ver.129: keep Beat's class/rank ribbon fully visible below the top toolbar. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage .profile.pt {
+    top:8%!important;
+    left:39%!important;
+    right:auto!important;
+    width:22%!important;
+    height:22%!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:16% 11% minmax(0,1fr) 12% 12%!important;
+    gap:2px!important;
+    overflow:hidden!important;
+    z-index:20!important;
+  }
+  #stage .profile.pt .rank {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    flex:0 0 auto!important;
+    font-size:clamp(9px,2.1vw,13px)!important;
+    line-height:1.1!important;
+    white-space:nowrap!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  #stage .profile.pt .avatar {
+    grid-row:3!important;
+    min-height:0!important;
+    height:100%!important;
+  }
+}
 </style>
