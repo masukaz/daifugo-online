@@ -2692,4 +2692,21 @@ $('inviteBtn').onclick=()=>{
  #onlineGamePanel .actions{height:clamp(70px,28vh,112px)!important}
  #onlineGamePanel .online-footer{min-height:64px!important}
 }
+
+/* Beat portrait: enlarge the top avatar and crop to the face like the supplied reference. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage .profile.pt {
+    left:36%!important;
+    right:auto!important;
+    top:7%!important;
+    width:28%!important;
+    height:21%!important;
+  }
+  #stage .profile.pt .avatar img.avatarPortrait {
+    object-fit:cover!important;
+    object-position:center 15%!important;
+    transform:scale(1.08)!important;
+    transform-origin:center 15%!important;
+  }
+}
 </style>
