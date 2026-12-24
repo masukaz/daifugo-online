@@ -2833,4 +2833,30 @@ $('inviteBtn').onclick=()=>{
   text-shadow:0 1px 3px #420615!important;
   background:radial-gradient(circle,#9c1830 0 42%,#d6a96c 43% 46%,#7b1028 48% 100%)!important;
 }
+
+/* Ver.128: keep the player's hand to the left of the bottom avatar plaque. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage #hand.myhand {
+    left:1.5%!important;
+    right:auto!important;
+    width:37%!important;
+    max-width:37%!important;
+    bottom:16%!important;
+    height:116px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    z-index:24!important;
+    padding:3px 2px 5px!important;
+  }
+  #stage #hand.myhand .mycard {
+    flex:0 0 40px!important;
+    width:40px!important;
+    min-width:40px!important;
+    max-width:40px!important;
+    height:108px!important;
+    min-height:108px!important;
+    margin:0 0 0 -21px!important;
+  }
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+}
 </style>
