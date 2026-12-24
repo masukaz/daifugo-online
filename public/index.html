@@ -2693,20 +2693,40 @@ $('inviteBtn').onclick=()=>{
  #onlineGamePanel .online-footer{min-height:64px!important}
 }
 
-/* Beat portrait: enlarge the top avatar and crop to the face like the supplied reference. */
+/* Beat portrait fix: keep the top seat proportions, but let the avatar fill its full image slot. */
 @media (max-width:700px) and (orientation:portrait) {
   #stage .profile.pt {
-    left:36%!important;
+    left:39%!important;
     right:auto!important;
-    top:7%!important;
-    width:28%!important;
-    height:21%!important;
+    top:1.2%!important;
+    width:22%!important;
+    height:29%!important;
+  }
+  #stage .profile.pt .avatar {
+    grid-row:3!important;
+    flex:1 1 auto!important;
+    flex-basis:auto!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
   }
   #stage .profile.pt .avatar img.avatarPortrait {
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:100%!important;
+    max-height:100%!important;
     object-fit:cover!important;
-    object-position:center 15%!important;
-    transform:scale(1.08)!important;
-    transform-origin:center 15%!important;
+    object-position:center 16%!important;
+    transform:none!important;
   }
 }
 </style>
