@@ -2774,4 +2774,63 @@ $('inviteBtn').onclick=()=>{
     transform:none!important;
   }
 }
+
+/* Ver.127: clearer, more polished playing cards for the local CPU table. */
+#stage .mycard,#stage .card{
+  background:linear-gradient(145deg,#fff 0%,#fffdf8 55%,#eee3cf 100%)!important;
+  border:2px solid #f7e8c9!important;
+  border-radius:8px!important;
+  box-shadow:0 4px 10px #00180f99,inset 0 0 0 1px #b38c4e,inset 0 0 0 4px #fff!important;
+}
+#stage .local-card-face{
+  background:
+    radial-gradient(circle at 50% 50%,#ead8b733 0 1px,transparent 2px),
+    linear-gradient(145deg,#fffefa 0%,#fffdf7 58%,#f1e7d6 100%)!important;
+  border-radius:5px!important;
+  box-shadow:inset 0 0 0 1px #d8c5a2,inset 0 0 0 3px #fff!important;
+}
+#stage .local-card-face:before{
+  content:""!important;position:absolute!important;inset:5px!important;
+  border:1px solid #c8ad7a!important;border-radius:4px!important;
+  pointer-events:none!important;opacity:.7!important;
+}
+#stage .local-corner{
+  top:4%!important;left:7%!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(12px,2.1vw,20px)!important;
+  line-height:.9!important;font-weight:900!important;
+  gap:1px!important;
+}
+#stage .local-corner i{width:1em!important;height:1em!important;font-size:1em!important}
+#stage .local-corner-bottom{top:auto!important;left:auto!important;right:7%!important;bottom:4%!important}
+#stage .local-pip-grid{inset:18% 12% 16%!important}
+#stage .local-pip{
+  font-size:clamp(17px,3vw,29px)!important;
+  line-height:1!important;
+  filter:drop-shadow(0 1px 0 #fff)!important;
+}
+#stage .local-card-face.red{color:#c01836!important}
+#stage .local-card-face.black{color:#17243a!important}
+#stage .court-card-shell .court-card-img{
+  border:0!important;border-radius:5px!important;
+  filter:contrast(1.06) saturate(1.08)!important;
+}
+/* Rich double-frame burgundy card backs with a centered ornamental medallion. */
+#stage .backstack .back{
+  border:3px solid #f8e9c9!important;border-radius:5px!important;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 5px,#f4d8b522 5px 7px,transparent 7px 12px),
+    repeating-linear-gradient(-45deg,transparent 0 5px,#f4d8b522 5px 7px,transparent 7px 12px),
+    linear-gradient(135deg,#7d1027 0%,#bd263b 48%,#710d24 100%)!important;
+  box-shadow:0 2px 5px #10090099,inset 0 0 0 2px #e7bd83,inset 0 0 0 5px #8d1830!important;
+}
+#stage .backstack .back:after{
+  content:"✥"!important;position:absolute!important;inset:12%!important;
+  display:grid!important;place-items:center!important;
+  border:2px double #f2d7a7!important;border-radius:50%!important;
+  color:#f7e6c5!important;
+  font:clamp(17px,2.7vw,30px) Georgia,serif!important;
+  text-shadow:0 1px 3px #420615!important;
+  background:radial-gradient(circle,#9c1830 0 42%,#d6a96c 43% 46%,#7b1028 48% 100%)!important;
+}
 </style>
