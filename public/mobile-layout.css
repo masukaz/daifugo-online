@@ -481,3 +481,71 @@
     box-sizing:border-box!important;
   }
 }
+
+
+/* Ver.137: restore full-height portrait frames for top and local players.
+   Keep the hand lane directly above the local panel, without overlap. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage .profile.pt,
+  #stage .profile.pb {
+    width:22%!important;
+    min-width:0!important;
+    max-width:22%!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:16px 14px minmax(0,1fr) 16px 16px!important;
+    gap:3px!important;
+    padding:3px!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+  #stage .profile.pt {
+    left:39%!important;
+    right:auto!important;
+    top:8%!important;
+    bottom:auto!important;
+    height:20%!important;
+  }
+  #stage .profile.pb {
+    left:39%!important;
+    right:auto!important;
+    top:auto!important;
+    bottom:15%!important;
+    height:18%!important;
+  }
+  #stage .profile.pt .avatar,
+  #stage .profile.pb .avatar {
+    grid-row:3!important;
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+    flex:none!important;
+  }
+  #stage .profile.pt .avatar img.avatarPortrait,
+  #stage .profile.pb .avatar img.avatarPortrait {
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:100%!important;
+    min-height:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+    object-fit:cover!important;
+    object-position:center 28%!important;
+    transform:none!important;
+  }
+  #stage #hand.myhand {
+    bottom:33%!important;
+    height:11%!important;
+  }
+}
