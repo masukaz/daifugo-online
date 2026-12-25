@@ -3045,4 +3045,29 @@ $('inviteBtn').onclick=()=>{
   #stage #hand.myhand .mycard .local-pip { font-size:clamp(14px,2.6vw,19px)!important; }
   #stage .profile.pb { left:1.5%!important; width:18%!important; z-index:22!important; }
 }
+
+/* Ver.134: keep all fourteen hand cards left of the play/pass control panel. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage #hand.myhand {
+    left:20%!important;
+    right:auto!important;
+    width:58%!important;
+    max-width:58%!important;
+    overflow:hidden!important;
+    z-index:18!important;
+  }
+  #stage #hand.myhand .mycard {
+    flex:0 0 43px!important;
+    width:43px!important;
+    min-width:43px!important;
+    max-width:43px!important;
+    margin-left:-16px!important;
+  }
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+  #stage .controls {
+    right:1.5%!important;
+    left:auto!important;
+    z-index:30!important;
+  }
+}
 </style>
