@@ -3024,4 +3024,25 @@ $('inviteBtn').onclick=()=>{
     font-size:clamp(14px,2.5vw,19px)!important;
   }
 }
+
+/* Ver.133: show the complete 14-card hand at once on portrait phones. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage #hand.myhand {
+    left:20%!important; right:auto!important; width:79%!important; max-width:79%!important;
+    bottom:16%!important; height:20%!important; display:flex!important; flex-flow:row nowrap!important;
+    align-items:flex-end!important; justify-content:flex-start!important; gap:0!important;
+    overflow:hidden!important; padding:3px 3px 5px!important; box-sizing:border-box!important; z-index:18!important;
+  }
+  #stage #hand.myhand .mycard {
+    display:flex!important; flex:0 0 43px!important; width:43px!important; min-width:43px!important; max-width:43px!important;
+    height:108px!important; min-height:108px!important; margin:0 0 0 -16px!important; padding:3px!important;
+    box-sizing:border-box!important; overflow:hidden!important; position:relative!important;
+  }
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+  #stage #hand.myhand .mycard .local-card-face,
+  #stage #hand.myhand .mycard .court-card-img { display:block!important; width:100%!important; height:100%!important; object-fit:contain!important; }
+  #stage #hand.myhand .mycard .local-corner { font-size:clamp(12px,2.4vw,16px)!important; line-height:.95!important; }
+  #stage #hand.myhand .mycard .local-pip { font-size:clamp(14px,2.6vw,19px)!important; }
+  #stage .profile.pb { left:1.5%!important; width:18%!important; z-index:22!important; }
+}
 </style>
