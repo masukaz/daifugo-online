@@ -2918,4 +2918,47 @@ $('inviteBtn').onclick=()=>{
   #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
   #stage .profile.pb { z-index:21!important; }
 }
+
+/* Ver.131: improve mobile hand-card legibility without covering the bottom avatar. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage #hand.myhand {
+    left:1.5%!important;
+    right:auto!important;
+    width:36%!important;
+    max-width:36%!important;
+    bottom:16%!important;
+    height:116px!important;
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:0!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    padding:3px 4px 5px!important;
+    box-sizing:border-box!important;
+    z-index:18!important;
+    scrollbar-width:thin!important;
+  }
+  #stage #hand.myhand .mycard {
+    flex:0 0 50px!important;
+    width:50px!important;
+    min-width:50px!important;
+    max-width:50px!important;
+    height:108px!important;
+    min-height:108px!important;
+    margin:0 0 0 -15px!important;
+    padding:2px!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+  #stage #hand.myhand .mycard .local-card-face,
+  #stage #hand.myhand .mycard .court-card-img {
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+  }
+  #stage .profile.pb { z-index:21!important; }
+}
 </style>
