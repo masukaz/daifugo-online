@@ -2895,4 +2895,27 @@ $('inviteBtn').onclick=()=>{
     height:100%!important;
   }
 }
+
+/* Ver.130: reserve a clear gap between the bottom avatar and the player's hand. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage #hand.myhand {
+    left:1.5%!important;
+    right:auto!important;
+    width:32%!important;
+    max-width:32%!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    z-index:18!important;
+    padding-right:5px!important;
+  }
+  #stage #hand.myhand .mycard {
+    flex:0 0 36px!important;
+    width:36px!important;
+    min-width:36px!important;
+    max-width:36px!important;
+    margin-left:-23px!important;
+  }
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+  #stage .profile.pb { z-index:21!important; }
+}
 </style>
