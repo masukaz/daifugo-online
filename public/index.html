@@ -3110,4 +3110,78 @@ $('inviteBtn').onclick=()=>{
     z-index:30!important;
   }
 }
+
+/* Ver.136 — use the supplied 1170×825 reference composition as the final layout authority.
+   Preserve the game DOM, engine, networking, chat, and avatar assets. */
+#stage{
+  width:100%!important;
+  max-width:1170px!important;
+  height:auto!important;
+  aspect-ratio:1170 / 825!important;
+  margin:0 auto!important;
+  overflow:hidden!important;
+}
+#stage>.top{height:5.35%!important}
+#stage .profile.pt{left:56.2%!important;right:auto!important;top:5.8%!important;width:12.5%!important;height:26%!important}
+#stage .profile.pl{left:2.2%!important;right:auto!important;top:26%!important;width:12.8%!important;height:30%!important}
+#stage .profile.pr{left:auto!important;right:2.2%!important;top:31%!important;width:12.8%!important;height:30%!important}
+#stage .profile.pb{left:9.5%!important;right:auto!important;top:auto!important;bottom:16.5%!important;width:12.8%!important;height:27%!important}
+#stage .backstack.bt{left:35%!important;right:auto!important;top:8%!important}
+#stage .backstack.bls{left:17%!important;right:auto!important;top:27%!important}
+#stage .backstack.brs{left:auto!important;right:17%!important;top:30%!important}
+#stage .playarea{left:33.5%!important;top:32.5%!important;width:34%!important;height:29%!important}
+#stage .controls{left:auto!important;right:1.1%!important;bottom:16.5%!important;width:22.5%!important;height:24%!important}
+#stage .myhand{
+  left:27.5%!important;right:auto!important;bottom:17%!important;
+  width:62%!important;height:22%!important;display:flex!important;
+  flex-flow:row nowrap!important;align-items:flex-end!important;
+  justify-content:flex-start!important;overflow:hidden!important;
+  gap:0!important;padding:2px 2px 4px!important;box-sizing:border-box!important;
+}
+#stage .myhand .mycard{
+  display:flex!important;flex:0 0 10%!important;width:10%!important;
+  min-width:0!important;max-width:10%!important;height:88%!important;
+  min-height:0!important;margin:0 -5% 0 0!important;padding:2px!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+}
+#stage .myhand .mycard:last-child{margin-right:0!important}
+#stage .status{left:31%!important;bottom:16.5%!important;width:36%!important}
+#stage .chatbar{height:16.2%!important}
+#stage #handTools{left:27.5%!important;bottom:39.5%!important}
+@media(max-width:700px) and (orientation:portrait){
+  /* Keep the same table composition on phones; all dimensions scale with the board,
+     never use fixed-pixel card widths/heights that push cards outside the viewport. */
+  body{padding:0!important}
+  #stage{width:100vw!important;max-width:100vw!important;aspect-ratio:1170 / 825!important;height:auto!important;border-width:3px!important}
+  #stage>.top{height:5.35%!important;gap:.35%!important}
+  #stage>.top button{font-size:clamp(6px,1.55vw,12px)!important;border-width:2px!important;padding:1px!important;white-space:nowrap!important}
+  #stage .opts{top:5.8%!important;right:1%!important;gap:2px!important}
+  #stage .opts>span,#stage .opts button{font-size:clamp(5px,.95vw,8px)!important;padding:2px 3px!important}
+  #stage .profile{border-width:2px!important}
+  #stage .profile.pt{left:56.2%!important;top:5.8%!important;width:12.5%!important;height:26%!important}
+  #stage .profile.pl{left:2.2%!important;top:26%!important;width:12.8%!important;height:30%!important}
+  #stage .profile.pr{right:2.2%!important;left:auto!important;top:31%!important;width:12.8%!important;height:30%!important}
+  #stage .profile.pb{left:9.5%!important;bottom:16.5%!important;width:12.8%!important;height:27%!important}
+  #stage .profile .rank{font-size:clamp(6px,1.5vw,10px)!important;padding:2px 0!important}
+  #stage .profile .stats{font-size:clamp(5px,.95vw,7px)!important;padding:1px 0!important}
+  #stage .profile .name,#stage .profile .remain{font-size:clamp(5px,1.05vw,8px)!important;padding:2px 0!important}
+  #stage .profile .avatar{min-height:0!important;margin:1px 2px!important;border-width:2px!important}
+  #stage .backstack.bt{left:35%!important;top:8%!important}
+  #stage .backstack.bls{left:17%!important;top:27%!important}
+  #stage .backstack.brs{right:17%!important;left:auto!important;top:30%!important}
+  #stage .playarea{left:33.5%!important;top:32.5%!important;width:34%!important;height:29%!important;border-width:2px!important}
+  #stage .controls{right:1.1%!important;left:auto!important;bottom:16.5%!important;width:22.5%!important;height:24%!important;border-width:3px!important;padding:2%!important}
+  #stage .controls button{font-size:clamp(6px,1.45vw,10px)!important;padding:2%!important;border-width:1px!important}
+  #stage .controls .timer{font-size:clamp(5px,1.2vw,8px)!important;padding:2%!important}
+  #stage .autopass{font-size:clamp(5px,1vw,7px)!important}
+  #stage .myhand{left:27.5%!important;bottom:17%!important;width:62%!important;height:22%!important;overflow:hidden!important}
+  #stage .myhand .mycard{flex:0 0 10%!important;width:10%!important;min-width:0!important;max-width:10%!important;height:88%!important;min-height:0!important;margin-right:-5%!important;padding:1px!important}
+  #stage .myhand .mycard .local-corner{font-size:clamp(6px,2.1vw,10px)!important}
+  #stage .myhand .mycard .local-pip{font-size:clamp(6px,2.5vw,11px)!important}
+  #stage .chatbar{height:16.2%!important;border-top-width:3px!important;padding:1px 2px!important}
+  #stage .chathead,#stage .log,#stage .roster{font-size:clamp(5px,1.15vw,8px)!important}
+  #stage .roster{width:27%!important}
+  #stage #handTools{display:none!important}
+}
+
 </style>
