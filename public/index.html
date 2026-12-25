@@ -2961,4 +2961,67 @@ $('inviteBtn').onclick=()=>{
   }
   #stage .profile.pb { z-index:21!important; }
 }
+
+/* Ver.132: Yahoo-style hand fan with a separate, unobstructed bottom player panel. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage .profile.pb {
+    left:1.5%!important;
+    right:auto!important;
+    top:auto!important;
+    bottom:16%!important;
+    width:20%!important;
+    height:27%!important;
+    z-index:22!important;
+  }
+  #stage .profile.pb .avatar {
+    flex:1 1 auto!important;
+    min-height:0!important;
+    height:auto!important;
+  }
+  #stage #hand.myhand {
+    left:22%!important;
+    right:auto!important;
+    width:53%!important;
+    max-width:53%!important;
+    bottom:16%!important;
+    height:20%!important;
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:flex-end!important;
+    justify-content:flex-start!important;
+    overflow-x:auto!important;
+    overflow-y:visible!important;
+    padding:3px 2px 5px!important;
+    gap:0!important;
+    z-index:18!important;
+    scrollbar-width:thin!important;
+  }
+  #stage #hand.myhand .mycard {
+    flex:0 0 48px!important;
+    width:48px!important;
+    min-width:48px!important;
+    max-width:48px!important;
+    height:108px!important;
+    min-height:108px!important;
+    margin:0 0 0 -23px!important;
+    padding:3px!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+  #stage #hand.myhand .mycard .local-card-face,
+  #stage #hand.myhand .mycard .court-card-img {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+  }
+  #stage #hand.myhand .mycard .local-corner {
+    font-size:clamp(12px,2.3vw,16px)!important;
+    line-height:.95!important;
+  }
+  #stage #hand.myhand .mycard .local-pip {
+    font-size:clamp(14px,2.5vw,19px)!important;
+  }
+}
 </style>
