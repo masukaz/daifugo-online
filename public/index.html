@@ -3070,4 +3070,44 @@ $('inviteBtn').onclick=()=>{
     z-index:30!important;
   }
 }
+
+/* Ver.135: match the supplied reference-board composition on portrait phones. */
+@media (max-width:700px) and (orientation:portrait) {
+  #stage #hand.myhand {
+    left:20%!important;
+    right:auto!important;
+    width:56%!important;
+    max-width:56%!important;
+    bottom:16%!important;
+    height:116px!important;
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:0!important;
+    overflow:hidden!important;
+    padding:3px 2px 5px!important;
+    box-sizing:border-box!important;
+    z-index:24!important;
+  }
+  #stage #hand.myhand .mycard {
+    flex:0 0 43px!important;
+    width:43px!important;
+    min-width:43px!important;
+    max-width:43px!important;
+    height:108px!important;
+    min-height:108px!important;
+    margin:0 0 0 -16px!important;
+    padding:2px!important;
+    box-sizing:border-box!important;
+  }
+  #stage #hand.myhand .mycard:first-child { margin-left:0!important; }
+  #stage .controls {
+    right:1.5%!important;
+    left:auto!important;
+    width:19%!important;
+    max-width:19%!important;
+    z-index:30!important;
+  }
+}
 </style>
