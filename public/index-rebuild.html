@@ -197,7 +197,7 @@ function premiumLocalCard(c){
  if(v>=11&&v<=13){
   const faceRank=v===11?'jack':v===12?'queen':'king';
   const suitName={'♠':'spades','♥':'hearts','♦':'diamonds','♣':'clubs'}[suit];
-  return `<img class="court-card-img" src="/assets/cards/${faceRank}-${suitName}.svg" alt="${rank} of ${suitName}" draggable="false">`;
+  return `<span class="local-card-face premium-face court-face ${color}"><span class="local-corner"><b>${rank}</b>${mark}</span><img class="court-card-img" src="/assets/cards/${faceRank}-${suitName}.svg" alt="${rank} of ${suitName}" draggable="false"><span class="local-corner local-corner-bottom"><b>${rank}</b>${mark}</span></span>`;
  }
  if(v===14)return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-ace">${mark}</span></span>`;
  const positions={
