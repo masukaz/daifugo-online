@@ -310,3 +310,56 @@ button{cursor:pointer}
  border:2px solid #e9b5a5!important;
  background:repeating-radial-gradient(circle,#e6a9a0 0 2px,#bd625f 3px 5px)!important;
 }
+
+/* Hand and field cards: classic deck proportions and contained artwork. */
+#stage .myhand>.mycard{
+ position:relative!important;flex-shrink:0!important;
+ overflow:hidden!important;border:1px solid #b9b1a4!important;
+ border-radius:5px!important;background:#fffdf7!important;
+ box-shadow:0 2px 4px #0005!important;
+}
+#stage .myhand>.mycard .local-card-face{
+ position:absolute!important;inset:0!important;
+ display:block!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;background:#fffdf7!important;
+}
+#stage .myhand>.mycard .local-corner{
+ position:absolute!important;left:4%!important;top:2%!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ gap:0!important;z-index:4!important;line-height:1!important;
+ font-size:clamp(8px,1.5vw,15px)!important;
+}
+#stage .myhand>.mycard .local-corner-bottom{left:auto!important;top:auto!important;right:4%!important;bottom:2%!important;transform:rotate(180deg)!important}
+#stage .myhand>.mycard .local-pip-grid{position:absolute!important;inset:20% 13%!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;grid-template-rows:repeat(5,1fr)!important;align-items:center!important;justify-items:center!important}
+#stage .myhand>.mycard .local-pip{font-style:normal!important;font-size:clamp(7px,1.2vw,13px)!important;line-height:1!important}
+#stage .myhand>.mycard .court-card-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;display:block!important}
+#stage .myhand>.mycard .joker-art{
+ position:absolute!important;inset:18% 10%!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ gap:2px!important;overflow:hidden!important;
+ border:1px solid #c7a66c!important;border-radius:4px!important;
+ background:linear-gradient(145deg,#fff8e8,#f6e4cf 48%,#f9f2e5)!important;
+ color:#563a69!important;text-align:center!important;
+}
+#stage .myhand>.mycard .joker-art b{font-size:clamp(10px,2vw,18px)!important;line-height:1!important;color:#bd9146!important}
+#stage .myhand>.mycard .joker-art strong{font-size:clamp(6px,1.1vw,10px)!important;line-height:1.1!important;letter-spacing:.04em!important}
+#stage .myhand>.mycard .joker-art small{font-size:clamp(4px,.7vw,7px)!important;line-height:1!important}
+#stage .myhand>.mycard .joker-art .suit-mark{width:25%!important;height:auto!important;max-height:22%!important}
+#stage .field .card{position:relative!important;overflow:hidden!important;background:#fffdf7!important;border:1px solid #b9b1a4!important;border-radius:4px!important}
+#stage .field .card .local-card-face{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important}
+#stage .field .card .court-card-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important}
+#stage .backstack .back:last-child:after{
+ background:
+  radial-gradient(ellipse at 50% 50%,transparent 0 10%,#f8e5dc 10.5% 11.5%,transparent 12% 21%,#f8e5dc 21.5% 22.5%,transparent 23%),
+  repeating-conic-gradient(from 0deg at 50% 50%,#f7e8df 0deg 1deg,transparent 1deg 8deg),
+  repeating-linear-gradient(45deg,transparent 0 5px,#f8e8df 5px 6px,transparent 6px 10px),
+  #b94e53!important;
+}
+@media(max-width:700px) and (orientation:portrait){
+ #stage .myhand>.mycard .joker-art{inset:19% 9%!important}
+ #stage .myhand>.mycard .joker-art b{font-size:clamp(9px,2.4vw,13px)!important}
+ #stage .myhand>.mycard .joker-art strong{font-size:clamp(6px,1.5vw,8px)!important}
+ #stage .myhand>.mycard .joker-art small{font-size:clamp(4px,1vw,6px)!important}
+ #stage .myhand>.mycard .local-pip{font-size:clamp(7px,1.7vw,10px)!important}
+}
