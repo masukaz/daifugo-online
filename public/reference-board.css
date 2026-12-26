@@ -279,3 +279,34 @@ button{cursor:pointer}
  #stage .controls{right:1.5%!important;bottom:16%!important;width:26%!important;height:20%!important}
  #stage .status,#stage #handTools{display:none!important}
 }
+
+/* Restore full-size original French court-card artwork; no inset thumbnailing. */
+#stage .myhand .court-card-img,
+#stage .field .court-card-art{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ display:block!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:3px!important;
+ background:#fff!important;
+}
+#stage .myhand .court-card-shell{overflow:hidden!important;background:#fff!important}
+#stage .myhand .court-card-shell .court-card-img{z-index:1!important}
+#stage .field .fieldcard{overflow:hidden!important;background:#fff!important}
+#stage .field .court-card-art{z-index:1!important}
+#stage .myhand .court-card-shell .local-corner,
+#stage .field .court-card-shell .corner{z-index:3!important}
+/* Match the reference's classic red patterned card backs rather than pink/abstract backs. */
+#stage .backstack .back{
+ position:absolute!important;width:52%!important;height:90%!important;
+ border:3px solid #f5e9d8!important;border-radius:0!important;
+ background:repeating-linear-gradient(0deg,#c66e69 0 3px,#fff4e7 3px 7px)!important;
+ box-shadow:0 1px 3px #111!important;
+}
+#stage .backstack .back:last-child{transform:translate(15%,0)!important;z-index:2!important}
+#stage .backstack .back:last-child:after{
+ content:""!important;position:absolute!important;inset:7%!important;
+ border:2px solid #e9b5a5!important;
+ background:repeating-radial-gradient(circle,#e6a9a0 0 2px,#bd625f 3px 5px)!important;
+}
