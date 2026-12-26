@@ -2,6 +2,9 @@
 :root{color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;background:#20150e;font-family:Meiryo,"Yu Gothic",sans-serif}
+/* The legacy inline avatar chooser must not occupy document flow on first load. */
+#avatarModal:not(.modalShell){display:none!important}
+.modalShell[hidden],[id$="Overlay"][hidden]{display:none!important}
 body{padding:0}
 button{cursor:pointer}
 #stage{position:relative;width:min(100vw,calc(100dvh * 1.41475));height:min(100dvh,calc(100vw / 1.41475));max-width:1170px;aspect-ratio:1170/827;margin:auto;overflow:hidden;border:9px ridge #987044;background:radial-gradient(ellipse at 50% 47%,#16834b 0%,#08713e 58%,#064b2c 100%);color:#fff;box-shadow:0 8px 28px #0009,inset 0 0 0 3px #d1ad70}
@@ -87,9 +90,11 @@ button{cursor:pointer}
  #stage .profile .stats,#stage .profile .name,#stage .profile .remain{font-size:clamp(6px,1.65vw,8px)}
  #stage .profile .avatar{margin:2px;border-width:2px}
  #stage .profile.pt{left:40%;top:10%;width:20%;height:18%}
+ #stage .profile.pb .avatar{min-height:0;flex:1 1 auto}
+ #stage .profile.pb .avatarPortrait{object-fit:cover;object-position:center 25%}
  #stage .profile.pl{left:1.5%;top:31%;width:20%;height:25%}
  #stage .profile.pr{right:1.5%;top:31%;width:20%;height:25%}
- #stage .profile.pb{left:2%;bottom:16%;top:auto;width:20%;height:23%}
+ #stage .profile.pb{left:2%;bottom:16%;top:auto;width:20%;height:23%;display:flex!important;visibility:visible!important;z-index:6!important}
  #stage .backstack{width:15%;height:14%}
  #stage .backstack.bt{left:27%;top:14%}
  #stage .backstack.bls{left:22%;top:37%}
