@@ -207,3 +207,19 @@ button{cursor:pointer}
 @media(max-width:700px) and (orientation:portrait){
  #stage .court-card-img,#stage .court-card-art{inset:8% 6%!important;width:88%!important;height:84%!important}
 }
+
+/* Fix hand-card flex shrink: preserve computed card width and overlap intentionally. */
+#stage .myhand{display:flex!important;flex-wrap:nowrap!important;align-items:flex-end!important;overflow:visible!important}
+#stage .myhand>.mycard{
+ flex:0 0 var(--hand-card-width,13.3%)!important;
+ width:var(--hand-card-width,13.3%)!important;
+ min-width:0!important;max-width:none!important;
+ margin-left:0!important;margin-right:calc(-1 * var(--hand-overlap,6.6%))!important;
+ box-sizing:border-box!important;
+}
+#stage .myhand>.mycard:last-child{margin-right:0!important}
+#stage .myhand>.mycard .local-card-face{width:100%!important;height:100%!important}
+@media(max-width:700px) and (orientation:portrait){
+ #stage .myhand{left:24%!important;width:49%!important}
+ #stage .myhand>.mycard{flex:0 0 var(--hand-card-width,13.3%)!important;width:var(--hand-card-width,13.3%)!important;margin-right:calc(-1 * var(--hand-overlap,6.6%))!important}
+}
