@@ -170,3 +170,18 @@ button{cursor:pointer}
  #stage .field .fieldcard .corner{font-size:clamp(8px,2.2vw,12px)!important}
  #stage .field .fieldcard .pip-symbol{font-size:clamp(10px,2.6vw,16px)!important}
 }
+
+/* Original cute court illustrations, scaled to remain legible on small screens. */
+#stage .cute-court{position:absolute!important;left:17%!important;right:17%!important;top:17%!important;bottom:17%!important;display:block!important;overflow:hidden!important;border:1px solid #e4c9aa!important;border-radius:6px!important;background:#fff8ef!important;box-shadow:0 1px 3px #6b4c3a44!important}
+#stage .cute-court svg{display:block!important;width:100%!important;height:100%!important}
+#stage .cute-joker{position:absolute!important;inset:18% 9%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;border:1px solid #e8b5d0!important;border-radius:7px!important;background:linear-gradient(145deg,#fff5cf,#f9dce9 55%,#dcecff)!important;color:#75518c!important;font-family:Meiryo,sans-serif!important;overflow:hidden!important}
+#stage .joker-star{font-size:clamp(13px,2vw,22px)!important;color:#d99b45!important;line-height:1!important}
+#stage .joker-face-emoji{font-size:clamp(18px,3.2vw,34px)!important;line-height:1.1!important}
+#stage .cute-joker b{font-size:clamp(7px,1.1vw,12px)!important;letter-spacing:.06em!important}
+#stage .cute-joker small{font-size:clamp(5px,.65vw,8px)!important}
+#stage .myhand .playingcard{border-color:#d8c9b7!important;background:linear-gradient(150deg,#fffefa,#fff7ed)!important}
+@media(max-width:700px) and (orientation:portrait){
+ #stage .cute-court{left:15%!important;right:15%!important;top:17%!important;bottom:17%!important}
+ #stage .joker-face-emoji{font-size:clamp(15px,4.2vw,23px)!important}
+ #stage .cute-joker b{font-size:clamp(6px,1.7vw,9px)!important}
+}
