@@ -192,25 +192,11 @@ function premiumLocalCard(c){
  const red=['♥','♦'].includes(c.s),v=c.v;
  const rank=v===11?'J':v===12?'Q':v===13?'K':v===14?'A':v===16?'JOKER':String(c.n);
  const suit=c.s,color=red?'red':'black',mark=suitSvg(suit);
- const corner=`<span class="local-corner"><b>${rank}</b>${mark}</span><span class="local-corner local-corner-bottom"><b>${rank}</b>${mark}</span>`;
- if(v===16)return `<span class="local-card-face premium-face joker-face">${corner}<span class="court-art joker-art"><b>✦</b><strong>JOKER</strong><small>WILD CARD</small>${mark}</span></span>`;
- if(v>=11&&v<=13){
-  const faceRank=v===11?'jack':v===12?'queen':'king';
-  const suitName={'♠':'spades','♥':'hearts','♦':'diamonds','♣':'clubs'}[suit];
-  return `<span class="local-card-face premium-face court-face ${color}"><span class="local-corner"><b>${rank}</b>${mark}</span><img class="court-card-img" src="/assets/cards/${faceRank}-${suitName}.svg" alt="${rank} of ${suitName}" draggable="false"><span class="local-corner local-corner-bottom"><b>${rank}</b>${mark}</span></span>`;
- }
+ const corner=`<span class="local-corner"><b>${rank}</b>${mark}</span>`;
+ if(v===16)return `<span class="local-card-face premium-face joker-face"><span class="simple-joker"><span class="joker-star">✦</span><b>JOKER</b><small>WILD CARD</small></span></span>`;
+ if(v>=11&&v<=13)return `<span class="local-card-face premium-face simple-face ${color}">${corner}<span class="simple-face-center"><b>${rank}</b><span>${mark}</span></span></span>`;
  if(v===14)return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-ace">${mark}</span></span>`;
- const positions={
-  2:[2,14],
-  3:[2,8,14],
-  4:[1,3,13,15],
-  5:[1,3,8,13,15],
-  6:[1,3,7,9,13,15],
-  7:[1,3,7,8,9,13,15],
-  8:[1,3,5,7,9,11,13,15],
-  9:[1,2,3,7,8,9,13,14,15],
-  10:[1,3,4,5,6,10,11,12,13,15]
- };
+ const positions={2:[2,14],3:[2,8,14],4:[1,3,13,15],5:[1,3,8,13,15],6:[1,3,7,9,13,15],7:[1,3,7,8,9,13,15],8:[1,3,5,7,9,11,13,15],9:[1,2,3,7,8,9,13,14,15],10:[1,3,4,5,6,10,11,12,13,15]};
  const pips=(positions[v]||[8]).map(n=>{const row=Math.ceil(n/3),col=(n-1)%3+1;return `<i class="local-pip ${row>=4?'flip':''}" style="grid-column:${col};grid-row:${row}">${mark}</i>`}).join('');
  return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-pip-grid">${pips}</span></span>`;
 }
