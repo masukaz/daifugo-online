@@ -193,11 +193,11 @@ function premiumLocalCard(c){
  const rank=v===11?'J':v===12?'Q':v===13?'K':v===14?'A':v===16?'JOKER':String(c.n);
  const suit=c.s,color=red?'red':'black',mark=suitSvg(suit);
  const corner=`<span class="local-corner"><b>${rank}</b>${mark}</span>`;
- if(v===16)return `<span class="local-card-face premium-face joker-face"><span class="simple-joker"><span class="joker-star">✦</span><b>JOKER</b><small>WILD CARD</small></span></span>`;
+ if(v===16)return `<span class="local-card-face premium-face joker-face"><span class="simple-joker"><b>JOKER</b><small>WILD</small></span></span>`;
  if(v>=11&&v<=13)return `<span class="local-card-face premium-face simple-face ${color}">${corner}<span class="simple-face-center"><b>${rank}</b><span>${mark}</span></span></span>`;
  if(v===14)return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-ace">${mark}</span></span>`;
  const positions={2:[2,14],3:[2,8,14],4:[1,3,13,15],5:[1,3,8,13,15],6:[1,3,7,9,13,15],7:[1,3,7,8,9,13,15],8:[1,3,5,7,9,11,13,15],9:[1,2,3,7,8,9,13,14,15],10:[1,3,4,5,6,10,11,12,13,15]};
- const pips=(positions[v]||[8]).map(n=>{const row=Math.ceil(n/3),col=(n-1)%3+1;return `<i class="local-pip ${row>=4?'flip':''}" style="grid-column:${col};grid-row:${row}">${mark}</i>`}).join('');
+ const pips=(positions[v]||[8]).map(n=>{const row=Math.ceil(n/3),col=(n-1)%3+1;return `<i class="local-pip" style="grid-column:${col};grid-row:${row}">${mark}</i>`}).join('');
  return `<span class="local-card-face premium-face ${color}">${corner}<span class="local-pip-grid">${pips}</span></span>`;
 }
 function render(){
@@ -728,13 +728,14 @@ $('inviteBtn').onclick=()=>{
   const suit={S:'♠',H:'♥',D:'♦',C:'♣',J:'🃏'},rank=v=>v===1?'A':v===11?'J':v===12?'Q':v===13?'K':v===16?'JOKER':v;
   const cardFace=c=>{
    const red=['H','D'].includes(c.suit),symbol=suit[c.suit],r=rank(c.value);
-   const base=`<span class="corner"><b>${r}</b><i>${symbol}</i></span><span class="corner bottom"><b>${r}</b><i>${symbol}</i></span>`;
-   if(c.suit==='J'||c.value===16){const jokerCorners=`<span class="corner"><b>★</b><i>J</i></span><span class="corner bottom"><b>★</b><i>J</i></span>`;return `<span class="card-face joker-face">${jokerCorners}<span class="cute-joker"><span class="joker-star">✦</span><span class="joker-face-emoji">🤡</span><b>JOKER</b><small>LUCKY CARD</small></span></span>`;}
-   if(c.value>=11&&c.value<=13){const label=c.value===13?'king':c.value===12?'queen':'jack';const suitFile=({S:'spades',H:'hearts',D:'diamonds',C:'clubs'})[c.suit]||'spades';return `<span class="card-face ${red?'red':''} face-card">${base}<img class="court-card-art" src="/assets/cards/${label}-${suitFile}.svg" alt="${rank(c.value)} of ${suitFile}" loading="eager"></span>`;}
-   if(c.value===1)return `<span class="card-face ${red?'red':''} ace-face">${base}<span class="ace-pip">${symbol}</span></span>`;
+   const color=red?'red':'black';
+   const base=`<span class="corner"><b>${r}</b><i>${symbol}</i></span>`;
+   if(c.suit==='J'||c.value===16)return `<span class="card-face joker-face"><span class="simple-joker"><b>JOKER</b><small>WILD</small></span></span>`;
+   if(c.value>=11&&c.value<=13)return `<span class="card-face ${color} simple-face">${base}<span class="simple-face-center"><b>${r}</b><span>${symbol}</span></span></span>`;
+   if(c.value===1)return `<span class="card-face ${color} ace-face">${base}<span class="ace-pip">${symbol}</span></span>`;
    const layouts={2:[2,14],3:[2,8,14],4:[1,3,13,15],5:[1,3,8,13,15],6:[1,3,6,10,13,15],7:[1,3,6,8,10,13,15],8:[1,3,6,7,9,10,13,15],9:[1,3,5,7,8,9,11,13,15],10:[1,3,5,7,9,11,13,15,2,14]};
    const pips=(layouts[c.value]||[8]).map(pos=>{const row=Math.ceil(pos/3),col=(pos-1)%3+1;return `<i class="pip-symbol ${row>=4?'inverted':''}" style="grid-column:${col};grid-row:${row}">${symbol}</i>`}).join('');
-   return `<span class="card-face ${red?'red':''} number-face">${base}<span class="pip-grid">${pips}</span></span>`;
+   return `<span class="card-face ${color} number-face">${base}<span class="pip-grid">${pips}</span></span>`;
   };
   const me=g.players.find(p=>p.id===g.selfId),others=g.players.filter(p=>p.id!==g.selfId);
   const positions={0:'bottom',1:'right',2:'top',3:'left'};
