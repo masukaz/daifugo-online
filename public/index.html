@@ -1397,12 +1397,18 @@ function render(){
    e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
    e.innerHTML=premiumLocalCard(c);
    e.style.zIndex=String(10+i);
-   if(window.matchMedia('(max-width:700px)').matches){
-    const count=Math.max(1,playerHand.length),cardW=Math.min(14,100/(count*0.52+0.48));
+   if(window.matchMedia('(max-width:700px)').matches || document.documentElement.clientWidth<=700){
+    const count=Math.max(1,playerHand.length),cardW=23;
     const stride=count>1?(100-cardW)/(count-1):0;
-    e.style.position='absolute';e.style.left=(i*stride)+'%';e.style.bottom='0';
-    e.style.width=cardW+'%';e.style.height='88%';e.style.margin='0';
-    e.style.padding='1px';e.style.boxSizing='border-box';
+    e.style.setProperty('position','absolute','important');
+    e.style.setProperty('left',(i*stride)+'%','important');
+    e.style.setProperty('bottom','0','important');
+    e.style.setProperty('width',cardW+'%','important');
+    e.style.setProperty('flex','none','important');
+    e.style.setProperty('height','88%','important');
+    e.style.setProperty('margin','0','important');
+    e.style.setProperty('padding','1px','important');
+    e.style.setProperty('box-sizing','border-box','important');
    }
    e.onclick=()=>{if(!started||done||turn!==0)return;c.sel=!c.sel;render()};
    h.appendChild(e);
@@ -3247,5 +3253,21 @@ $('inviteBtn').onclick=()=>{
   transform:none!important;
  }
  #stage .myhand .mycard.sel{transform:translateY(-10%)!important}
+}
+
+/* Ver.86: authoritative hand fan geometry, overriding all previous hand rules. */
+@media(max-width:700px){
+ #stage .myhand{
+  position:absolute!important;left:21%!important;width:57%!important;
+  right:auto!important;bottom:17%!important;height:22%!important;
+  display:block!important;overflow:visible!important;z-index:20!important;
+ }
+ #stage .myhand>.mycard{
+  position:absolute!important;flex:none!important;
+  margin:0!important;min-width:0!important;max-width:none!important;
+  transform:none!important;box-sizing:border-box!important;
+  height:88%!important;top:auto!important;
+ }
+ #stage .myhand>.mycard.sel{transform:translateY(-10%)!important}
 }
 
