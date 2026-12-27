@@ -1391,12 +1391,19 @@ function render(){
   const handCount=Math.max(1,playerHand.length),handWidth=Math.min(24,100/(.5*handCount+.5)),handStride=handCount>1?(100-handWidth)/(handCount-1):handWidth;
   h.style.setProperty('--hand-card-width',handWidth+'%');
   h.style.setProperty('--hand-overlap',Math.max(0,handWidth-handStride)+'%');
-  playerHand.forEach(c=>{
+  playerHand.forEach((c,i)=>{
    const e=document.createElement('div');
    e.className='mycard'+(c.sel?' sel':'')+((c.v>=11&&c.v<=13)?' court-card-shell':'');
    e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
    e.innerHTML=premiumLocalCard(c);
-   e.style.zIndex=String(10+playerHand.indexOf(c));
+   e.style.zIndex=String(10+i);
+   if(window.matchMedia('(max-width:700px)').matches){
+    const count=Math.max(1,playerHand.length),cardW=Math.min(14,100/(count*0.52+0.48));
+    const stride=count>1?(100-cardW)/(count-1):0;
+    e.style.position='absolute';e.style.left=(i*stride)+'%';e.style.bottom='0';
+    e.style.width=cardW+'%';e.style.height='88%';e.style.margin='0';
+    e.style.padding='1px';e.style.boxSizing='border-box';
+   }
    e.onclick=()=>{if(!started||done||turn!==0)return;c.sel=!c.sel;render()};
    h.appendChild(e);
   });
@@ -3226,5 +3233,19 @@ $('inviteBtn').onclick=()=>{
  #stage .myhand .mycard .local-card-face{overflow:hidden!important}
  #stage .myhand .mycard .local-corner{font-size:clamp(7px,1.7vw,11px)!important}
  #stage .myhand .mycard .local-pip{font-size:clamp(7px,1.55vw,10px)!important}
+}
+
+/* Ver.85: deterministic absolute fan layout; every local hand card gets a slot. */
+@media(max-width:700px){
+ #stage .myhand{
+  left:21%!important;right:auto!important;width:57%!important;
+  bottom:17%!important;height:22%!important;
+  display:block!important;overflow:visible!important;
+ }
+ #stage .myhand .mycard{
+  margin:0!important;min-width:0!important;max-width:none!important;
+  transform:none!important;
+ }
+ #stage .myhand .mycard.sel{transform:translateY(-10%)!important}
 }
 
