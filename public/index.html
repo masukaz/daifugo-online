@@ -3203,3 +3203,28 @@ $('inviteBtn').onclick=()=>{
 #stage .mycard .simple-joker small{font:clamp(6px,1vw,9px) Arial,sans-serif!important}
 @media(max-width:700px){#onlineGamePanel .card-face .corner{font-size:clamp(8px,2vw,11px)!important}#onlineGamePanel .card-face .pip-symbol{font-size:clamp(8px,1.8vw,11px)!important}#onlineGamePanel .card-face.simple-face .simple-face-center b{font-size:clamp(22px,5vw,30px)!important}#onlineGamePanel .card-face.simple-face .simple-face-center span{font-size:clamp(18px,4vw,25px)!important}}
 </style>
+
+/* Ver.84: fit all 14 local hand cards inside the hand lane. */
+@media(max-width:700px){
+ #stage .myhand{
+  left:17%!important;width:53%!important;
+  right:auto!important;overflow:visible!important;
+  display:flex!important;flex-flow:row nowrap!important;
+  align-items:flex-end!important;
+  z-index:14!important;
+ }
+ #stage .myhand .mycard{
+  box-sizing:border-box!important;
+  flex:0 0 13%!important;
+  width:13%!important;min-width:0!important;max-width:13%!important;
+  height:88%!important;min-height:0!important;
+  margin-left:0!important;margin-right:-6.5%!important;
+  padding:1px!important;
+  position:relative!important;
+ }
+ #stage .myhand .mycard:last-child{margin-right:0!important}
+ #stage .myhand .mycard .local-card-face{overflow:hidden!important}
+ #stage .myhand .mycard .local-corner{font-size:clamp(7px,1.7vw,11px)!important}
+ #stage .myhand .mycard .local-pip{font-size:clamp(7px,1.55vw,10px)!important}
+}
+
