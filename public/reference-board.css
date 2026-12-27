@@ -576,3 +576,46 @@ button{cursor:pointer}
  #stage .myhand>.mycard.joker-face>.joker-art>strong{font-size:clamp(7px,1.7vw,9px)!important}
  #stage .myhand>.mycard.joker-face>.joker-art>small{font-size:clamp(5px,1.1vw,7px)!important}
 }
+
+/* Clean simple deck: remove ornate court illustrations and redundant corner labels. */
+#stage .myhand>.mycard .local-card-face{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:#fffdf8!important;overflow:hidden!important}
+#stage .myhand>.mycard .local-corner-bottom{display:none!important}
+#stage .myhand>.mycard .local-corner{
+ left:6%!important;top:4%!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;gap:1px!important;
+ font-family:Arial,sans-serif!important;font-size:clamp(10px,2.2vw,14px)!important;
+ font-weight:700!important;line-height:.95!important;
+}
+#stage .myhand>.mycard .local-corner svg{width:.82em!important;height:.82em!important}
+#stage .myhand>.mycard .local-pip-grid{inset:21% 12% 10%!important;width:76%!important;height:70%!important}
+#stage .myhand>.mycard .local-pip{font-size:clamp(9px,1.8vw,13px)!important;line-height:1!important}
+#stage .myhand>.mycard .simple-face-center{
+ position:absolute!important;inset:20% 10% 12%!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:5px!important;
+}
+#stage .myhand>.mycard .simple-face-center>b{
+ font-family:Georgia,serif!important;font-size:clamp(25px,5vw,42px)!important;
+ line-height:1!important;font-weight:700!important;
+}
+#stage .myhand>.mycard .simple-face-center>span svg{width:clamp(20px,4vw,32px)!important;height:auto!important}
+#stage .myhand>.mycard .simple-joker{
+ position:absolute!important;inset:15% 9%!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:5px!important;
+ border:1px solid #e5d4b7!important;border-radius:6px!important;
+ background:linear-gradient(150deg,#fff8e7,#f9e9f0 58%,#edf3fb)!important;
+ color:#70566f!important;
+}
+#stage .myhand>.mycard .simple-joker .joker-star{font-size:clamp(20px,4vw,32px)!important;color:#d4a64f!important;line-height:1!important}
+#stage .myhand>.mycard .simple-joker b{font-size:clamp(9px,1.8vw,14px)!important;letter-spacing:.08em!important}
+#stage .myhand>.mycard .simple-joker small{font-size:clamp(6px,1vw,8px)!important;letter-spacing:.06em!important}
+#stage .myhand>.mycard .court-card-img,#stage .myhand>.mycard .court-face{display:none!important}
+#stage .myhand>.mycard{background:#fffdf8!important;border:1px solid #d9cdbb!important;border-radius:6px!important;box-shadow:0 1px 2px #243d2f33!important}
+@media(max-width:700px) and (orientation:portrait){
+ #stage .myhand>.mycard .local-corner{font-size:clamp(9px,2.3vw,12px)!important}
+ #stage .myhand>.mycard .local-pip{font-size:clamp(8px,2vw,11px)!important}
+ #stage .myhand>.mycard .simple-face-center>b{font-size:clamp(20px,5vw,29px)!important}
+ #stage .myhand>.mycard .simple-face-center>span svg{width:clamp(17px,4vw,24px)!important}
+ #stage .myhand>.mycard .simple-joker .joker-star{font-size:clamp(17px,4vw,23px)!important}
+}
