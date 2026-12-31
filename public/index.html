@@ -1398,7 +1398,7 @@ function render(){
    e.innerHTML=premiumLocalCard(c);
    e.style.zIndex=String(10+i);
    if(window.matchMedia('(max-width:700px)').matches || document.documentElement.clientWidth<=700){
-    const count=Math.max(1,playerHand.length),cardW=23;
+    const count=Math.max(1,playerHand.length),cardW=16.5;
     const stride=count>1?(100-cardW)/(count-1):0;
     e.style.setProperty('position','absolute','important');
     e.style.setProperty('left',(i*stride)+'%','important');
@@ -3184,7 +3184,7 @@ $('inviteBtn').onclick=()=>{
   #stage #handTools{display:none!important}
 }
 </style>
-<link rel="stylesheet" href="/mobile-layout.css?v=4">
+<link rel="stylesheet" href="/mobile-layout.css?v=5">
 <style id="simple-readable-deck">
 #onlineGamePanel .playingcard,#onlineGamePanel .fieldcard{background:#fff!important;border:1.5px solid #d9d2c5!important;border-radius:6px!important;box-shadow:0 1px 3px #0003!important;color:#171717!important;overflow:hidden!important}
 #onlineGamePanel .card-face{position:relative!important;display:block!important;width:100%!important;height:100%!important;background:#fff!important;overflow:hidden!important}
