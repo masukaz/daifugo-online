@@ -1336,6 +1336,13 @@ function sortHand(h){h.sort((a,b)=>a.v-b.v || suitOrder[a.s]-suitOrder[b.s])}
 function kind(a){
  if(!a.length)return null;
  if(a.length===1)return {type:'single',count:1,power:a[0].v};
+ // A Joker may substitute for one card in a same-rank pair or set.
+ if(a.length>=2&&a.length<=4){
+  const jokers=a.filter(c=>c.v===16),natural=a.filter(c=>c.v!==16);
+  if(jokers.length<=1&&natural.length===a.length-1&&natural.every(c=>c.v===natural[0].v))
+   return {type:'set',count:a.length,power:natural[0].v};
+  if(jokers.length===a.length&&a.length===2)return {type:'set',count:2,power:16};
+ }
  if(a.every(c=>c.v===a[0].v) && !a.every(c=>c.v===16))return {type:'set',count:a.length,power:a[0].v};
  if(a.length>=3&&a.length<=5&&a.every(c=>c.s===a[0].s)){
   const q=[...a].sort((x,y)=>x.v-y.v);
@@ -1592,7 +1599,11 @@ function pass(p){
 function combos(hand){
  const out=hand.map(c=>[c]),groups={};
  hand.forEach(c=>{if(c.v!==16)(groups[c.v]??=[]).push(c)});
- Object.values(groups).forEach(g=>{for(let n=2;n<=g.length;n++)out.push(g.slice(0,n))});
+ const jokers=hand.filter(c=>c.v===16);
+ Object.values(groups).forEach(g=>{
+  for(let n=2;n<=g.length;n++)out.push(g.slice(0,n));
+  if(jokers.length)g.forEach(c=>jokers.forEach(j=>out.push([c,j])));
+ });
  const bySuit={};hand.filter(c=>c.v!==16).forEach(c=>(bySuit[c.s]??=[]).push(c));
  Object.values(bySuit).forEach(g=>{sortHand(g);for(let i=0;i<g.length;i++)for(let n=3;n<=5&&i+n<=g.length;n++){const q=g.slice(i,i+n);if(q.every((c,j)=>j===0||c.v===q[j-1].v+1))out.push(q)}});
  return out;
