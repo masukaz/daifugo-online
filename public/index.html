@@ -1853,6 +1853,13 @@ $('inviteBtn').onclick=()=>{
   if(kind(sample)?.type!=='stairs')errors.push('階段判定に問題があります');
   const pair=[{v:9,s:'♠',n:'9'},{v:9,s:'♥',n:'9'}];
   if(kind(pair)?.type!=='set')errors.push('ペア判定に問題があります');
+  const jokerPair=[{v:15,s:'♦',n:'2'},{v:16,s:'★',n:'Joker'}];
+  if(kind(jokerPair)?.type!=='set'||kind(jokerPair)?.power!==15)errors.push('ジョーカーを使ったペア判定に問題があります');
+  const saved={shape,field,suitLock,lockSuit,rev,elevenBack};
+  const acePair=[{v:14,s:'♥',n:'A'},{v:14,s:'♦',n:'A'}];
+  shape=kind(acePair);field=acePair;suitLock=false;lockSuit=null;rev=false;elevenBack=false;
+  if(!beats(jokerPair))errors.push('2＋ジョーカーでAのペアに勝てません');
+  ({shape,field,suitLock,lockSuit,rev,elevenBack}={shape:saved.shape,field:saved.field,suitLock:saved.suitLock,lockSuit:saved.lockSuit,rev:saved.rev,elevenBack:saved.elevenBack});
   const bad=[{v:3,s:'♠',n:'3'},{v:4,s:'♥',n:'4'},{v:5,s:'♠',n:'5'}];
   if(kind(bad)!==null)errors.push('異なるスートの階段を許可しています');
   const result=errors.length?'要確認：'+errors.join('／'):'基本診断OK：54枚の構成、重複、ペア、階段の基本判定を確認しました。';
