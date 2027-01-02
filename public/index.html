@@ -1245,7 +1245,7 @@
  <button id="tenRule" class="ruleOn">10捨て ON</button>
  <span id="ruleState">通常</span><span id="roundState">第1回戦</span>
 </div>
-<div class="opts">テーブルのタイプ <span>公開 ▼</span><button id="localSoundToggle" type="button" aria-pressed="true">効果音 ON</button><span>設定を確認</span><span id="cpuLevelWrap">CPU <select id="cpuLevel"><option value="easy">初級</option><option value="normal" selected>中級</option><option value="hard">上級</option><option value="expert">最上級</option></select></span></div>
+<div class="opts"><button id="localSoundToggle" type="button" aria-pressed="true">効果音 ON</button><span id="cpuLevelWrap">CPU <select id="cpuLevel"><option value="easy">初級</option><option value="normal" selected>中級</option><option value="hard">上級</option><option value="expert">最上級</option></select></span></div>
 <div class="rail v l"></div><div class="rail v r"></div><div class="rail h t"></div><div class="rail h b"></div><div class="rosette tl"></div><div class="rosette tr"></div><div class="rosette bl"></div><div class="rosette br"></div>
 <div class="profile pt"><div class="rank">❖ 富豪 ❖</div><div class="stats">2位（+1）合計1</div><div class="avatar"><img class="avatarPortrait" src="/assets/beat.jpeg?v=3" alt="プレイヤーアバター"></div><div class="name">ビート</div><div class="remain" id="n1">▣ 残り 13 枚</div></div>
 <div class="profile pl"><div class="rank" style="background:linear-gradient(#d5b65f,#754321)">✦ 大富豪 ✦</div><div class="stats">1位（+2）合計2</div><div class="avatar"><img class="avatarPortrait" src="/assets/kiba.jpeg?v=3" alt="プレイヤーアバター"></div><div class="name">牙</div><div class="remain" id="n2">▣ 残り 13 枚</div></div>
@@ -3289,3 +3289,27 @@ $('inviteBtn').onclick=()=>{
  #stage .myhand>.mycard.sel{transform:translateY(-10%)!important}
 }
 
+
+<style id="opts-cleanup-v1">
+/* Keep only controls that work in the local CPU table. */
+#stage .opts{
+ position:absolute!important;top:6.2%!important;right:1.5%!important;left:auto!important;
+ width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ gap:0!important;padding:0!important;margin:0!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;overflow:visible!important;z-index:60!important;
+}
+#stage .opts #localSoundToggle{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:76px!important;height:29px!important;padding:4px 8px!important;
+ box-sizing:border-box!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;
+ font-size:clamp(8px,1.05vw,12px)!important;line-height:1!important;font-weight:700!important;
+ color:#352313!important;background:linear-gradient(#fff0d0,#c5a777)!important;
+ border:2px ridge #a98650!important;border-radius:4px!important;
+}
+#stage .opts #cpuLevelWrap{display:none!important}
+@media(max-width:700px){
+ #stage .opts{top:6.2%!important;right:1.5%!important;width:auto!important;max-width:none!important;height:auto!important}
+ #stage .opts #localSoundToggle{min-width:70px!important;height:27px!important;padding:3px 6px!important;font-size:9px!important}
+}
+</style>
