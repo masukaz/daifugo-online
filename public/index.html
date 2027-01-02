@@ -3382,3 +3382,99 @@ $('inviteBtn').onclick=()=>{
  background:linear-gradient(145deg,#fffefa,#fff8ee)!important;
 }
 </style>
+
+<style id="classic-reference-table-v1">
+/* Rebuild the table surface and player frames around the supplied classic reference. */
+#stage{
+ background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 8px),
+  linear-gradient(115deg,#3a2114 0%,#80512e 12%,#29170e 24%,#98643a 48%,#321b10 72%,#7a4b29 88%,#2a170d 100%)!important;
+ border:10px ridge #9b7042!important;
+ box-shadow:0 0 0 3px #2a170d, inset 0 0 0 3px #d4b47a,0 8px 24px #0009!important;
+}
+#stage:before{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ left:2.3%;right:2.3%;top:6.1%;bottom:16.1%;
+ border:8px ridge #95683b;border-radius:9% / 12%;
+ background:
+  radial-gradient(ellipse at 50% 46%,rgba(39,151,86,.4),transparent 58%),
+  repeating-linear-gradient(18deg,transparent 0 24px,rgba(255,255,255,.018) 25px,transparent 27px),
+  radial-gradient(ellipse at 50% 48%,#16834c 0%,#0b713f 63%,#07512f 100%);
+ box-shadow:inset 0 0 0 3px #d2b47b,inset 0 0 0 7px #4a2b18,0 4px 9px #0009;
+}
+#stage .profile{
+ background:
+  linear-gradient(90deg,#24150e 0%,#76502e 9%,#3a2417 18%,#8b6039 50%,#392216 82%,#21130d 100%)!important;
+ border:5px ridge #d1ad70!important;border-radius:4px!important;
+ box-shadow:0 3px 8px #0009,inset 0 0 0 2px #3b2415,inset 0 0 0 4px #e0c38a!important;
+ padding:3px!important;
+}
+#stage .profile .rank{
+ border:3px ridge #e2c98e!important;border-radius:3px!important;
+ background:linear-gradient(#d5bd82,#75512e)!important;
+ color:#fff2cf!important;text-shadow:0 1px 2px #25160c!important;
+ box-shadow:inset 0 1px 0 #fff6d8,0 2px 3px #160d08!important;
+}
+#stage .profile.pl .rank{background:linear-gradient(#e4c56c,#8a5424)!important;color:#fff5d5!important}
+#stage .profile.pt .rank{background:linear-gradient(#7893a4,#344c60)!important;color:#fff!important}
+#stage .profile.pr .rank{background:linear-gradient(#b9a174,#65503a)!important}
+#stage .profile.pb .rank{background:linear-gradient(#8c83a5,#423b60)!important}
+#stage .profile .stats{background:linear-gradient(90deg,#1b382b,#315a3e,#1b382b)!important;color:#e8d8a9!important}
+#stage .profile .avatar{
+ border:4px ridge #c9a66a!important;background:#14261c!important;
+ box-shadow:inset 0 0 0 2px #2c1b10,0 2px 4px #0008!important;
+}
+#stage .profile .name{
+ border:2px ridge #b99660!important;
+ background:linear-gradient(#5b3a22,#29180f)!important;
+ color:#fff0cf!important;text-shadow:0 1px 2px #000!important;
+}
+#stage .profile .remain{
+ border:2px ridge #c2a16b!important;
+ background:linear-gradient(#f0e2c2,#b69a6d)!important;color:#3b2817!important;
+}
+#stage .playarea{
+ border:3px solid rgba(198,226,192,.48)!important;
+ border-radius:22px!important;
+ background:rgba(3,72,39,.10)!important;
+ box-shadow:inset 0 0 0 2px rgba(225,239,211,.08),inset 0 0 22px #03432655!important;
+}
+#stage .backstack .back{
+ border:3px solid #fff0d9!important;border-radius:4px!important;
+ background:
+  repeating-linear-gradient(45deg,transparent 0 4px,#f7dfc544 4px 6px,transparent 6px 10px),
+  linear-gradient(135deg,#b84748,#8d2635 52%,#d16a60)!important;
+ box-shadow:inset 0 0 0 2px #f0c6a3,inset 0 0 0 5px #7b2530,0 2px 5px #0006!important;
+}
+#stage .backstack .back:last-child:after{
+ border:2px solid #f1c7a5!important;
+ background:repeating-radial-gradient(circle,#f6d6b8 0 1px,#a93c47 2px 4px)!important;
+}
+#stage .controls{
+ border:8px ridge #c5a36b!important;border-radius:48% / 42%!important;
+ background:
+  radial-gradient(ellipse at 50% 35%,#9a7949 0%,#604326 68%,#302014 100%)!important;
+ box-shadow:0 4px 9px #0009,inset 0 0 0 3px #3a2516,inset 0 0 0 6px #dfc184!important;
+}
+#stage .controls button{
+ border:3px ridge #c7a36b!important;border-radius:24px!important;
+ background:linear-gradient(#f4e2b9,#a77d45)!important;color:#fff4d7!important;
+ text-shadow:0 1px 2px #28170d!important;box-shadow:inset 0 1px 0 #fff5d9,0 2px 3px #1b1008!important;
+}
+#stage .controls .timer{background:linear-gradient(#294f3a,#122e21)!important;border:2px ridge #c6a66c!important;color:#fff0ca!important}
+#stage .chatbar{
+ border-top:7px ridge #c4a06b!important;
+ background:linear-gradient(#795331,#382216 48%,#24150e)!important;
+}
+#stage .log,#stage .roster{
+ border:3px ridge #c4a879!important;background:#f5f1e6!important;
+ box-shadow:inset 0 1px 4px #0003!important;
+}
+@media(max-width:700px){
+ #stage{border-width:4px!important}
+ #stage:before{left:1.8%;right:1.8%;top:6%;bottom:16%;border-width:4px!important}
+ #stage .profile{border-width:3px!important;padding:2px!important}
+ #stage .profile .avatar{border-width:2px!important}
+ #stage .controls{border-width:4px!important}
+}
+</style>
