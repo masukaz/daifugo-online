@@ -1404,19 +1404,6 @@ function render(){
    e.setAttribute('aria-label',c.n+c.s);e.title=c.n+c.s;
    e.innerHTML=premiumLocalCard(c);
    e.style.zIndex=String(10+i);
-   if(window.matchMedia('(max-width:700px)').matches || document.documentElement.clientWidth<=700){
-    const count=Math.max(1,playerHand.length),cardW=16.5;
-    const stride=count>1?(100-cardW)/(count-1):0;
-    e.style.setProperty('position','absolute','important');
-    e.style.setProperty('left',(i*stride)+'%','important');
-    e.style.setProperty('bottom','0','important');
-    e.style.setProperty('width',cardW+'%','important');
-    e.style.setProperty('flex','none','important');
-    e.style.setProperty('height','88%','important');
-    e.style.setProperty('margin','0','important');
-    e.style.setProperty('padding','1px','important');
-    e.style.setProperty('box-sizing','border-box','important');
-   }
    e.onclick=()=>{if(!started||done||turn!==0)return;c.sel=!c.sel;render()};
    h.appendChild(e);
   });
@@ -3545,5 +3532,58 @@ $('inviteBtn').onclick=()=>{
  #stage .playarea:after{font-size:12px}
  #stage .profile .rank:before,#stage .profile .rank:after{font-size:.6em}
  #stage .mycard.court-card-shell .simple-face-center b{font-size:clamp(17px,4.2vw,28px)!important}
+}
+</style>
+
+<style id="mobile-hand-field-final-v1">
+/* One CSS-owned mobile hand layout: no competing inline positioning. */
+@media(max-width:700px) and (orientation:portrait){
+ #stage #hand.myhand{
+  left:2%!important;right:auto!important;width:76%!important;
+  top:auto!important;bottom:30.5%!important;height:11.5%!important;
+  display:flex!important;flex-flow:row nowrap!important;
+  align-items:stretch!important;justify-content:flex-start!important;
+  gap:0!important;padding:3px 4px 4px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  overscroll-behavior-x:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  scrollbar-width:thin!important;scrollbar-color:#b99a65 #332116!important;
+  box-sizing:border-box!important;z-index:24!important;
+ }
+ #stage #hand.myhand .mycard{
+  position:relative!important;left:auto!important;bottom:auto!important;
+  flex:0 0 13.33%!important;width:13.33%!important;
+  min-width:0!important;max-width:none!important;height:100%!important;
+  margin:0 -6.66% 0 0!important;padding:2px!important;
+  display:block!important;overflow:hidden!important;
+  box-sizing:border-box!important;border-radius:6px!important;
+ }
+ #stage #hand.myhand .mycard:first-child{margin-left:0!important}
+ #stage #hand.myhand .mycard:last-child{margin-right:0!important}
+ #stage #hand.myhand .mycard .local-card-face{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ }
+ #stage #hand.myhand .mycard .local-pip-grid{inset:18% 10% 12%!important}
+ #stage #hand.myhand .mycard .local-pip{font-size:clamp(13px,3vw,19px)!important}
+ #stage #hand.myhand .mycard .local-corner{font-size:clamp(9px,2.3vw,13px)!important}
+ #stage #hand.myhand .mycard .simple-face-center b{font-size:clamp(17px,4vw,28px)!important}
+ #stage #hand.myhand .mycard .simple-face-center span{font-size:clamp(14px,3.2vw,23px)!important}
+ #stage .playarea{z-index:3!important}
+ #stage .field{
+  inset:15% 7% 7%!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+  gap:2%!important;overflow:visible!important;
+ }
+ #stage .field>.card{
+  flex:0 1 20%!important;width:20%!important;max-width:20%!important;
+  height:72%!important;min-width:0!important;padding:2px!important;
+  border:2px solid #d8bd8a!important;border-radius:7px!important;
+  box-shadow:0 3px 8px #00180f88,inset 0 0 0 1px #fff!important;
+ }
+ #stage .field>.card .local-card-face{width:100%!important;height:100%!important}
+ #stage .field>.card .local-corner{font-size:clamp(10px,2.4vw,15px)!important}
+ #stage .field>.card .local-pip{font-size:clamp(13px,3vw,20px)!important}
+ #stage .field>.card .simple-face-center b{font-size:clamp(20px,5vw,34px)!important}
+ #stage .field>.card .simple-face-center span{font-size:clamp(18px,4vw,29px)!important}
 }
 </style>
