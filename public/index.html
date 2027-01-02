@@ -3478,3 +3478,72 @@ $('inviteBtn').onclick=()=>{
  #stage .controls{border-width:4px!important}
 }
 </style>
+
+<style id="classic-detail-pass-v2">
+/* Fine detail pass: more ornamental court cards, deck stacks and felt table. */
+#stage .playarea:before{
+ content:"";position:absolute;inset:7px;border:1px solid rgba(226,205,158,.26);
+ border-radius:16px;pointer-events:none;
+}
+#stage .playarea:after{
+ content:"✧";position:absolute;left:50%;top:3px;transform:translateX(-50%);
+ color:rgba(226,205,158,.34);font-size:clamp(12px,2vw,22px);pointer-events:none;
+}
+#stage .backstack .back{
+ border-radius:5px!important;
+ background:
+  radial-gradient(ellipse at 50% 50%,transparent 0 27%,rgba(255,226,192,.7) 28% 29%,transparent 30% 34%,rgba(255,226,192,.35) 35% 36%,transparent 37%),
+  repeating-linear-gradient(45deg,transparent 0 4px,#f7dfc544 4px 6px,transparent 6px 10px),
+  linear-gradient(135deg,#bd5651,#8d2635 52%,#d16a60)!important;
+}
+#stage .backstack .back:last-child:after{
+ inset:10%!important;border-radius:2px!important;
+ background:
+  radial-gradient(circle at center,rgba(255,228,194,.85) 0 2px,transparent 3px),
+  repeating-radial-gradient(circle,#f6d6b8 0 1px,#a93c47 2px 4px)!important;
+}
+#stage .profile .rank{position:relative;overflow:hidden!important}
+#stage .profile .rank:before,#stage .profile .rank:after{
+ content:"✦";position:absolute;top:50%;transform:translateY(-50%);
+ color:#f4dfaa;font-size:.7em;text-shadow:0 1px 2px #24150b;
+}
+#stage .profile .rank:before{left:5%}
+#stage .profile .rank:after{right:5%}
+#stage .profile .stats{letter-spacing:.02em!important}
+#stage .profile .remain{font-weight:700!important;letter-spacing:.02em!important}
+#stage .mycard.court-card-shell{
+ background:linear-gradient(145deg,#fffdf5,#f3e4ca)!important;
+}
+#stage .mycard.court-card-shell .local-card-face{
+ background:
+  radial-gradient(circle at 50% 50%,rgba(220,186,128,.16) 0 20%,transparent 21%),
+  linear-gradient(145deg,#fffdf7,#f7ead5)!important;
+}
+#stage .mycard.court-card-shell .local-card-face:before{
+ content:"";position:absolute;inset:12% 15%;
+ border:1px double #d5b985;border-radius:45% 45% 38% 38%;
+ background:
+  radial-gradient(circle at 50% 25%,rgba(208,173,113,.2) 0 9%,transparent 10%),
+  linear-gradient(180deg,rgba(239,220,183,.3),rgba(255,255,255,.05));
+ pointer-events:none;
+}
+#stage .mycard.court-card-shell .simple-face-center{z-index:2!important}
+#stage .mycard.court-card-shell .simple-face-center b{
+ font-family:Georgia,serif!important;font-size:clamp(25px,4.2vw,42px)!important;
+ text-shadow:1px 1px 0 #fff,2px 3px 2px #9e7e5544!important;
+}
+#stage .mycard.court-card-shell .simple-face-center span{
+ filter:drop-shadow(0 1px 1px #7e5d3b44)!important;
+}
+#stage .mycard.court-card-shell .local-corner{z-index:3!important}
+#stage .mycard.sel{
+ border-color:#f0c96c!important;
+ box-shadow:0 0 0 2px #fff1bd,0 4px 9px #0008!important;
+}
+@media(max-width:700px){
+ #stage .playarea:before{inset:4px;border-radius:12px}
+ #stage .playarea:after{font-size:12px}
+ #stage .profile .rank:before,#stage .profile .rank:after{font-size:.6em}
+ #stage .mycard.court-card-shell .simple-face-center b{font-size:clamp(17px,4.2vw,28px)!important}
+}
+</style>
