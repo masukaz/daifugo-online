@@ -3313,3 +3313,72 @@ $('inviteBtn').onclick=()=>{
  #stage .opts #localSoundToggle{min-width:70px!important;height:27px!important;padding:3px 6px!important;font-size:9px!important}
 }
 </style>
+
+<style id="cute-card-art-v1">
+/* Soft, friendly playing-card artwork while preserving standard ranks and suits. */
+#stage .mycard{
+ border:2px solid #d9c39d!important;border-radius:9px!important;
+ background:linear-gradient(145deg,#fffefa 0%,#fff7ed 55%,#f5e9d9 100%)!important;
+ box-shadow:0 2px 5px #1c120d55,inset 0 0 0 1px #fff!important;
+}
+#stage .mycard .local-card-face{
+ border:0!important;border-radius:6px!important;
+ background:
+  radial-gradient(circle at 85% 12%,#f7dfe5 0 2px,transparent 3px),
+  radial-gradient(circle at 13% 87%,#dce9f2 0 2px,transparent 3px),
+  linear-gradient(145deg,#fffefa,#fff8ee)!important;
+}
+#stage .mycard .local-card-face:after{
+ content:"";position:absolute;inset:3px;border:1px solid #eadcc7;
+ border-radius:4px;pointer-events:none;opacity:.8;
+}
+#stage .mycard .local-card-face.red{color:#e15b78!important}
+#stage .mycard .local-card-face.black{color:#526f91!important}
+#stage .mycard .local-corner{
+ font-family:"Trebuchet MS",Arial,sans-serif!important;
+ font-weight:800!important;letter-spacing:-.04em!important;
+ text-shadow:0 1px 0 #fff!important;
+}
+#stage .mycard .local-corner .suit-mark,
+#stage .mycard .local-pip .suit-mark{
+ filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 1px 1px #0002)!important;
+}
+#stage .mycard .local-pip-grid{inset:20% 13% 10%!important}
+#stage .mycard .local-pip{filter:drop-shadow(0 1px 0 #fff)!important}
+#stage .mycard .local-ace{
+ color:inherit!important;filter:drop-shadow(0 2px 1px #0002)!important;
+}
+#stage .mycard .simple-face-center b{
+ color:inherit!important;text-shadow:0 2px 0 #fff,0 3px 2px #0002!important;
+}
+#stage .mycard .simple-joker{
+ border:2px solid #e9c5d2!important;border-radius:8px!important;
+ background:
+  radial-gradient(circle at 20% 18%,#fff 0 2px,transparent 3px),
+  radial-gradient(circle at 82% 82%,#fff 0 2px,transparent 3px),
+  linear-gradient(145deg,#fff0f4,#f1eaff 58%,#e5f1ff)!important;
+ color:#80618d!important;box-shadow:inset 0 0 0 2px #fff9!important;
+}
+#stage .mycard .simple-joker:before{
+ content:"✦  ♡  ✦";font-size:clamp(7px,1vw,11px);
+ color:#d77c9b;letter-spacing:.12em;
+}
+#stage .mycard .simple-joker b{
+ font-family:"Trebuchet MS",Arial,sans-serif!important;
+ font-weight:900!important;letter-spacing:.06em!important;
+ color:#8b668f!important;
+}
+#stage .mycard .simple-joker small{
+ color:#a47d9f!important;font-weight:800!important;letter-spacing:.12em!important;
+}
+#stage #field .card{
+ border:2px solid #d9c39d!important;border-radius:10px!important;
+ background:linear-gradient(145deg,#fffefa,#fff3e7)!important;
+ box-shadow:0 3px 7px #0003,inset 0 0 0 1px #fff!important;
+ overflow:hidden!important;
+}
+#stage #field .local-card-face{
+ border-radius:7px!important;
+ background:linear-gradient(145deg,#fffefa,#fff8ee)!important;
+}
+</style>
